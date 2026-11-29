@@ -64,6 +64,7 @@ const quizHead = (quiz) => ({
   questionCount: quiz.questions.length,
   fullMark: fullMark(quiz),
   closesAt: quiz.closesAt || null,
+  oneTry: Boolean(quiz.oneTry),
 });
 
 const passagesOf = (quiz) =>

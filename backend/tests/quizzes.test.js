@@ -92,7 +92,12 @@ test("the student sees their classroom's quiz without its answers, sends it, and
   // A practice test: opening it again gives the questions afresh, with the
   // last result beside them, and still no answers.
   const reopened = await st.get(`/api/student/quizzes/${q._id}`);
-  expect(reopened.body.data).toMatchObject({ taken: false, tries: 1, last: { score: 1, total: 3, percent: 33 } });
+  expect(reopened.body.data).toMatchObject({
+    taken: false,
+    tries: 1,
+    last: { score: 1, total: 3, percent: 33 },
+    quiz: { oneTry: false },
+  });
   expect(reopened.body.data.quiz.questions).toHaveLength(3);
   expect(JSON.stringify(reopened.body)).not.toContain("explanation");
   // …and the review of that go on asking for it.
