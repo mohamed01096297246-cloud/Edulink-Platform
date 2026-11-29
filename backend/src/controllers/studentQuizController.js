@@ -5,10 +5,15 @@ const QuizAttempt = require("../models/QuizAttempt");
 const { otherLanguagesFor } = require("../utils/secondLanguage");
 
 // «الامتحانات الإلكترونية» in the student app (models/Quiz.js). A student
-// sees the published quizzes of their own classroom, takes one once, and is
+// sees the published quizzes of their own classroom, takes one, and is
 // marked the moment they send it: the score, every question with what they
 // picked and the right answer, and for each one they got wrong the
-// explanation. The right answers are never sent before that.
+// explanation. The right answers are never sent with the questions.
+// A practice test can be taken again as often as the student likes: each go
+// is kept, and the newest is their result. Opening a quiz gives the
+// questions afresh (with the last result beside them); `?review=1` gives the
+// marked review of the last go instead. A quiz with `oneTry` (a real exam)
+// is taken once, and then only opens on its review.
 
 const myStudent = async (req) =>
   Student.findOne({ _id: req.user.studentProfile, school: req.user.school }).select("classroom school secondLanguage");
@@ -31,6 +36,21 @@ const visibleTo = async (student, now = new Date()) => {
 };
 
 const isClosed = (quiz, now = new Date()) => Boolean(quiz.closesAt && quiz.closesAt < now);
+const canRetry = (quiz, now = new Date()) => !quiz.oneTry && !isClosed(quiz, now);
+
+// The go that is the student's result: the newest one, or for a one-go
+// exam the first.
+const attemptFor = (quiz, studentId) =>
+  QuizAttempt.findOne({ quiz: quiz._id, student: studentId }).sort(
+    quiz.oneTry ? { createdAt: 1, _id: 1 } : { createdAt: -1, _id: -1 },
+  );
+
+const resultOf = (a) => ({
+  score: a.score,
+  total: a.total,
+  percent: Math.round((a.score / a.total) * 100),
+  submittedAt: a.createdAt,
+});
 
 const pointsOf = (q) => q.points || 1;
 const fullMark = (quiz) => quiz.questions.reduce((n, q) => n + pointsOf(q), 0);
@@ -74,7 +94,7 @@ const lessonOf = (q) => q.lesson || q.section || "";
 // of the unit, every question with the pick, the right answer and why, and
 // the lessons to go back to — the ones with a question answered wrong (or
 // left), most missed first.
-const reviewOf = (quiz, attempt) => {
+const reviewOf = (quiz, attempt, tries = 1) => {
   const picked = new Map(attempt.questionIds.map((id, i) => [String(id), attempt.answers[i]]));
   const sections = new Map();
   const lessons = new Map();
@@ -120,6 +140,9 @@ const reviewOf = (quiz, attempt) => {
     percent: Math.round((attempt.score / attempt.total) * 100),
     submittedAt: attempt.createdAt,
     seconds: attempt.seconds ?? null,
+    // How many times the student has sent it, and whether they may go again.
+    tries,
+    canRetry: canRetry(quiz),
     sections: [...sections.values()],
     lessons: allLessons,
     toReview,
@@ -128,7 +151,8 @@ const reviewOf = (quiz, attempt) => {
 };
 
 // GET /student/quizzes — newest first, each with the student's result when
-// they have taken it.
+// they have taken it: the latest go (the first, for a one-go exam), how many
+// goes, and the best score.
 exports.listQuizzes = async (req, res) => {
   try {
     const student = await myStudent(req);
@@ -137,18 +161,31 @@ exports.listQuizzes = async (req, res) => {
     const quizzes = await Quiz.find(await visibleTo(student, now)).sort({ createdAt: -1 }).lean();
     const attempts = await QuizAttempt.find({ student: student._id, quiz: { $in: quizzes.map((q) => q._id) } })
       .select("quiz score total createdAt")
+      .sort({ createdAt: 1, _id: 1 })
       .lean();
-    const byQuiz = new Map(attempts.map((a) => [String(a.quiz), a]));
+    const byQuiz = new Map();
+    for (const a of attempts) {
+      const key = String(a.quiz);
+      const goes = byQuiz.get(key) || [];
+      goes.push(a);
+      byQuiz.set(key, goes);
+    }
     res.status(200).json({
       success: true,
       data: {
         quizzes: quizzes.map((q) => {
-          const a = byQuiz.get(String(q._id));
+          const goes = byQuiz.get(String(q._id));
+          const shown = goes && (q.oneTry ? goes[0] : goes[goes.length - 1]);
           return {
             ...quizHead(q),
             closed: isClosed(q, now),
-            result: a
-              ? { score: a.score, total: a.total, percent: Math.round((a.score / a.total) * 100), submittedAt: a.createdAt }
+            canRetry: canRetry(q, now),
+            result: shown
+              ? {
+                  ...resultOf(shown),
+                  tries: goes.length,
+                  best: Math.max(...goes.map((a) => a.score)),
+                }
               : null,
           };
         }),
@@ -164,8 +201,9 @@ const findVisible = async (req, student) => {
   return Quiz.findOne({ _id: req.params.id, ...(await visibleTo(student)) });
 };
 
-// GET /student/quizzes/:id — the questions to answer, without their answers;
-// or, once taken, the marked review.
+// GET /student/quizzes/:id — the questions to answer, without their answers,
+// with the last result when there is one; `?review=1`, a one-go exam already
+// taken, or a closed quiz taken before: the marked review of that go.
 exports.getQuiz = async (req, res) => {
   try {
     const student = await myStudent(req);
@@ -173,8 +211,12 @@ exports.getQuiz = async (req, res) => {
     const quiz = await findVisible(req, student);
     if (!quiz) return notFound(res);
 
-    const attempt = await QuizAttempt.findOne({ quiz: quiz._id, student: student._id });
-    if (attempt) return res.status(200).json({ success: true, data: { taken: true, review: reviewOf(quiz, attempt) } });
+    const attempt = await attemptFor(quiz, student._id);
+    const tries = attempt ? await QuizAttempt.countDocuments({ quiz: quiz._id, student: student._id }) : 0;
+    const wantsReview = ["1", "true"].includes(String(req.query.review || ""));
+    if (attempt && (wantsReview || !canRetry(quiz))) {
+      return res.status(200).json({ success: true, data: { taken: true, review: reviewOf(quiz, attempt, tries) } });
+    }
     if (isClosed(quiz)) {
       return res.status(409).json({ success: false, message: "الامتحان ده انتهى ميعاده." });
     }
@@ -182,6 +224,8 @@ exports.getQuiz = async (req, res) => {
       success: true,
       data: {
         taken: false,
+        last: attempt ? resultOf(attempt) : null,
+        tries,
         quiz: {
           ...quizHead(quiz),
           passages: passagesOf(quiz),
@@ -194,18 +238,27 @@ exports.getQuiz = async (req, res) => {
   }
 };
 
+// A send that repeats the go just kept (the button tapped twice, a resend on
+// a slow line) within this long is that go, not a new one.
+const RESEND_MS = 30 * 1000;
+const sameAnswers = (a, b) => a.length === b.length && a.every((v, i) => (v ?? null) === (b[i] ?? null));
+
 // POST /student/quizzes/:id/submit — { answers: { <questionId>: <choice> },
-// seconds }. Marks it, keeps it, and answers with the review. A question
-// left out counts as unanswered (wrong). Sent twice, the first one stands.
+// seconds }. Marks it, keeps it as a new go, and answers with the review. A
+// question left out counts as unanswered (wrong). A one-go exam sent again
+// gives back its first go.
 exports.submitQuiz = async (req, res) => {
   try {
     const student = await myStudent(req);
     if (!student || !student.classroom) return notFound(res);
     const quiz = await findVisible(req, student);
     if (!quiz) return notFound(res);
+    const mine = { quiz: quiz._id, student: student._id };
 
-    const existing = await QuizAttempt.findOne({ quiz: quiz._id, student: student._id });
-    if (existing) return res.status(200).json({ success: true, data: { review: reviewOf(quiz, existing) } });
+    if (quiz.oneTry) {
+      const existing = await attemptFor(quiz, student._id);
+      if (existing) return res.status(200).json({ success: true, data: { review: reviewOf(quiz, existing) } });
+    }
     if (isClosed(quiz)) {
       return res.status(409).json({ success: false, message: "الامتحان ده انتهى ميعاده." });
     }
@@ -217,6 +270,15 @@ exports.submitQuiz = async (req, res) => {
     });
     const score = quiz.questions.reduce((n, q, i) => n + (answers[i] === q.answer ? pointsOf(q) : 0), 0);
     const seconds = Number(req.body && req.body.seconds);
+
+    const recent = await QuizAttempt.findOne({ ...mine, createdAt: { $gte: new Date(Date.now() - RESEND_MS) } }).sort({
+      createdAt: -1,
+      _id: -1,
+    });
+    if (recent && sameAnswers(recent.answers, answers)) {
+      const tries = await QuizAttempt.countDocuments(mine);
+      return res.status(200).json({ success: true, data: { review: reviewOf(quiz, recent, tries) } });
+    }
 
     let attempt;
     try {
@@ -231,11 +293,12 @@ exports.submitQuiz = async (req, res) => {
         ...(Number.isFinite(seconds) && seconds >= 0 ? { seconds: Math.round(seconds) } : {}),
       });
     } catch (err) {
-      // Two sends at once: the one that got in first is the result.
+      // Only while a database still has the old unique index: the go kept.
       if (err.code !== 11000) throw err;
-      attempt = await QuizAttempt.findOne({ quiz: quiz._id, student: student._id });
+      attempt = await attemptFor(quiz, student._id);
     }
-    res.status(201).json({ success: true, data: { review: reviewOf(quiz, attempt) } });
+    const tries = await QuizAttempt.countDocuments(mine);
+    res.status(201).json({ success: true, data: { review: reviewOf(quiz, attempt, tries) } });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }

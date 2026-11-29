@@ -104,6 +104,9 @@ const quizSchema = new mongoose.Schema(
     published: { type: Boolean, default: false },
     opensAt: { type: Date },
     closesAt: { type: Date },
+    // A practice test can be taken again and again (each go is kept, the
+    // latest one is the student's result). A real, one-go exam sets this.
+    oneTry: { type: Boolean, default: false },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true },

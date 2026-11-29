@@ -8,9 +8,10 @@ const Student = require("../src/models/Student");
 const Schedule = require("../src/models/Schedule");
 const Grade = require("../src/models/Grade");
 
-// «الامتحانات الإلكترونية»: a student takes their classroom's quiz once and
-// is marked the moment they send it — the score, and every question with
-// the right answer and, for the wrong ones, why.
+// «الامتحانات الإلكترونية»: a student takes their classroom's quiz — a
+// practice test as often as they like — and is marked the moment they send
+// it: the score, and every question with the right answer and, for the
+// wrong ones, why.
 
 const setUp = async ({ quiz = {} } = {}) => {
   const s = await f.school();
@@ -79,14 +80,57 @@ test("the student sees their classroom's quiz without its answers, sends it, and
     { section: "الإملاء", score: 0, total: 1 },
   ]);
 
-  // Once only: the same result comes back, and the quiz now opens on it.
+  expect(review).toMatchObject({ tries: 1, canRetry: true });
+
+  // The same send again straight away (a double tap) is that go, not a new one.
+  const resent = await st.post(`/api/student/quizzes/${q._id}/submit`, {
+    answers: { [questions[0].id]: 0, [questions[1].id]: 2 },
+  });
+  expect(resent.body.data.review).toMatchObject({ score: 1, tries: 1 });
+  expect(await QuizAttempt.countDocuments()).toBe(1);
+
+  // A practice test: opening it again gives the questions afresh, with the
+  // last result beside them, and still no answers.
+  const reopened = await st.get(`/api/student/quizzes/${q._id}`);
+  expect(reopened.body.data).toMatchObject({ taken: false, tries: 1, last: { score: 1, total: 3, percent: 33 } });
+  expect(reopened.body.data.quiz.questions).toHaveLength(3);
+  expect(JSON.stringify(reopened.body)).not.toContain("explanation");
+  // …and the review of that go on asking for it.
+  const lastReview = await st.get(`/api/student/quizzes/${q._id}?review=1`);
+  expect(lastReview.body.data).toMatchObject({ taken: true, review: { score: 1, total: 3, tries: 1 } });
+
+  // A second go is kept beside the first, and is now the result.
+  const second = await st.post(`/api/student/quizzes/${q._id}/submit`, {
+    answers: { [questions[0].id]: 0, [questions[1].id]: 1, [questions[2].id]: 1 },
+  });
+  expect(second.status).toBe(201);
+  expect(second.body.data.review).toMatchObject({ score: 3, total: 3, percent: 100, tries: 2 });
+  expect(await QuizAttempt.countDocuments()).toBe(2);
+  const listed = await st.get("/api/student/quizzes");
+  expect(listed.body.data.quizzes[0]).toMatchObject({
+    canRetry: true,
+    result: { score: 3, total: 3, percent: 100, tries: 2, best: 3 },
+  });
+  // A worse third go is the result too; the best is still told.
+  await st.post(`/api/student/quizzes/${q._id}/submit`, { answers: {} });
+  const third = await st.get("/api/student/quizzes");
+  expect(third.body.data.quizzes[0].result).toMatchObject({ score: 0, tries: 3, best: 3 });
+});
+
+test("a one-go exam is taken once, and then opens on its review", async () => {
+  const { account, q } = await setUp({ quiz: { oneTry: true } });
+  const st = await f.signIn(account);
+  const questions = (await st.get(`/api/student/quizzes/${q._id}`)).body.data.quiz.questions;
+  const sent = await st.post(`/api/student/quizzes/${q._id}/submit`, { answers: { [questions[0].id]: 0 } });
+  expect(sent.body.data.review).toMatchObject({ score: 1, canRetry: false });
+
   const again = await st.post(`/api/student/quizzes/${q._id}/submit`, { answers: { [questions[1].id]: 1 } });
   expect(again.body.data.review.score).toBe(1);
   expect(await QuizAttempt.countDocuments()).toBe(1);
   const reopened = await st.get(`/api/student/quizzes/${q._id}`);
   expect(reopened.body.data).toMatchObject({ taken: true, review: { score: 1, total: 3 } });
   const listed = await st.get("/api/student/quizzes");
-  expect(listed.body.data.quizzes[0].result).toMatchObject({ score: 1, total: 3, percent: 33 });
+  expect(listed.body.data.quizzes[0]).toMatchObject({ canRetry: false, result: { score: 1, total: 3, tries: 1 } });
 });
 
 test("another classroom, an unpublished quiz, one not yet open and one closed are kept apart", async () => {

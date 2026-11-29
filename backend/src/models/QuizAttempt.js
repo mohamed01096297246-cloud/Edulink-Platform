@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
 
 // One student's go at a Quiz: the choice picked for each question (null for
-// one left blank), marked by the server when it is sent. One per student per
-// quiz — the review shows the right answers, so a second go would be no test.
+// one left blank), marked by the server when it is sent. A practice test can
+// be taken any number of times, each go its own attempt; the newest is the
+// student's result. A quiz with `oneTry` keeps the first go only.
 const quizAttemptSchema = new mongoose.Schema(
   {
     quiz: { type: mongoose.Schema.Types.ObjectId, ref: "Quiz", required: true },
@@ -22,6 +23,8 @@ const quizAttemptSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-quizAttemptSchema.index({ quiz: 1, student: 1 }, { unique: true });
+// Not unique: the old unique { quiz, student } index is dropped on live by
+// scripts/quizRetakes.js.
+quizAttemptSchema.index({ quiz: 1, student: 1, createdAt: -1 });
 
 module.exports = mongoose.model("QuizAttempt", quizAttemptSchema);
