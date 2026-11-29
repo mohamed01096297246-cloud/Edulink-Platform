@@ -331,15 +331,15 @@
     {
       "type": "mcq",
       "section": "Give reason",
-      "text": "Snakes are able to hunt their prey at night, because ......",
+      "text": "An eagle can glide in the air without flapping its wings, because ......",
       "choices": [
-        "they sense the infrared radiation emitted by the bodies of their prey",
-        "their prey glows in the dark",
-        "they see well in visible light",
-        "they feel the prey by conduction"
+        "rising currents of warm air hold it up",
+        "heat reaches it by conduction",
+        "it absorbs infrared rays from the Sun",
+        "cold air rises under its wings"
       ],
       "answer": 0,
-      "explanation": "Warm bodies give off infrared radiation even in the dark (p. 27).",
+      "explanation": "Air near the ground warms, becomes less dense and rises in convection currents that hold the eagle up (Student's Book p. 35).",
       "lesson": "Methods of Heat Transfer"
     },
     {
