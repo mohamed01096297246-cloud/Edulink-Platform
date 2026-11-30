@@ -5,6 +5,7 @@ const Classroom = require("../models/Classroom");
 const { teacherClassroomIds } = require("../utils/teacherClassrooms");
 const { taughtByWhere } = require("../utils/secondLanguage");
 const { sendPushNotifications } = require("../utils/pushNotifications");
+const { schoolNoticeLog, copiesSentWith } = require("../utils/noticeLog");
 const {
   scopeFilter,
   sameSchool,
@@ -382,21 +383,9 @@ exports.getAllNotifications = async (req, res) => {
       });
     }
 
-    // The school's announcement log — deliberately excludes the per-parent
-    // notices generated automatically by a teacher's grading/behavior/
-    // homework/board-note actions, which are the parent's feed, not an
-    // administrative record. Without this, a single grading session buries
-    // every real announcement under one row per student.
-    const notifications = await Notification.find({
-      ...filter,
-      type: { $nin: ["homework", "homeworkGrade", "behavior", "boardNote"] },
-    })
-      .sort({ createdAt: -1 })
-      .populate("createdBy", "firstName lastName role")
-      // So the log can say which classes a narrowed notice went to.
-      .populate({ path: "classrooms", select: "name grade", populate: { path: "grade", select: "name" } });
-
-    res.json(notifications);
+    // The school's announcement log: no automatic notices, and a notice sent
+    // to students one copy each shown once (utils/noticeLog).
+    res.json(await schoolNoticeLog(filter));
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -441,6 +430,27 @@ exports.updateNotification = async (req, res) => {
       return res.status(403).json({ message: "غير مصرح لك بتعديل هذا الإشعار" });
     }
 
+    // A notice sent to students one copy each is edited as one: every copy
+    // takes the new text. A send worded differently per grade or class can't
+    // take one text without losing those wordings, so it can only be deleted.
+    const copies = await copiesSentWith(existing);
+    if (copies) {
+      if (new Set(copies.map((c) => c.message)).size > 1) {
+        return res.status(400).json({
+          message: "الإشعار ده اتبعت بنص مختلف حسب صف الطالب، فمينفعش يتعدل مرة واحدة. تقدر تمسحه وتبعته من جديد.",
+        });
+      }
+      await Notification.updateMany(
+        { _id: { $in: copies.map((c) => c._id) } },
+        { title, message },
+        { runValidators: true },
+      );
+      return res.json({
+        message: `تم تعديل الإشعار عند ${copies.length.toLocaleString("ar-EG")} طالب`,
+        notification: await Notification.findById(notificationId),
+      });
+    }
+
     const notification = await Notification.findByIdAndUpdate(
       notificationId,
       { title, message },
@@ -470,6 +480,13 @@ exports.deleteNotification = async (req, res) => {
       notification.createdBy.toString() !== req.user.id
     ) {
       return res.status(403).json({ message: "غير مصرح لك بحذف هذا الإشعار" });
+    }
+
+    // A notice sent to students one copy each goes from every student at once.
+    const copies = await copiesSentWith(notification);
+    if (copies) {
+      await Notification.deleteMany({ _id: { $in: copies.map((c) => c._id) } });
+      return res.json({ message: `تم حذف الإشعار من عند ${copies.length.toLocaleString("ar-EG")} طالب` });
     }
 
     await notification.deleteOne();

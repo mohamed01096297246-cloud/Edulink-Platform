@@ -161,12 +161,17 @@ const AdminNotifications = () => {
 
   // "لـ فصل 1/1، فصل 1/2" — which classes a narrowed notice went to.
   const audienceLabel = (n) => {
+    // Sent to students only, one copy each — shown once (utils/noticeLog).
+    if (n.toStudents) return `لـ ${n.toStudents.count.toLocaleString("ar-EG")} طالب`;
     if (n.target === "parent") return "خاص";
     if (!n.classrooms?.length) return "للجميع";
     return n.classrooms.length > 3
       ? `لـ ${n.classrooms.length.toLocaleString("ar-EG")} فصول`
       : `لـ ${n.classrooms.map((c) => c.name).join("، ")}`;
   };
+
+  const deletingToStudents = notifications.find((n) => n._id === deleteId)?.toStudents;
+  const editingToStudents = notifications.find((n) => n._id === editingId)?.toStudents;
 
   // تصفية الآباء بناءً على جملة البحث المدخلة
   const filteredParents = parents.filter((p) => {
@@ -236,12 +241,14 @@ const AdminNotifications = () => {
                   <div className="flex gap-4">
                     <div
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                        n.target === "all"
+                        n.toStudents
+                          ? "bg-emerald-100 text-emerald-700"
+                          : n.target === "all"
                           ? "bg-blue-100 text-blue-600"
                           : "bg-amber-100 text-amber-600"
                       }`}
                     >
-                      {n.target === "all" ? (
+                      {n.toStudents || n.target === "all" ? (
                         <Users size={20} />
                       ) : (
                         <User size={20} />
@@ -251,7 +258,9 @@ const AdminNotifications = () => {
                       <div className="flex items-center gap-2 mb-1">
                         <span
                           className={`text-[10px] font-black px-2 py-0.5 rounded uppercase ${
-                            n.target === "all"
+                            n.toStudents
+                              ? "bg-emerald-700 text-white"
+                              : n.target === "all"
                               ? "bg-blue-600 text-white"
                               : "bg-amber-500 text-white"
                           }`}
@@ -260,7 +269,20 @@ const AdminNotifications = () => {
                         </span>
                         <h3 className="font-black text-slate-800">{n.title}</h3>
                       </div>
-                      <p className="text-slate-500 text-sm font-medium">
+                      {n.toStudents && (
+                        <div className="text-xs font-bold text-slate-800 mb-1.5 space-y-0.5">
+                          <p>
+                            للطلاب فقط
+                            {n.toStudents.grades.length > 0 && ` — ${n.toStudents.grades.join("، ")}`}
+                          </p>
+                          {n.toStudents.wordings > 1 && (
+                            <p className="text-amber-800">
+                              النص مختلف حسب صف الطالب ({n.toStudents.wordings.toLocaleString("ar-EG")} صيغ)، واللي ظاهر هنا واحدة منها
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      <p className="text-slate-500 text-sm font-medium whitespace-pre-line">
                         {n.message}
                       </p>
                       <p className="text-[10px] text-slate-400 font-bold mt-2 uppercase tracking-widest">
@@ -270,6 +292,8 @@ const AdminNotifications = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity self-end md:self-start">
+                    {/* One text can't replace wordings that differ per grade. */}
+                    {!(n.toStudents?.wordings > 1) && (
                     <button
                       onClick={() => {
                         setEditingId(n._id);
@@ -285,6 +309,7 @@ const AdminNotifications = () => {
                     >
                       <Edit size={18} />
                     </button>
+                    )}
                     <button
                       onClick={() => setDeleteId(n._id)}
                       className="p-2 text-slate-400 hover:text-rose-600 hover:bg-white rounded-lg transition-all"
@@ -314,6 +339,11 @@ const AdminNotifications = () => {
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-8 space-y-5">
+              {editingToStudents && (
+                <p className="text-sm font-black text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-2xl px-4 py-3">
+                  التعديل هيوصل للـ {editingToStudents.count.toLocaleString("ar-EG")} طالب اللي اتبعتلهم الإشعار.
+                </p>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {!editingId && (
                 <div className="space-y-1.5">
@@ -542,6 +572,11 @@ const AdminNotifications = () => {
               <p className="text-sm font-medium text-slate-500">
                 هل أنت متأكد من حذف هذا الإشعار؟ لا يمكن التراجع عن هذا الإجراء.
               </p>
+              {deletingToStudents && (
+                <p className="text-sm font-black text-rose-700">
+                  هيتمسح من عند الـ {deletingToStudents.count.toLocaleString("ar-EG")} طالب اللي وصلهم.
+                </p>
+              )}
             </div>
             <div className="flex gap-3">
               <button

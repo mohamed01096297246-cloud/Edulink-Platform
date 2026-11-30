@@ -4,7 +4,7 @@ const Student = require("../models/Student");
 const Schedule = require("../models/Schedule");
 const Attendance = require("../models/Attendance");
 const StaffAttendance = require("../models/StaffAttendance");
-const Notification = require("../models/Notification");
+const { schoolNoticeLog } = require("../utils/noticeLog");
 const { sendCredentialsEmail } = require("../utils/emailService");
 const {
   generatePassword,
@@ -201,17 +201,10 @@ exports.getAdminDashboard = async (req, res) => {
         present: studentsPresent,
         absent: studentsAbsent,
       },
-      // Admins care about school announcements here, not the per-parent
-      // notices a teacher's grading/behavior/homework actions generate —
-      // those belong to the parent's own feed and would otherwise bury
-      // every real announcement. $nin (rather than type: "broadcast")
-      // keeps pre-`type` legacy announcements visible too.
-      latestNotifications: await Notification.find({
-        ...filter,
-        type: { $nin: ["homework", "homeworkGrade", "behavior", "boardNote"] },
-      })
-        .sort({ createdAt: -1 })
-        .limit(5),
+      // School announcements only, the same log as the «الإشعارات» page
+      // (utils/noticeLog): no automatic notices, and a notice sent to
+      // students one copy each counted once.
+      latestNotifications: await schoolNoticeLog(filter, { limit: 5 }),
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
