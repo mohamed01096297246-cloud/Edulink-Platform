@@ -17,6 +17,7 @@ const { hasWeeklyEval } = require("../utils/schoolMonths");
 const { skipsInWindow, skipsAt } = require("../utils/markingSkips");
 const { isAbsent, isWithdrawn } = require("../utils/absentMark");
 const Grade = require("../models/Grade");
+const School = require("../models/School");
 const { stageOfGrade } = require("../utils/stages");
 const { studentPerformance } = require("../utils/studentPerformance");
 const { schoolTimezone, schoolToday } = require("../utils/schoolDay");
@@ -24,8 +25,12 @@ const { schoolTimezone, schoolToday } = require("../utils/schoolDay");
 // «مستوى أولادي» shows a primary-stage child's level overall and in each
 // subject, with each subject's marks behind it — the student's «أدائي»,
 // read by the parent (Mohamed, 2026-12-05). Every other child keeps the
-// activity summary (getStudentReport). Stages listed here get the levels.
+// activity summary (getStudentReport). Stages listed here get the levels,
+// in a school with School.features.parentLevels on — the demo school only
+// until Mohamed has seen it and approved it for real parents.
 const LEVELS_STAGES = new Set(["primary"]);
+const schoolHasLevels = async (schoolId) =>
+  Boolean(schoolId && (await School.findById(schoolId).select("features").lean())?.features?.parentLevels);
 
 exports.getParentDashboard = async (req, res) => {
   try {
@@ -87,7 +92,7 @@ exports.getParentDashboard = async (req, res) => {
             stage: stage || null,
             // «مستوى أولادي» opens on the levels (getPerformance) rather than
             // the activity summary. An app from before reads neither.
-            levelsReport: LEVELS_STAGES.has(stage),
+            levelsReport: LEVELS_STAGES.has(stage) && (await schoolHasLevels(student.school)),
           },
           attendance: { present, absent, totalDays: attendance.length },
           behaviors,

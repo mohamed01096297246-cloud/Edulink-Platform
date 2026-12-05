@@ -65,6 +65,11 @@ const schoolSchema = new mongoose.Schema(
       // every subject (controllers/studentAppController.js). Off unless
       // turned on for the school: Future on, Al-Rahma off.
       reportAfterTest: { type: Boolean, default: false },
+      // «مستوى أولادي» as levels for a primary-stage child
+      // (parentController.getParentDashboard levelsReport). Off unless turned
+      // on for the school: the demo school only, until Mohamed approves it
+      // for real parents (2026-12-05).
+      parentLevels: { type: Boolean, default: false },
     },
 
     // The school's own shared inbox for parents' login credentials. Most

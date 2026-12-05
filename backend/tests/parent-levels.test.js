@@ -10,7 +10,7 @@ const lesson = (s, c, sub, t, period) =>
   Schedule.create({ school: s._id, classroom: c._id, subject: sub._id, teacher: t._id, day: "sun", period, startTime: "08:00", endTime: "08:45" });
 
 test("a primary child's parent gets the levels: subjects, weeks and monthly tests", async () => {
-  const s = await f.school();
+  const s = await f.school({ features: { parentLevels: true } });
   // No stage set, as at Al-Rahma: the grade's name places it.
   const g = await f.grade(s, { name: "الصف الرابع الابتدائي" });
   const c = await f.classroom(g);
@@ -58,6 +58,16 @@ test("a primary child's parent gets the levels: subjects, weeks and monthly test
   ]);
   // Outside the total: sent, and the app leaves it out, as on «أدائي».
   expect(bySubject["الدين"].inTotal).toBe(false);
+});
+
+test("a primary child in a school without the switch keeps the activity summary", async () => {
+  const s = await f.school();
+  const g = await f.grade(s, { name: "الصف الأول الابتدائي" });
+  const c = await f.classroom(g);
+  const { parent } = await f.student(c);
+
+  const info = (await (await f.signIn(parent)).get("/api/parent/dashboard")).body.children[0].studentInfo;
+  expect(info).toMatchObject({ stage: "primary", levelsReport: false });
 });
 
 test("a preparatory child keeps the activity summary", async () => {
