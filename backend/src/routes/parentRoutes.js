@@ -7,6 +7,7 @@ const {
   getWeekEvaluation,
   getHomeworkWeek,
   getMonthlyTests,
+  getPerformance,
 } = require("../controllers/parentController");
 const { protect, authorize, requireUserFeature } = require("../middleware/authMiddleware");
 
@@ -38,6 +39,14 @@ router.get(
   authorize("parent"),
   requireUserFeature("grades"),
   getMonthlyTests
+);
+// «مستوى أولادي» for a primary-stage child — the same switch as the page.
+router.get(
+  "/performance/:studentId",
+  protect,
+  authorize("parent"),
+  requireUserFeature("report"),
+  getPerformance
 );
 
 module.exports = router;

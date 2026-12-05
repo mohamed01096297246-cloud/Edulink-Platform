@@ -16,6 +16,16 @@ const { subjectsTakenBy } = require("../utils/secondLanguage");
 const { hasWeeklyEval } = require("../utils/schoolMonths");
 const { skipsInWindow, skipsAt } = require("../utils/markingSkips");
 const { isAbsent, isWithdrawn } = require("../utils/absentMark");
+const Grade = require("../models/Grade");
+const { stageOfGrade } = require("../utils/stages");
+const { studentPerformance } = require("../utils/studentPerformance");
+const { schoolTimezone, schoolToday } = require("../utils/schoolDay");
+
+// «مستوى أولادي» shows a primary-stage child's level overall and in each
+// subject, with each subject's marks behind it — the student's «أدائي»,
+// read by the parent (Mohamed, 2026-12-05). Every other child keeps the
+// activity summary (getStudentReport). Stages listed here get the levels.
+const LEVELS_STAGES = new Set(["primary"]);
 
 exports.getParentDashboard = async (req, res) => {
   try {
@@ -59,6 +69,11 @@ exports.getParentDashboard = async (req, res) => {
           .populate("exam", "title subject totalMarks")
           .sort({ createdAt: -1 });
 
+        const gradeDoc = student.classroom
+          ? await Grade.findById(student.classroom.grade).select("name stage").lean()
+          : null;
+        const stage = stageOfGrade(gradeDoc);
+
         return {
           studentInfo: {
             id: student._id,
@@ -69,6 +84,10 @@ exports.getParentDashboard = async (req, res) => {
             // How the child's stage is marked (utils/gradebook.js) — weekly40
             // has the term's two tests where classic has a monthly test.
             gradebook: student.classroom ? await schemeForClassroom(student.classroom) : DEFAULT_SCHEME,
+            stage: stage || null,
+            // «مستوى أولادي» opens on the levels (getPerformance) rather than
+            // the activity summary. An app from before reads neither.
+            levelsReport: LEVELS_STAGES.has(stage),
           },
           attendance: { present, absent, totalDays: attendance.length },
           behaviors,
@@ -336,6 +355,37 @@ exports.getMonthlyTests = async (req, res) => {
     }
 
     res.status(200).json({ success: true, data: await testMarksOf(student) });
+  } catch (err) {
+    res.status(500).json({ message: "خطأ داخلي في السيرفر: " + err.message });
+  }
+};
+
+// «مستوى أولادي» for a primary-stage child: the child's standing in every
+// subject over a term — the very numbers the student's «أدائي» reads
+// (utils/studentPerformance.js): weeks, month averages, the monthly tests,
+// homework and attendance. ?term=1|2, the current term by default.
+exports.getPerformance = async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.studentId)
+      .populate("classroom", "name grade school academicYear")
+      .populate("grade", "name stage");
+    if (!student) {
+      return res.status(404).json({ message: "الطالب غير موجود" });
+    }
+
+    const parentUser = await User.findById(req.user.id);
+    const linkedIds = (parentUser?.linkedStudents || []).map(String);
+    if (String(student.parent) !== req.user.id && !linkedIds.includes(String(student._id))) {
+      return res.status(403).json({ message: "غير مصرح لك بعرض مستوى هذا الطالب." });
+    }
+
+    if (!student.classroom) {
+      return res.status(200).json({ success: true, data: { subjects: [] } });
+    }
+
+    const { startOfDay } = schoolToday(await schoolTimezone(student.school));
+    const data = await studentPerformance({ student, term: req.query.term, today: startOfDay });
+    res.status(200).json({ success: true, data });
   } catch (err) {
     res.status(500).json({ message: "خطأ داخلي في السيرفر: " + err.message });
   }

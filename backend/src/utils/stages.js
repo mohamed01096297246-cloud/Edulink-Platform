@@ -28,4 +28,8 @@ const guessStage = (gradeName = "") => {
   return null;
 };
 
-module.exports = { STAGES, STAGE_LABELS, stageLabel, guessStage };
+// The stage a grade is in: the one an admin set, else read off its name — so
+// Al-Rahma's grades, all unset, still read as primary.
+const stageOfGrade = (grade) => grade?.stage || guessStage(grade?.name);
+
+module.exports = { STAGES, STAGE_LABELS, stageLabel, guessStage, stageOfGrade };
