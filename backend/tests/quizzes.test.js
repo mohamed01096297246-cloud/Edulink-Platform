@@ -323,7 +323,9 @@ test.each(QUIZ_FILES)("the quiz file %s is a valid quiz: every answer one of its
     questions: spec.questions,
   });
   await expect(quiz.validate()).resolves.toBeUndefined();
-  expect(spec.questions.length).toBeGreaterThanOrEqual(25);
+  // A practice test is long; a copy of the real paper (`paper`) has the
+  // paper's own items — 15 or 18 for the German end-of-term exam.
+  expect(spec.questions.length).toBeGreaterThanOrEqual(spec.paper ? 10 : 25);
   // Listening, reading and poetry questions are asked on the text shown.
   spec.questions
     // ("Complete" alone is the English text with numbered blanks; "Complete

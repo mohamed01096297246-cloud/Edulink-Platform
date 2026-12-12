@@ -1,0 +1,249 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (١ من ٣) - لغة ألمانية - الصف الأول الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 1 und 2 (Ping Pong 1/1) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس فاطمة",
+  "source": "End-of-term practice paper 1 of 3 (Mohamed, 2026-12-12: «كل امتحان كامل زي اخر الترم بالظبط», «الامتحانات عايزها الكتروني علي التطبيق»). Built to the ministry exam specification 2026/2027, German (second foreign language), 1st prep: I. Bild und Satz 4×2, II. Grammatik 4×2, III. unpassendes Wort 5×2, IV. Dialog 2×2 = 30. Same items as the paper version in 04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027.",
+  "passages": [
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Lukas und Nour",
+      "text": "Lukas: Hallo! Ich bin Lukas. Und du?\nNour: ......(1)......\nLukas: ......(2)......?\nNour: Ich wohne in Kairo. Und du?\nLukas: In Berlin."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t1-a.png",
+      "points": 2,
+      "text": "Bild a: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Ich komme aus Deutschland.",
+        "Guten Morgen, Mama!",
+        "Ich bin zwölf Jahre alt.",
+        "Er spielt Basketball."
+      ],
+      "answer": 3,
+      "explanation": "Der Junge spielt Basketball: Er spielt Basketball.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t1-b.png",
+      "points": 2,
+      "text": "Bild b: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Ich komme aus Deutschland.",
+        "Guten Morgen, Mama!",
+        "Ich bin zwölf Jahre alt.",
+        "Er spielt Basketball."
+      ],
+      "answer": 0,
+      "explanation": "Die Fahne ist schwarz-rot-gold: Deutschland. Ich komme aus Deutschland.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t1-c.png",
+      "points": 2,
+      "text": "Bild c: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Ich komme aus Deutschland.",
+        "Guten Morgen, Mama!",
+        "Ich bin zwölf Jahre alt.",
+        "Er spielt Basketball."
+      ],
+      "answer": 2,
+      "explanation": "12 = zwölf: Ich bin zwölf Jahre alt.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t1-d.png",
+      "points": 2,
+      "text": "Bild d: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Ich komme aus Deutschland.",
+        "Guten Morgen, Mama!",
+        "Ich bin zwölf Jahre alt.",
+        "Er spielt Basketball."
+      ],
+      "answer": 1,
+      "explanation": "Die Sonne, es ist Morgen: Guten Morgen, Mama!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Wie ...... du? – Ich heiße Karim.",
+      "choices": [
+        "heiße",
+        "heißen",
+        "heißt",
+        "bin"
+      ],
+      "answer": 2,
+      "explanation": "heißen: ich heiße, du heißt. Wie heißt du?",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "...... kommst du? – Aus Österreich.",
+      "choices": [
+        "Woher",
+        "Wo",
+        "Wer",
+        "Wie alt"
+      ],
+      "answer": 0,
+      "explanation": "Die Antwort „Aus …“ zeigt das Land: Woher kommst du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Ich ...... dreizehn Jahre alt.",
+      "choices": [
+        "bist",
+        "ist",
+        "habe",
+        "bin"
+      ],
+      "answer": 3,
+      "explanation": "sein: ich bin, du bist, er / sie ist.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "...... du Tennis? – Ja, klar!",
+      "choices": [
+        "Spiele",
+        "Spielst",
+        "Spielt",
+        "Spielen"
+      ],
+      "answer": 1,
+      "explanation": "Ja-/Nein-Frage: das Verb zuerst. spielen: du spielst → Spielst du Tennis?",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Deutschland – Köln – Österreich – Ägypten",
+      "choices": [
+        "Deutschland",
+        "Köln",
+        "Österreich",
+        "Ägypten"
+      ],
+      "answer": 1,
+      "explanation": "Deutschland, Österreich und Ägypten sind Länder. Köln ist eine Stadt (مدينة).",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? sieben – elf – zwanzig – Hallo",
+      "choices": [
+        "sieben",
+        "elf",
+        "zwanzig",
+        "Hallo"
+      ],
+      "answer": 3,
+      "explanation": "sieben, elf und zwanzig sind Zahlen. Hallo ist ein Gruß (تحية).",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Arabisch – Fußball – Tennis – Volleyball",
+      "choices": [
+        "Arabisch",
+        "Fußball",
+        "Tennis",
+        "Volleyball"
+      ],
+      "answer": 0,
+      "explanation": "Fußball, Tennis und Volleyball sind Spiele. Arabisch ist eine Sprache (لغة).",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Wo – Wer – Tag – Woher",
+      "choices": [
+        "Wo",
+        "Wer",
+        "Tag",
+        "Woher"
+      ],
+      "answer": 2,
+      "explanation": "Wo, Wer und Woher sind Fragewörter. Tag ist ein Nomen (يوم).",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? komme – heiße – wohne – Kairo",
+      "choices": [
+        "komme",
+        "heiße",
+        "wohne",
+        "Kairo"
+      ],
+      "answer": 3,
+      "explanation": "komme, heiße und wohne sind Verben. Kairo ist eine Stadt.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "Wie heißt du?",
+        "Ich wohne in Kairo.",
+        "Ich heiße Nour.",
+        "Ich bin zwölf Jahre alt."
+      ],
+      "answer": 2,
+      "explanation": "Lukas sagt seinen Namen und fragt „Und du?“. Nour sagt ihren Namen: Ich heiße Nour.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Wo wohnst du?",
+        "Woher kommst du?",
+        "Wie alt bist du?",
+        "Wo wohnt sie?"
+      ],
+      "answer": 0,
+      "explanation": "Nour antwortet „Ich wohne in Kairo.“ Also fragt Lukas: Wo wohnst du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    }
+  ]
+}

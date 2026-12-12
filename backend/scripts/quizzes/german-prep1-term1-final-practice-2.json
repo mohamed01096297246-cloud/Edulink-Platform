@@ -1,0 +1,249 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (٢ من ٣) - لغة ألمانية - الصف الأول الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 1 und 2 (Ping Pong 1/1) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس فاطمة",
+  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-12: «كل امتحان كامل زي اخر الترم بالظبط», «الامتحانات عايزها الكتروني علي التطبيق»). Built to the ministry exam specification 2026/2027, German (second foreign language), 1st prep: I. Bild und Satz 4×2, II. Grammatik 4×2, III. unpassendes Wort 5×2, IV. Dialog 2×2 = 30. Same items as the paper version in 04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027.",
+  "passages": [
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Tim und Mona",
+      "text": "Tim: Hallo, Mona! ......(1)......?\nMona: Das ist Martina. Sie kommt aus Österreich.\nTim: ......(2)......?\nMona: Sie ist dreizehn Jahre alt."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-a.png",
+      "points": 2,
+      "text": "Bild a: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Sie spielt Volleyball.",
+        "Neun plus sieben ist sechzehn.",
+        "Guten Abend!",
+        "Hallo, hier ist Anne."
+      ],
+      "answer": 1,
+      "explanation": "9 + 7 = 16: Neun plus sieben ist sechzehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-b.png",
+      "points": 2,
+      "text": "Bild b: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Sie spielt Volleyball.",
+        "Neun plus sieben ist sechzehn.",
+        "Guten Abend!",
+        "Hallo, hier ist Anne."
+      ],
+      "answer": 3,
+      "explanation": "Das Mädchen telefoniert: Hallo, hier ist Anne.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-c.png",
+      "points": 2,
+      "text": "Bild c: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Sie spielt Volleyball.",
+        "Neun plus sieben ist sechzehn.",
+        "Guten Abend!",
+        "Hallo, hier ist Anne."
+      ],
+      "answer": 2,
+      "explanation": "Die Sonne geht unter, es ist Abend: Guten Abend!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-d.png",
+      "points": 2,
+      "text": "Bild d: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Sie spielt Volleyball.",
+        "Neun plus sieben ist sechzehn.",
+        "Guten Abend!",
+        "Hallo, hier ist Anne."
+      ],
+      "answer": 0,
+      "explanation": "Das Mädchen spielt Volleyball: Sie spielt Volleyball.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Ich ...... in Alexandria.",
+      "choices": [
+        "wohnst",
+        "wohnt",
+        "wohne",
+        "wohnen"
+      ],
+      "answer": 2,
+      "explanation": "wohnen: ich wohne, du wohnst.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Sandy ...... gut Deutsch.",
+      "choices": [
+        "spricht",
+        "spreche",
+        "sprichst",
+        "sprechen"
+      ],
+      "answer": 0,
+      "explanation": "sprechen: ich spreche, du sprichst, er / sie spricht. Sandy → sie spricht.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "...... heißt du? – Mona.",
+      "choices": [
+        "Wer",
+        "Wo",
+        "Woher",
+        "Wie"
+      ],
+      "answer": 3,
+      "explanation": "Nach dem Namen fragen wir: Wie heißt du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Ich ...... aus Ägypten.",
+      "choices": [
+        "kommst",
+        "komme",
+        "kommt",
+        "kommen"
+      ],
+      "answer": 1,
+      "explanation": "kommen: ich komme, du kommst.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Berlin – Spanien – Hamburg – München",
+      "choices": [
+        "Berlin",
+        "Spanien",
+        "Hamburg",
+        "München"
+      ],
+      "answer": 1,
+      "explanation": "Berlin, Hamburg und München sind Städte. Spanien ist ein Land (دولة).",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Deutsch – Englisch – Arabisch – Italien",
+      "choices": [
+        "Deutsch",
+        "Englisch",
+        "Arabisch",
+        "Italien"
+      ],
+      "answer": 3,
+      "explanation": "Deutsch, Englisch und Arabisch sind Sprachen. Italien ist ein Land.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? wer – ich – du – sie",
+      "choices": [
+        "wer",
+        "ich",
+        "du",
+        "sie"
+      ],
+      "answer": 0,
+      "explanation": "ich, du und sie sind Pronomen (ضمائر). wer ist ein Fragewort.",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Peter – Monika – Bonn – Klaus",
+      "choices": [
+        "Peter",
+        "Monika",
+        "Bonn",
+        "Klaus"
+      ],
+      "answer": 2,
+      "explanation": "Peter, Monika und Klaus sind Namen. Bonn ist eine Stadt.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? drei – zehn – null – Karten",
+      "choices": [
+        "drei",
+        "zehn",
+        "null",
+        "Karten"
+      ],
+      "answer": 3,
+      "explanation": "drei, zehn und null sind Zahlen. Karten ist ein Spiel.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "Wie heißt du?",
+        "Woher kommt sie?",
+        "Wer ist das?",
+        "Wo wohnt sie?"
+      ],
+      "answer": 2,
+      "explanation": "Mona antwortet „Das ist Martina.“ Also fragt Tim nach der Person: Wer ist das?",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Wie alt ist sie?",
+        "Wie alt bist du?",
+        "Wie alt ist er?",
+        "Woher kommt sie?"
+      ],
+      "answer": 0,
+      "explanation": "Mona antwortet „Sie ist dreizehn Jahre alt.“ Martina → sie: Wie alt ist sie?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    }
+  ]
+}

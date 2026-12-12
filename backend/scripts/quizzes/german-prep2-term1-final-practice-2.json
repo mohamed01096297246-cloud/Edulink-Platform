@@ -1,0 +1,303 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (٢ من ٣) - لغة ألمانية - الصف الثاني الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 5 und 6 (Ping Pong 1/2) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس إيريني",
+  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-12: «واعمل امتحانات تانيه بالمرة», electronic on the app). Built to the ministry exam specification 2026/2027, German (second foreign language), 2nd prep: I. Texterfassung A 3×2 + B 3×2 (Ja/Nein: pick the right answer sentence), II. Grammatik A 3×1 + B 3×1, III. Schreib die Sätze richtig! 3×2 (pick the right sentence), IV. Dialog 3×2 = 30.",
+  "passages": [
+    {
+      "key": "text",
+      "kind": "reading",
+      "title": "Text: Paul aus Bremen",
+      "text": "Hallo! Ich heiße Paul. Ich bin vierzehn Jahre alt und gehe in die Klasse 8b. Meine Schule ist ein Gymnasium in Bremen. Am Donnerstag habe ich sechs Stunden. In der ersten Stunde habe ich Physik. Dann habe ich zwei Stunden Englisch. In der vierten Stunde haben wir Sport. In Sport turnen wir und spielen Fußball. Sport ist mein Lieblingsfach. In Sport habe ich eine Eins, aber in Physik habe ich eine Vier. Am Freitag ist Wandertag. Das ist toll!"
+    },
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Mia und Ben",
+      "text": "Mia: Hallo, Ben! ......(1)......?\nBen: Das ist mein Malkasten.\nMia: ......(2)......?\nBen: Nein, das ist nicht mein Pinsel. Das ist Tims Pinsel.\nMia: Und wo ist deine Schere?\nBen: ......(3)......"
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "In welche Klasse geht Paul?",
+      "choices": [
+        "In die 8a.",
+        "In die 4b.",
+        "In die 8b.",
+        "In die 6c."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Ich … gehe in die Klasse 8b.“",
+      "lesson": "Schule in Deutschland: Schulen und Noten"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Wie viele Stunden hat Paul am Donnerstag?",
+      "choices": [
+        "Sechs.",
+        "Vier.",
+        "Fünf.",
+        "Zwei."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Am Donnerstag habe ich sechs Stunden.“ (zwei = nur Englisch)",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Was machen die Schüler in Sport?",
+      "choices": [
+        "Sie singen.",
+        "Sie malen.",
+        "Sie machen Experimente.",
+        "Sie turnen und spielen Fußball."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „In Sport turnen wir und spielen Fußball.“",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Hat Paul in der ersten Stunde Englisch?",
+      "choices": [
+        "Ja, er hat in der ersten Stunde Englisch.",
+        "Nein, er hat in der ersten Stunde Physik.",
+        "Nein, er hat in der ersten Stunde Sport.",
+        "Nein, ich habe in der ersten Stunde Physik."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „In der ersten Stunde habe ich Physik.“ Wir antworten über Paul → er hat.",
+      "lesson": "Texterfassung: Paul aus Bremen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Hat Paul in Sport eine Eins?",
+      "choices": [
+        "Nein, er hat in Sport eine Vier.",
+        "Ja, er hat in Sport eine Eins.",
+        "Ja, sie hat in Sport eine Eins.",
+        "Nein, er hat in Sport keine Note."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „In Sport habe ich eine Eins.“ Die Vier hat er in Physik.",
+      "lesson": "Texterfassung: Paul aus Bremen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Ist Pauls Schule eine Grundschule?",
+      "choices": [
+        "Ja, sie ist eine Grundschule.",
+        "Nein, sie ist eine Realschule.",
+        "Nein, er ist ein Gymnasium.",
+        "Nein, sie ist ein Gymnasium."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Meine Schule ist ein Gymnasium.“ die Schule → sie. (Die Grundschule ist nur Klasse 1–4.)",
+      "lesson": "Texterfassung: Paul aus Bremen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Das sind ...... Bücher.",
+      "choices": [
+        "meine",
+        "mein",
+        "ein",
+        "eine"
+      ],
+      "answer": 0,
+      "explanation": "Plural: meine Bücher. Mit dem Plural gibt es kein „ein“.",
+      "lesson": "mein / dein"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich habe Kunst in der ...... Stunde.",
+      "choices": [
+        "dritte",
+        "drei",
+        "dritten",
+        "dritter"
+      ],
+      "answer": 2,
+      "explanation": "in der + Ordinalzahl mit -en: in der dritten Stunde.",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ist das dein Lineal? – Nein, das ist ...... mein Lineal.",
+      "choices": [
+        "kein",
+        "keine",
+        "nein",
+        "nicht"
+      ],
+      "answer": 3,
+      "explanation": "Vor mein / dein steht nicht: Das ist nicht mein Lineal.",
+      "lesson": "kein / keine / nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Du ...... gut Deutsch. (sprechen)",
+      "choices": [
+        "sprechst",
+        "spricht",
+        "sprichst",
+        "sprechen"
+      ],
+      "answer": 2,
+      "explanation": "sprechen: e → i mit du und er: du sprichst, er spricht.",
+      "lesson": "Verben: sein, haben, sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wir ...... heute Fußball spielen. (möchten)",
+      "choices": [
+        "möchten",
+        "möchtet",
+        "möchte",
+        "möchtest"
+      ],
+      "answer": 0,
+      "explanation": "möchten: wir möchten. Das zweite Verb (spielen) steht am Ende.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... ist die Deutschlehrerin? – Frau Schulz.",
+      "choices": [
+        "Was",
+        "Wer",
+        "Wann",
+        "Wo"
+      ],
+      "answer": 1,
+      "explanation": "Die Antwort ist eine Person: Wer?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Schere – brauchen – ich – eine",
+      "choices": [
+        "Ich brauchen eine Schere.",
+        "Ich eine Schere brauche.",
+        "Ich brauche eine Schere.",
+        "Eine Schere ich brauche."
+      ],
+      "answer": 2,
+      "explanation": "brauchen: ich brauche. Das Verb an Position 2: Ich brauche eine Schere.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Fußball – spielen – Tim – gern",
+      "choices": [
+        "Tim spielen gern Fußball.",
+        "Tim spielt gern Fußball.",
+        "Tim gern Fußball spielt.",
+        "Gern Tim spielt Fußball."
+      ],
+      "answer": 1,
+      "explanation": "spielen: er spielt. Das Verb an Position 2: Tim spielt gern Fußball.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Sport – Wann – ihr – haben?",
+      "choices": [
+        "Wann haben ihr Sport?",
+        "Wann ihr habt Sport?",
+        "Wann hat ihr Sport?",
+        "Wann habt ihr Sport?"
+      ],
+      "answer": 3,
+      "explanation": "W-Frage: Wann + Verb + ihr. haben: ihr habt.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "Was ist das?",
+        "Wer ist das?",
+        "Wo ist das?",
+        "Wie findest du das?"
+      ],
+      "answer": 0,
+      "explanation": "Ben antwortet „Das ist mein Malkasten.“ – ein Ding. Also: Was ist das?",
+      "lesson": "Dialog und Alltagssituationen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Ist das mein Pinsel?",
+        "Ist das ein Pinsel?",
+        "Ist das dein Pinsel?",
+        "Wo ist dein Pinsel?"
+      ],
+      "answer": 2,
+      "explanation": "Ben antwortet „Nein, das ist nicht mein Pinsel.“ Also fragt Mia: Ist das dein Pinsel?",
+      "lesson": "mein / dein"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (3) im Dialog?",
+      "choices": [
+        "Sie ist in der Tasche.",
+        "Er ist in der Tasche.",
+        "Es ist in der Tasche.",
+        "Das ist keine Schere."
+      ],
+      "answer": 0,
+      "explanation": "die Schere → sie: Sie ist in der Tasche.",
+      "lesson": "Schulsachen: der, das, die – ein, eine"
+    }
+  ]
+}

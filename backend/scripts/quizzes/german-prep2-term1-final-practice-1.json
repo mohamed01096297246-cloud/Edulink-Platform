@@ -1,0 +1,303 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (١ من ٣) - لغة ألمانية - الصف الثاني الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 5 und 6 (Ping Pong 1/2) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس إيريني",
+  "source": "End-of-term practice paper 1 of 3 (Mohamed, 2026-12-12: «واعمل امتحانات تانيه بالمرة», electronic on the app). Built to the ministry exam specification 2026/2027, German (second foreign language), 2nd prep: I. Texterfassung A 3×2 + B 3×2 (Ja/Nein: pick the right answer sentence), II. Grammatik A 3×1 + B 3×1, III. Schreib die Sätze richtig! 3×2 (pick the right sentence), IV. Dialog 3×2 = 30.",
+  "passages": [
+    {
+      "key": "text",
+      "kind": "reading",
+      "title": "Text: Linas Dienstag",
+      "text": "Das ist Lina. Sie ist dreizehn Jahre alt und geht in die Klasse 8a. Am Dienstag hat Lina fünf Stunden. In der ersten Stunde hat sie Englisch. Dann hat sie zwei Stunden Mathe. Herr Becker ist der Mathelehrer. Er ist sehr nett. In der vierten Stunde hat Lina Musik. In Musik singen die Schüler. Musik ist Linas Lieblingsfach. In der fünften Stunde hat sie Chemie. Lina findet Chemie langweilig. Am Samstag und am Sonntag hat sie frei."
+    },
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Sara und Ali",
+      "text": "Sara: Hallo, Ali! Was hast du heute in der ersten Stunde?\nAli: ......(1)......\nSara: ......(2)......?\nAli: Mathe ist toll! Ich rechne gern.\nSara: ......(3)......?\nAli: Mein Lieblingsfach ist Sport."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Was hat Lina in der ersten Stunde?",
+      "choices": [
+        "Mathe.",
+        "Musik.",
+        "Englisch.",
+        "Chemie."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „In der ersten Stunde hat sie Englisch.“",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Wer ist Herr Becker?",
+      "choices": [
+        "Der Mathelehrer.",
+        "Der Musiklehrer.",
+        "Linas Bruder.",
+        "Der Hausmeister."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Herr Becker ist der Mathelehrer.“",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Was machen die Schüler in Musik?",
+      "choices": [
+        "Sie malen.",
+        "Sie rechnen.",
+        "Sie turnen.",
+        "Sie singen."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „In Musik singen die Schüler.“",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Hat Lina am Dienstag fünf Stunden?",
+      "choices": [
+        "Nein, sie hat am Dienstag sechs Stunden.",
+        "Ja, sie hat am Dienstag fünf Stunden.",
+        "Ja, er hat am Dienstag fünf Stunden.",
+        "Nein, sie hat am Dienstag frei."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Am Dienstag hat Lina fünf Stunden.“ Lina → sie.",
+      "lesson": "Texterfassung: Linas Dienstag"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Ist Chemie Linas Lieblingsfach?",
+      "choices": [
+        "Ja, Chemie ist Linas Lieblingsfach.",
+        "Nein, Musik ist Linas Lieblingsfach.",
+        "Nein, Mathe ist Linas Lieblingsfach.",
+        "Nein, Englisch ist Linas Lieblingsfach."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Musik ist Linas Lieblingsfach.“ Chemie findet sie langweilig.",
+      "lesson": "Texterfassung: Linas Dienstag"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Findet Lina Chemie interessant?",
+      "choices": [
+        "Ja, sie findet Chemie interessant.",
+        "Nein, sie findet Musik langweilig.",
+        "Ja, er findet Chemie toll.",
+        "Nein, sie findet Chemie langweilig."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Lina findet Chemie langweilig.“",
+      "lesson": "Texterfassung: Linas Dienstag"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ist das ein Lineal? – Nein, das ist ...... Lineal.",
+      "choices": [
+        "kein",
+        "keine",
+        "nicht",
+        "nein"
+      ],
+      "answer": 0,
+      "explanation": "ein Lineal → kein Lineal (das Lineal).",
+      "lesson": "kein / keine / nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo ist ...... Tasche? – Hier!",
+      "choices": [
+        "dein",
+        "ein",
+        "deine",
+        "kein"
+      ],
+      "answer": 2,
+      "explanation": "die Tasche ist feminin: deine Tasche.",
+      "lesson": "mein / dein"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wir haben ...... Freitag Sport.",
+      "choices": [
+        "im",
+        "in der",
+        "um",
+        "am"
+      ],
+      "answer": 3,
+      "explanation": "Tage mit „am“: am Freitag, am Montag.",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ihr ...... heute Kunst. (haben)",
+      "choices": [
+        "hat",
+        "haben",
+        "habt",
+        "habe"
+      ],
+      "answer": 2,
+      "explanation": "haben: ihr habt.",
+      "lesson": "Verben: sein, haben, sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Woher ...... ihr? (kommen)",
+      "choices": [
+        "kommt",
+        "kommen",
+        "kommst",
+        "komme"
+      ],
+      "answer": 0,
+      "explanation": "kommen: ihr kommt. Woher kommt ihr?",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Stunden Englisch habt ihr? – Vier.",
+      "choices": [
+        "Wann",
+        "Wie viele",
+        "Wer",
+        "Was"
+      ],
+      "answer": 1,
+      "explanation": "Die Antwort ist eine Zahl: Wie viele Stunden?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Lieblingsfach – mein – sein – Deutsch",
+      "choices": [
+        "Mein Lieblingsfach sein Deutsch.",
+        "Mein Lieblingsfach Deutsch ist.",
+        "Mein Lieblingsfach ist Deutsch.",
+        "Deutsch mein Lieblingsfach ist."
+      ],
+      "answer": 2,
+      "explanation": "sein → ist, und das Verb steht an Position 2: Mein Lieblingsfach ist Deutsch.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Kunst – malen – wir – in",
+      "choices": [
+        "Wir malt in Kunst.",
+        "Wir malen in Kunst.",
+        "Wir in Kunst malen.",
+        "In Kunst wir malen."
+      ],
+      "answer": 1,
+      "explanation": "malen: wir malen. Das Verb an Position 2: Wir malen in Kunst.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Hefte – Wie viele – du – haben?",
+      "choices": [
+        "Wie viele Hefte du hast?",
+        "Wie viele Hefte haben du?",
+        "Wie viele hast du Hefte?",
+        "Wie viele Hefte hast du?"
+      ],
+      "answer": 3,
+      "explanation": "W-Frage: Wie viele Hefte + Verb + du. haben: du hast.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "In der ersten Stunde habe ich Mathe.",
+        "Ich habe vier Stunden Mathe.",
+        "In der ersten Stunde hast du Mathe.",
+        "Ich finde Mathe toll."
+      ],
+      "answer": 0,
+      "explanation": "Sara fragt nach der ersten Stunde. Ali antwortet mit ich: In der ersten Stunde habe ich Mathe.",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Wann hast du Mathe?",
+        "Wer ist der Mathelehrer?",
+        "Wie findest du Mathe?",
+        "Wie viele Stunden Mathe hast du?"
+      ],
+      "answer": 2,
+      "explanation": "Ali antwortet „Mathe ist toll!“. Also fragt Sara: Wie findest du Mathe?",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (3) im Dialog?",
+      "choices": [
+        "Was ist dein Lieblingsfach?",
+        "Was ist mein Lieblingsfach?",
+        "Was macht ihr in Sport?",
+        "Wann hast du Sport?"
+      ],
+      "answer": 0,
+      "explanation": "Ali antwortet „Mein Lieblingsfach ist Sport.“ Sara fragt mit dein: Was ist dein Lieblingsfach?",
+      "lesson": "Dialog und Alltagssituationen"
+    }
+  ]
+}

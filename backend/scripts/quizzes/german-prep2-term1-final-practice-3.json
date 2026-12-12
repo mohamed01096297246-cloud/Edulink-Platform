@@ -1,0 +1,303 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (٣ من ٣) - لغة ألمانية - الصف الثاني الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 5 und 6 (Ping Pong 1/2) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس إيريني",
+  "source": "End-of-term practice paper 3 of 3 (Mohamed, 2026-12-12: «واعمل امتحانات تانيه بالمرة», electronic on the app). Built to the ministry exam specification 2026/2027, German (second foreign language), 2nd prep: I. Texterfassung A 3×2 + B 3×2 (Ja/Nein: pick the right answer sentence), II. Grammatik A 3×1 + B 3×1, III. Schreib die Sätze richtig! 3×2 (pick the right sentence), IV. Dialog 3×2 = 30.",
+  "passages": [
+    {
+      "key": "text",
+      "kind": "reading",
+      "title": "Text: Hana und das Lineal",
+      "text": "Das ist Hana. Sie ist zwölf Jahre alt und geht in die Klasse 7a. Heute ist Montag. In der ersten Stunde hat Hana Kunst. In Kunst malen die Schüler. Frau Klein ist die Kunstlehrerin. Hana findet Kunst toll. Kunst ist Hanas Lieblingsfach. In der zweiten Stunde hat sie Mathe. Aber oh nein! Das Lineal ist weg. Hana hat kein Lineal. Tim hat zwei Lineale. Er sagt: „Hier, bitte!“ Hana sagt: „Danke schön, Tim!“ In Mathe hat Hana eine Drei."
+    },
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Opa und Mona",
+      "text": "Opa: Hallo, Mona! In welche Klasse gehst du jetzt?\nMona: ......(1)......\nOpa: ......(2)......?\nMona: Eine Eins! Mathe ist toll.\nOpa: Super! ......(3)......?\nMona: Fünf Stunden."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Was hat Hana in der ersten Stunde?",
+      "choices": [
+        "Mathe.",
+        "Musik.",
+        "Kunst.",
+        "Deutsch."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „In der ersten Stunde hat Hana Kunst.“",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Wer ist Frau Klein?",
+      "choices": [
+        "Die Kunstlehrerin.",
+        "Die Mathelehrerin.",
+        "Hanas Mutter.",
+        "Die Deutschlehrerin."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Frau Klein ist die Kunstlehrerin.“",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Was ist weg?",
+      "choices": [
+        "Der Malkasten.",
+        "Das Heft.",
+        "Die Schere.",
+        "Das Lineal."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Das Lineal ist weg.“ (weg = ضائع)",
+      "lesson": "Schulsachen: der, das, die – ein, eine"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Findet Hana Kunst langweilig?",
+      "choices": [
+        "Ja, sie findet Kunst langweilig.",
+        "Nein, sie findet Kunst toll.",
+        "Nein, sie findet Mathe toll.",
+        "Nein, er findet Kunst toll."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Hana findet Kunst toll.“",
+      "lesson": "Texterfassung: Hana und das Lineal"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Hat Tim zwei Lineale?",
+      "choices": [
+        "Nein, er hat kein Lineal.",
+        "Ja, er hat zwei Lineale.",
+        "Ja, sie hat zwei Lineale.",
+        "Nein, er hat zwei Hefte."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Tim hat zwei Lineale.“ Tim → er.",
+      "lesson": "Texterfassung: Hana und das Lineal"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "text",
+      "points": 2,
+      "text": "Hat Hana in Mathe eine Eins?",
+      "choices": [
+        "Ja, sie hat in Mathe eine Eins.",
+        "Nein, sie hat in Kunst eine Drei.",
+        "Nein, sie hat in Mathe keine Drei.",
+        "Nein, sie hat in Mathe eine Drei."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „In Mathe hat Hana eine Drei.“",
+      "lesson": "Texterfassung: Hana und das Lineal"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo ist ...... Füller? – Er ist hier.",
+      "choices": [
+        "der",
+        "das",
+        "die",
+        "eine"
+      ],
+      "answer": 0,
+      "explanation": "der Füller (maskulin) → er.",
+      "lesson": "Schulsachen: der, das, die – ein, eine"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich habe zwei .......",
+      "choices": [
+        "Heft",
+        "Heften",
+        "Hefte",
+        "Hefts"
+      ],
+      "answer": 2,
+      "explanation": "das Heft → die Hefte (Plural mit -e).",
+      "lesson": "Pluralformen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ist das eine Mappe? – Nein, das ist ...... Mappe.",
+      "choices": [
+        "kein",
+        "nicht",
+        "nein",
+        "keine"
+      ],
+      "answer": 3,
+      "explanation": "eine Mappe → keine Mappe (die Mappe ist feminin).",
+      "lesson": "kein / keine / nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "In Musik ...... wir Noten. (schreiben)",
+      "choices": [
+        "schreibt",
+        "schreibst",
+        "schreiben",
+        "schreibe"
+      ],
+      "answer": 2,
+      "explanation": "schreiben: wir schreiben.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ihr ...... Zwillinge. (sein)",
+      "choices": [
+        "seid",
+        "sind",
+        "ist",
+        "bist"
+      ],
+      "answer": 0,
+      "explanation": "sein: wir sind, ihr seid.",
+      "lesson": "Verben: sein, haben, sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... hast du Englisch? – Am Mittwoch.",
+      "choices": [
+        "Wer",
+        "Wann",
+        "Was",
+        "Wie viele"
+      ],
+      "answer": 1,
+      "explanation": "Die Antwort ist ein Tag: Wann?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Tasche – mein – sein – weg",
+      "choices": [
+        "Mein Tasche ist weg.",
+        "Meine Tasche weg ist.",
+        "Meine Tasche ist weg.",
+        "Meine Tasche sind weg."
+      ],
+      "answer": 2,
+      "explanation": "die Tasche → meine Tasche. sein → ist, an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Musik – singen – wir – in",
+      "choices": [
+        "Wir singt in Musik.",
+        "Wir singen in Musik.",
+        "Wir in Musik singen.",
+        "In Musik wir singen."
+      ],
+      "answer": 1,
+      "explanation": "singen: wir singen. Das Verb an Position 2: Wir singen in Musik.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 2,
+      "text": "Schreib den Satz richtig: Deutsch – sprechen – du – gut?",
+      "choices": [
+        "Sprechst du gut Deutsch?",
+        "Spricht du gut Deutsch?",
+        "Du gut Deutsch sprichst?",
+        "Sprichst du gut Deutsch?"
+      ],
+      "answer": 3,
+      "explanation": "Ja-/Nein-Frage: das Verb zuerst. sprechen: du sprichst.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "In die Klasse 8a.",
+        "Ich bin dreizehn Jahre alt.",
+        "Am Montag.",
+        "In der ersten Stunde."
+      ],
+      "answer": 0,
+      "explanation": "Opa fragt „In welche Klasse gehst du?“: In die Klasse 8a.",
+      "lesson": "Schule in Deutschland: Schulen und Noten"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Wann hast du Mathe?",
+        "Wer ist die Mathelehrerin?",
+        "Was hast du in Mathe?",
+        "Was macht ihr in Mathe?"
+      ],
+      "answer": 2,
+      "explanation": "Mona antwortet mit einer Note: „Eine Eins!“ Also: Was hast du in Mathe?",
+      "lesson": "Schule in Deutschland: Schulen und Noten"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (3) im Dialog?",
+      "choices": [
+        "Wie viele Stunden Mathe hast du?",
+        "Wann hast du Mathe?",
+        "Wie findest du Mathe?",
+        "In welche Klasse gehst du?"
+      ],
+      "answer": 0,
+      "explanation": "Mona antwortet „Fünf Stunden.“ – eine Zahl: Wie viele Stunden Mathe hast du?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    }
+  ]
+}

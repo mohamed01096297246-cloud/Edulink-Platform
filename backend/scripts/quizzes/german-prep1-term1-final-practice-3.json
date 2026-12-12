@@ -1,0 +1,249 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (٣ من ٣) - لغة ألمانية - الصف الأول الإعدادي",
+  "subjectName": "لغة ألمانية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "Lektionen 1 und 2 (Ping Pong 1/1) · wie die Prüfung am Ende des Semesters: 4 Fragen, 30 Punkte · تحت إشراف مس فاطمة",
+  "source": "End-of-term practice paper 3 of 3 (Mohamed, 2026-12-12: «كل امتحان كامل زي اخر الترم بالظبط», «الامتحانات عايزها الكتروني علي التطبيق»). Built to the ministry exam specification 2026/2027, German (second foreign language), 1st prep: I. Bild und Satz 4×2, II. Grammatik 4×2, III. unpassendes Wort 5×2, IV. Dialog 2×2 = 30. Same items as the paper version in 04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027.",
+  "passages": [
+    {
+      "key": "dialog",
+      "kind": "reading",
+      "title": "Dialog: Herr Weber, Omar und Florian",
+      "text": "Herr Weber: Guten Morgen, Omar!\nOmar: ......(1)......\nHerr Weber: Das ist Florian. Er ist neu hier.\nOmar: Hallo, Florian! ......(2)......?\nFlorian: Ich komme aus Österreich."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t3-a.png",
+      "points": 2,
+      "text": "Bild a: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Auf Wiedersehen, Herr Müller!",
+        "Sie kommt aus Ägypten.",
+        "Er spielt Tennis.",
+        "Mir geht es gut."
+      ],
+      "answer": 2,
+      "explanation": "Der Junge spielt Tennis: Er spielt Tennis.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t3-b.png",
+      "points": 2,
+      "text": "Bild b: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Auf Wiedersehen, Herr Müller!",
+        "Sie kommt aus Ägypten.",
+        "Er spielt Tennis.",
+        "Mir geht es gut."
+      ],
+      "answer": 3,
+      "explanation": "Das Gesicht lacht, der Daumen ist oben: Mir geht es gut.",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t3-c.png",
+      "points": 2,
+      "text": "Bild c: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Auf Wiedersehen, Herr Müller!",
+        "Sie kommt aus Ägypten.",
+        "Er spielt Tennis.",
+        "Mir geht es gut."
+      ],
+      "answer": 0,
+      "explanation": "Der Junge geht und winkt dem Lehrer: Auf Wiedersehen, Herr Müller!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t3-d.png",
+      "points": 2,
+      "text": "Bild d: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Auf Wiedersehen, Herr Müller!",
+        "Sie kommt aus Ägypten.",
+        "Er spielt Tennis.",
+        "Mir geht es gut."
+      ],
+      "answer": 1,
+      "explanation": "Die Fahne ist rot-weiß-schwarz mit dem Adler: Ägypten. Sie kommt aus Ägypten.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "...... wohnst du? – In Bremen.",
+      "choices": [
+        "Woher",
+        "Wer",
+        "Wo",
+        "Wie"
+      ],
+      "answer": 2,
+      "explanation": "Die Antwort „In …“ zeigt den Wohnort: Wo wohnst du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Wer ...... du? – Ich bin Lena.",
+      "choices": [
+        "bist",
+        "bin",
+        "ist",
+        "heißt"
+      ],
+      "answer": 0,
+      "explanation": "sein: du bist. Wer bist du? – Ich bin Lena.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "...... du Arabisch? – Ja, ich spreche Arabisch.",
+      "choices": [
+        "Spricht",
+        "Spreche",
+        "Sprechen",
+        "Sprichst"
+      ],
+      "answer": 3,
+      "explanation": "Ja-/Nein-Frage mit du: Sprichst du Arabisch?",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 2,
+      "text": "Ich ...... Volleyball.",
+      "choices": [
+        "spielst",
+        "spiele",
+        "spielt",
+        "spielen"
+      ],
+      "answer": 1,
+      "explanation": "spielen: ich spiele, du spielst.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Morgen – Gitarre – Abend – Nacht",
+      "choices": [
+        "Morgen",
+        "Gitarre",
+        "Abend",
+        "Nacht"
+      ],
+      "answer": 1,
+      "explanation": "Morgen, Abend und Nacht sind Tageszeiten (أوقات اليوم). Gitarre ist ein Instrument.",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? bin – bist – ist – neu",
+      "choices": [
+        "bin",
+        "bist",
+        "ist",
+        "neu"
+      ],
+      "answer": 3,
+      "explanation": "bin, bist und ist kommen von „sein“. neu (جديد) ist kein Verb.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Wien – Spanien – Russland – Italien",
+      "choices": [
+        "Wien",
+        "Spanien",
+        "Russland",
+        "Italien"
+      ],
+      "answer": 0,
+      "explanation": "Spanien, Russland und Italien sind Länder. Wien ist eine Stadt.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? zwölf – sechzehn – Schweiz – neunzehn",
+      "choices": [
+        "zwölf",
+        "sechzehn",
+        "Schweiz",
+        "neunzehn"
+      ],
+      "answer": 2,
+      "explanation": "zwölf, sechzehn und neunzehn sind Zahlen. Die Schweiz ist ein Land.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 2,
+      "text": "Welches Wort passt nicht? Handball – Basketball – Karten – Deutsch",
+      "choices": [
+        "Handball",
+        "Basketball",
+        "Karten",
+        "Deutsch"
+      ],
+      "answer": 3,
+      "explanation": "Handball, Basketball und Karten sind Spiele. Deutsch ist eine Sprache.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (1) im Dialog?",
+      "choices": [
+        "Gute Nacht, Herr Weber!",
+        "Auf Wiedersehen, Herr Weber!",
+        "Guten Morgen, Herr Weber!",
+        "Guten Abend, Omar!"
+      ],
+      "answer": 2,
+      "explanation": "Herr Weber sagt „Guten Morgen“. Omar antwortet auch: Guten Morgen, Herr Weber!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "dialog",
+      "points": 2,
+      "text": "Was passt in Lücke (2) im Dialog?",
+      "choices": [
+        "Woher kommst du?",
+        "Wo wohnst du?",
+        "Woher kommt er?",
+        "Wie alt bist du?"
+      ],
+      "answer": 0,
+      "explanation": "Florian antwortet „Ich komme aus Österreich.“ Omar fragt ihn direkt (du): Woher kommst du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    }
+  ]
+}
