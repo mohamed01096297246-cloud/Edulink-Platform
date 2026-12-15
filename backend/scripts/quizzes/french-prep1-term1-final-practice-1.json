@@ -1,0 +1,280 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (١ من ٣) - لغة فرنسية - الصف الأول الإعدادي",
+  "subjectName": "لغة فرنسية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "على الوحدات الأولى والثانية والثالثة، بنفس شكل امتحان آخر الترم",
+  "source": "End-of-term practice paper 1 of 3 (Mohamed, 2026-12-15: «اختبارات التدريبيه تكون مطابقة لكل الافكار اللي ممكن تيجي ف الامتحان»; content list: Modules 1-3, avoir/être/habiter/s'appeler, articles, nombres 1-30, profession, nationalité, Combien de/Qui/Comment, no Quand). Built to the ministry exam specification 2026/2027, French (2nd foreign language), 1st prep: I-A 4 images 4×1, I-B mets en ordre 4×2, II-A conjugaison 2×2, II-B QCM 4×2, III carte 3×2 = 30.",
+  "passages": [
+    {
+      "key": "fiche",
+      "kind": "reading",
+      "title": "Document : Nour Hassan",
+      "text": "Voici ma copine. Elle s'appelle Nour Hassan. Elle a douze ans. Elle est égyptienne. Elle habite 8, rue Al Haram, à Gizeh. Elle est collégienne."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I-A. Images",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr1-t1-a.png",
+      "points": 1,
+      "text": "Image a : Quel est le mot convenable ?",
+      "choices": [
+        "un taksi",
+        "un vélo",
+        "un taxi",
+        "un café"
+      ],
+      "answer": 2,
+      "explanation": "C'est un taxi (تاكسي). On écrit : t-a-x-i, comme en anglais.",
+      "lesson": "Les mots du livre"
+    },
+    {
+      "type": "mcq",
+      "section": "I-A. Images",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr1-t1-b.png",
+      "points": 1,
+      "text": "Image b : Quel est le mot convenable ?",
+      "choices": [
+        "douze",
+        "douz",
+        "deux",
+        "treize"
+      ],
+      "answer": 0,
+      "explanation": "Compte les ballons : il y a 12 ballons. 12 = douze (avec un e à la fin). deux = 2, treize = 13.",
+      "lesson": "Les nombres de 1 à 30"
+    },
+    {
+      "type": "mcq",
+      "section": "I-A. Images",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr1-t1-c.png",
+      "points": 1,
+      "text": "Image c : Quel est le mot convenable ?",
+      "choices": [
+        "un cheff",
+        "un docteur",
+        "un mécanicien",
+        "un chef"
+      ],
+      "answer": 3,
+      "explanation": "Le chapeau blanc du cuisinier : c'est un chef (طبّاخ). Un docteur soigne, un mécanicien répare les voitures.",
+      "lesson": "Les professions"
+    },
+    {
+      "type": "mcq",
+      "section": "I-A. Images",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr1-t1-d.png",
+      "points": 1,
+      "text": "Image d : Quel est le mot convenable ?",
+      "choices": [
+        "la tour Eifel",
+        "la tour Eiffel",
+        "les pyramides",
+        "la tour du Caire"
+      ],
+      "answer": 1,
+      "explanation": "C'est la tour Eiffel, à Paris (Eiffel : deux f). La tour du Caire est en Égypte.",
+      "lesson": "Les lieux célèbres en Égypte et en France"
+    },
+    {
+      "type": "mcq",
+      "section": "I-B. Mets en ordre",
+      "points": 2,
+      "text": "Mets les mots en ordre : âge ? / as / quel / Tu",
+      "choices": [
+        "Quel tu as âge ?",
+        "Tu as quel âge ?",
+        "Tu quel as âge ?",
+        "As tu quel âge ?"
+      ],
+      "answer": 1,
+      "explanation": "Comme dans le livre : Tu as quel âge ? (Tu + as + quel âge ?)",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "I-B. Mets en ordre",
+      "points": 2,
+      "text": "Mets les mots en ordre : Louxor. / habite / à / Ali",
+      "choices": [
+        "Habite Ali à Louxor.",
+        "Ali à habite Louxor.",
+        "Ali Louxor habite à.",
+        "Ali habite à Louxor."
+      ],
+      "answer": 3,
+      "explanation": "Le nom (Ali) + le verbe (habite) + à + la ville. « Louxor. » a le point : c'est la fin.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "I-B. Mets en ordre",
+      "points": 2,
+      "text": "Mets les mots en ordre : Comment / Salut ! / va ? / ça",
+      "choices": [
+        "Salut ! Comment ça va ?",
+        "Comment salut ! ça va ?",
+        "Salut ! Ça comment va ?",
+        "Salut ! Va ça comment ?"
+      ],
+      "answer": 0,
+      "explanation": "D'abord la salutation : Salut ! Puis la question : Comment ça va ?",
+      "lesson": "Saluer et se présenter"
+    },
+    {
+      "type": "mcq",
+      "section": "I-B. Mets en ordre",
+      "points": 2,
+      "text": "Mets les mots en ordre : un cadeau / pour / C'est / Sophie.",
+      "choices": [
+        "C'est pour un cadeau Sophie.",
+        "Un cadeau c'est pour Sophie.",
+        "C'est un cadeau pour Sophie.",
+        "C'est Sophie pour un cadeau."
+      ],
+      "answer": 2,
+      "explanation": "C'est (avec la majuscule) + un cadeau + pour + Sophie. (هي هدية لصوفي)",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "II-A. Conjugaison",
+      "points": 2,
+      "text": "Vous ...... 25 ans. (avoir)",
+      "choices": [
+        "avons",
+        "êtes",
+        "ont",
+        "avez"
+      ],
+      "answer": 3,
+      "explanation": "L'âge avec avoir : vous avez. Vous avez 25 ans.",
+      "lesson": "Être et avoir"
+    },
+    {
+      "type": "mcq",
+      "section": "II-A. Conjugaison",
+      "points": 2,
+      "text": "Nous ...... à Louxor. (habiter)",
+      "choices": [
+        "habite",
+        "habitez",
+        "habitons",
+        "habitent"
+      ],
+      "answer": 2,
+      "explanation": "habiter : nous habitons (-ons avec nous).",
+      "lesson": "S'appeler et habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "II-B. Choisis la bonne réponse",
+      "points": 2,
+      "text": "...... s'appelle Farid.",
+      "choices": [
+        "Il",
+        "Je",
+        "Tu",
+        "Nous"
+      ],
+      "answer": 0,
+      "explanation": "s'appelle va avec il ou elle. Farid est un garçon : Il s'appelle Farid.",
+      "lesson": "S'appeler et habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "II-B. Choisis la bonne réponse",
+      "points": 2,
+      "text": "C'est ...... garçon.",
+      "choices": [
+        "une",
+        "un",
+        "des",
+        "la"
+      ],
+      "answer": 1,
+      "explanation": "garçon est masculin et singulier : un garçon. (une fille, des garçons)",
+      "lesson": "Les articles : un, une, des – le, la, les"
+    },
+    {
+      "type": "mcq",
+      "section": "II-B. Choisis la bonne réponse",
+      "points": 2,
+      "text": "Amina est ......",
+      "choices": [
+        "égyptien",
+        "égyptiens",
+        "égyptienne",
+        "l'Égypte"
+      ],
+      "answer": 2,
+      "explanation": "Amina est une fille : égyptien + ne = égyptienne.",
+      "lesson": "Les nationalités : masculin et féminin"
+    },
+    {
+      "type": "mcq",
+      "section": "II-B. Choisis la bonne réponse",
+      "points": 2,
+      "text": "...... tu t'appelles ? – Je m'appelle Nada.",
+      "choices": [
+        "Combien",
+        "Comment",
+        "Qui",
+        "Où"
+      ],
+      "answer": 1,
+      "explanation": "Pour demander le nom : Comment tu t'appelles ?",
+      "lesson": "Poser une question : Comment, Qui, Combien de"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Complète la carte",
+      "passage": "fiche",
+      "points": 2,
+      "text": "Carte scolaire — Nom : ......",
+      "choices": [
+        "Nour",
+        "Gizeh",
+        "égyptienne",
+        "Hassan"
+      ],
+      "answer": 3,
+      "explanation": "Le nom, c'est le nom de famille (اسم العائلة) : Hassan. Nour, c'est le prénom.",
+      "lesson": "Remplir une carte d'identité"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Complète la carte",
+      "passage": "fiche",
+      "points": 2,
+      "text": "Carte scolaire — Prénom : ......",
+      "choices": [
+        "Nour",
+        "Hassan",
+        "collégienne",
+        "Al Haram"
+      ],
+      "answer": 0,
+      "explanation": "Le prénom, c'est le premier nom (الاسم الأول) : Nour.",
+      "lesson": "Remplir une carte d'identité"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Complète la carte",
+      "passage": "fiche",
+      "points": 2,
+      "text": "Carte scolaire — Nationalité : ......",
+      "choices": [
+        "égyptien",
+        "Gizeh",
+        "égyptienne",
+        "l'Égypte"
+      ],
+      "answer": 2,
+      "explanation": "Nour est une fille : égyptienne. Gizeh, c'est la ville, pas la nationalité.",
+      "lesson": "Remplir une carte d'identité"
+    }
+  ]
+}
