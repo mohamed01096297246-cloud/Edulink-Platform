@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const { protect, authorize } = require("../middleware/authMiddleware");
-const { getOptions, getWeek, saveWeek, getTest, saveTest } = require("../controllers/adminMarksController");
+const { getOptions, getWeek, saveWeek, getTest, saveTest, getTerm, saveTerm } = require("../controllers/adminMarksController");
 
 // رصد الدرجات من الإدارة — only where the platform owner turned it on for
 // the school (School.features.adminMarks), which is off by default; the
@@ -22,5 +22,8 @@ router.get("/week", getWeek);
 router.put("/week", saveWeek);
 router.get("/test", getTest);
 router.put("/test", saveTest);
+// A subject marked by the term: both tests and أعمال السنة on one sheet.
+router.get("/term", getTerm);
+router.put("/term", saveTerm);
 
 module.exports = router;

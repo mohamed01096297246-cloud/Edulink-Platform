@@ -5,6 +5,7 @@ const { monthsOfTerm, termSpan } = require("./schoolMonths");
 const { isDailyMode } = require("./dailyAttendance");
 const { averageToHalf } = require("./halfMarks");
 const { isAbsent, isWithdrawn } = require("./absentMark");
+const { isLump, termWorkOf } = require("./lumpMarks");
 
 // The weekly40 scheme's month and term arithmetic (utils/gradebook.js),
 // exactly as the paper register does it:
@@ -30,7 +31,11 @@ const sum = (values) => {
 
 exports.computeTerm40 = async ({ classroom, subjectId, students, term }) => {
   const studentIds = students.map((s) => s._id);
-  const months = monthsOfTerm(term);
+  // A subject marked by the term (Subject.lumpMarks) has no months: its
+  // أعمال السنة out of 40 is typed once (TermWork) and stands where the
+  // months' average stands (utils/lumpMarks.js).
+  const lump = await isLump(subjectId, classroom);
+  const months = lump ? [] : monthsOfTerm(term);
 
   // Each month's average per student, over the weeks recorded in it.
   const monthAverages = {};
@@ -38,6 +43,7 @@ exports.computeTerm40 = async ({ classroom, subjectId, students, term }) => {
   // test2, and — when nothing else on it is a mark — weeksAverage and the
   // totals.
   const withdrawnOf = {};
+  const work = lump ? await termWorkOf({ classroom, subjectId, term, students: studentIds }) : {};
   for (const month of months) {
     // eslint-disable-next-line no-await-in-loop -- four months of four weeks.
     const weeklyScores = (
@@ -110,11 +116,24 @@ exports.computeTerm40 = async ({ classroom, subjectId, students, term }) => {
     absentDays[key].add(new Date(a.date).toISOString().slice(0, 10));
   });
 
+  // The typed أعمال السنة: «غ» is a 0 that reads غ, «م» no mark at all.
+  Object.entries(work).forEach(([key, w]) => {
+    if (w.absent) {
+      if (!missedOf[key]) missedOf[key] = {};
+      missedOf[key].work = true;
+    }
+    if (w.withdrawn) {
+      if (!withdrawnOf[key]) withdrawnOf[key] = {};
+      withdrawnOf[key].work = true;
+      withdrawnOf[key].weeksAverage = true;
+    }
+  });
+
   const rows = {};
   studentIds.forEach((id) => {
     const key = id.toString();
     const monthly = monthAverages[key] || {};
-    const weeksAverage = average(Object.values(monthly));
+    const weeksAverage = lump ? work[key]?.grade ?? null : average(Object.values(monthly));
     const test1 = testsOf[key]?.[1] ?? null;
     const test2 = testsOf[key]?.[2] ?? null;
     const testsTotal = sum([test1, test2]);
@@ -140,5 +159,5 @@ exports.computeTerm40 = async ({ classroom, subjectId, students, term }) => {
     };
   });
 
-  return { months, rows };
+  return { months, rows, lump };
 };

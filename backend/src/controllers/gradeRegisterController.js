@@ -103,6 +103,7 @@ exports.exportWeeklyRegister = async (req, res) => {
       classroomId,
       requestedSubjectId: req.query.subjectId,
       marks: true,
+      weekly: true,
     });
     if (!subjectId) return undefined;
 
@@ -214,6 +215,7 @@ exports.exportMonthlyRegister = async (req, res) => {
       classroomId,
       requestedSubjectId: req.query.subjectId,
       marks: true,
+      weekly: true,
     });
     if (!subjectId) return undefined;
 
@@ -311,7 +313,7 @@ exports.exportTermRegister = async (req, res) => {
       });
     }
 
-    const { months, rows } = await computeTerm40({ classroom, subjectId, students, term });
+    const { months, rows, lump } = await computeTerm40({ classroom, subjectId, students, term });
 
     const workbook = buildTerm40Workbook({
       subjectName: subjectDoc?.name || "",
@@ -321,6 +323,7 @@ exports.exportTermRegister = async (req, res) => {
       students,
       months,
       rows,
+      lump,
     });
 
     await sendRegister(req, res, workbook, "term");

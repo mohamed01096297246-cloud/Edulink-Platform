@@ -38,13 +38,10 @@ const SubjectManagement = () => {
   // so a grade added next year is included without anyone editing this.
   // `noMarks`: taught but not marked (Al-Rahma's «انجليزي مستوي») — it
   // stays on the timetable and leaves the teachers' recording.
-  const [formData, setFormData] = useState({
-    name: "",
-    code: "",
-    grades: [],
-    allGrades: false,
-    noMarks: false,
-  });
+  // `lumpMarks`: «رصد مجمّع» — marked by the term, not the week: the two
+  // tests and أعمال السنة out of 40 (backend utils/lumpMarks.js).
+  const EMPTY_FORM = { name: "", code: "", grades: [], allGrades: false, noMarks: false, lumpMarks: false };
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
 
   const showToast = (message, type = "success") => {
@@ -86,7 +83,7 @@ const SubjectManagement = () => {
   const closeModal = () => {
     setShowModal(false);
     setEditingId(null);
-    setFormData({ name: "", code: "", grades: [], allGrades: false, noMarks: false });
+    setFormData(EMPTY_FORM);
   };
 
   const toggleGrade = (gradeId) => {
@@ -114,6 +111,7 @@ const SubjectManagement = () => {
       grades: formData.allGrades ? [] : formData.grades,
       allGrades: formData.allGrades,
       noMarks: formData.noMarks,
+      lumpMarks: formData.lumpMarks && !formData.noMarks,
     };
 
     try {
@@ -159,6 +157,7 @@ const SubjectManagement = () => {
       grades: (subject.grades || []).map((g) => g?._id || g),
       allGrades: Boolean(subject.allGrades),
       noMarks: Boolean(subject.noMarks),
+      lumpMarks: Boolean(subject.lumpMarks),
     });
     setShowModal(true);
   };
@@ -297,6 +296,11 @@ const SubjectManagement = () => {
                           {sub.noMarks && (
                             <span className="self-start text-[11px] font-black text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">
                               بدون رصد درجات
+                            </span>
+                          )}
+                          {sub.lumpMarks && !sub.noMarks && (
+                            <span className="self-start text-[11px] font-black text-sky-900 bg-sky-50 border border-sky-400 px-2 py-0.5 rounded-lg">
+                              رصد مجمّع: اختبارين + أعمال سنة من 40
                             </span>
                           )}
                         </div>
@@ -506,7 +510,11 @@ const SubjectManagement = () => {
               <button
                 type="button"
                 onClick={() =>
-                  setFormData({ ...formData, noMarks: !formData.noMarks })
+                  setFormData({
+                    ...formData,
+                    noMarks: !formData.noMarks,
+                    lumpMarks: formData.noMarks ? formData.lumpMarks : false,
+                  })
                 }
                 className={`md:col-span-2 w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all text-right ${
                   formData.noMarks
@@ -532,6 +540,45 @@ const SubjectManagement = () => {
                   <div className="text-xs font-bold text-slate-400 mt-0.5">
                     المادة بتفضل في الجدول والحصص والحضور، بس مش بتظهر
                     للمعلمين في الرصد ولا في آخر التطورات
+                  </div>
+                </div>
+              </button>
+
+              {/* «رصد مجمّع» (backend utils/lumpMarks.js): for the stage
+                  that records الاختبار الأول والثاني — the preparatory one. */}
+              <button
+                type="button"
+                onClick={() =>
+                  setFormData({
+                    ...formData,
+                    lumpMarks: !formData.lumpMarks,
+                    noMarks: formData.lumpMarks ? formData.noMarks : false,
+                  })
+                }
+                className={`md:col-span-2 w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all text-right ${
+                  formData.lumpMarks
+                    ? "bg-sky-50 border-sky-600"
+                    : "bg-slate-50 border-slate-300 hover:border-slate-500"
+                }`}
+              >
+                <div
+                  className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
+                    formData.lumpMarks
+                      ? "bg-sky-600"
+                      : "bg-white border-2 border-slate-500"
+                  }`}
+                >
+                  {formData.lumpMarks && (
+                    <CheckCircle2 size={14} className="text-white" />
+                  )}
+                </div>
+                <div>
+                  <div className="font-black text-slate-900 text-sm">
+                    رصد مجمّع (الاختبار الأول + التاني + أعمال السنة من 40)
+                  </div>
+                  <div className="text-xs font-bold text-slate-700 mt-0.5">
+                    للمواد اللي مش بتضاف للمجموع في الإعدادي: مفيش رصد أسبوع
+                    بأسبوع، والمادة بتترصد مرة واحدة في الترم ومجموعها من 70
                   </div>
                 </div>
               </button>

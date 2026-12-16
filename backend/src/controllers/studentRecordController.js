@@ -7,6 +7,8 @@ const Homework = require("../models/Homework");
 const HomeworkResult = require("../models/HomeworkResult");
 const MonthlyGrade = require("../models/MonthlyGrade");
 const TermTest = require("../models/TermTest");
+const TermWork = require("../models/TermWork");
+const { WORK_MAX } = require("../utils/lumpMarks");
 const Result = require("../models/Result");
 const Behavior = require("../models/Behavior");
 const BoardNote = require("../models/BoardNote");
@@ -59,7 +61,7 @@ exports.getStudentRecord = async (req, res) => {
       months.push({ month: d.getUTCMonth() + 1, year: d.getUTCFullYear() });
     }
 
-    const [attendance, subjects, homework, behavior, boardNotes, monthly, termTests, exams] = await Promise.all([
+    const [attendance, subjects, homework, behavior, boardNotes, monthly, termTests, exams, termWork] = await Promise.all([
       Attendance.find({ student: student._id, date: window })
         .populate("subject", "name")
         .populate("recordedBy", "firstName lastName")
@@ -92,6 +94,8 @@ exports.getStudentRecord = async (req, res) => {
       MonthlyGrade.find({ student: student._id, $or: months }).populate("subject", "name").lean(),
       TermTest.find({ student: student._id, updatedAt: window }).populate("subject", "name").lean(),
       Result.find({ student: student._id, createdAt: window }).populate("subject", "name").populate("exam", "title").lean(),
+      // أعمال السنة of the subjects marked by the term (utils/lumpMarks.js).
+      TermWork.find({ student: student._id, updatedAt: window }).populate("subject", "name").lean(),
     ]);
 
     // ── Attendance: one row per day on a daily register, per lesson otherwise.
@@ -244,6 +248,15 @@ exports.getStudentRecord = async (req, res) => {
           absent: isAbsent(t.absent, t.grade),
           withdrawn: isWithdrawn(t.withdrawn, t.grade),
           outOf: rules.termTestMax || 15,
+        })),
+        ...termWork.map((w) => ({
+          kind: "termWork",
+          subject: w.subject?.name || "",
+          label: `أعمال السنة — الترم ${w.term}`,
+          grade: w.grade,
+          absent: isAbsent(w.absent, w.grade),
+          withdrawn: isWithdrawn(w.withdrawn, w.grade),
+          outOf: WORK_MAX,
         })),
         ...exams.map((e) => ({ kind: "exam", subject: e.subject?.name || "", label: e.exam?.title || "امتحان", grade: e.grade, outOf: 100 })),
       ],

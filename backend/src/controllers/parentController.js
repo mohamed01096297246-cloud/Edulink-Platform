@@ -16,6 +16,7 @@ const { subjectsTakenBy } = require("../utils/secondLanguage");
 const { hasWeeklyEval } = require("../utils/schoolMonths");
 const { skipsInWindow, skipsAt } = require("../utils/markingSkips");
 const { isAbsent, isWithdrawn } = require("../utils/absentMark");
+const { lumpIn } = require("../utils/lumpMarks");
 const Grade = require("../models/Grade");
 const School = require("../models/School");
 const { stageOfGrade } = require("../utils/stages");
@@ -228,10 +229,11 @@ exports.getWeekEvaluation = async (req, res) => {
     // The class's other second languages aren't this child's subjects.
     const taken = await subjectsTakenBy(student, scheduledSubjects.filter(Boolean).map(String));
     const subjectIds = [...new Set([...taken, ...scoreOf.keys()])];
-    const subjectDocs = await Subject.find({ _id: { $in: subjectIds } }).select("name noMarks");
+    const subjectDocs = await Subject.find({ _id: { $in: subjectIds } }).select("name noMarks lumpMarks");
 
+    // A subject marked by the term has no week (utils/lumpMarks.js).
     const subjects = subjectDocs
-      .filter((s) => !s.noMarks && !NOT_IN_WEEK_EVALUATION.has(normalizeSubjectName(s.name)))
+      .filter((s) => !s.noMarks && !lumpIn(s, scheme) && !NOT_IN_WEEK_EVALUATION.has(normalizeSubjectName(s.name)))
       .map((s) => {
         const score = scoreOf.has(String(s._id)) ? scoreOf.get(String(s._id)) : null;
         return {
@@ -310,8 +312,8 @@ exports.getHomeworkWeek = async (req, res) => {
           (await Schedule.distinct("subject", { classroom: student.classroom })).filter(Boolean).map(String),
         )
       : [];
-    const subjectDocs = (await Subject.find({ _id: { $in: subjectIds } }).select("name noMarks")).filter(
-      (s) => !s.noMarks && !NOT_IN_WEEK_EVALUATION.has(normalizeSubjectName(s.name)),
+    const subjectDocs = (await Subject.find({ _id: { $in: subjectIds } }).select("name noMarks lumpMarks")).filter(
+      (s) => !s.noMarks && !lumpIn(s, scheme) && !NOT_IN_WEEK_EVALUATION.has(normalizeSubjectName(s.name)),
     );
 
     const subjects = (

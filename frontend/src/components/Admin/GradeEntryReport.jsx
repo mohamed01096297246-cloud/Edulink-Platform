@@ -30,7 +30,8 @@ const STATUS = {
 // The register's columns for one teacher's classes, in the register's own
 // order. A teacher on one school has one set; the union only matters for
 // someone teaching across stages that mark differently.
-const COLUMN_ORDER = ["attendance", "homework", "weekly", "classwork", "conduct", "monthly", "test1", "test2"];
+// "work": أعمال السنة of a subject marked by the term (backend utils/lumpMarks.js).
+const COLUMN_ORDER = ["attendance", "homework", "weekly", "classwork", "conduct", "monthly", "test1", "test2", "work"];
 const registerColumns = (classes) => {
   const seen = new Map();
   for (const c of classes) for (const col of c.columns) if (!seen.has(col.key)) seen.set(col.key, col);

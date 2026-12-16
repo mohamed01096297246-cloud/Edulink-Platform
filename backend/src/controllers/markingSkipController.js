@@ -10,6 +10,7 @@ const { SCHEMES, schemeForClassroom } = require("../utils/gradebook");
 const { toWeekStart } = require("../utils/weekScores");
 const { markedWeeks, weekStartOf, hasWeeklyEval } = require("../utils/schoolMonths");
 const { columnsOf, LABELS, outOf, skipsOf, everySchoolSkips } = require("../utils/markingSkips");
+const { lumpIn } = require("../utils/lumpMarks");
 
 // «رفع بند من الرصد» (Mohamed, 2026-10-31): a teacher tells the school there
 // was no تقييم أسبوعي (or كراسة الحصة, or any column of the week) in their
@@ -47,11 +48,11 @@ const weeksOffered = (today = new Date()) => {
 const teachersOf = async (classIds) => {
   const [assigned, lessons] = await Promise.all([
     ClassAssignment.find({ classroom: { $in: classIds } })
-      .populate("subject", "name noMarks")
+      .populate("subject", "name noMarks lumpMarks")
       .populate("teacher", "firstName lastName")
       .lean(),
     Schedule.find({ classroom: { $in: classIds }, teacher: { $ne: null } })
-      .populate("subject", "name noMarks")
+      .populate("subject", "name noMarks lumpMarks")
       .populate("teacher", "firstName lastName")
       .lean(),
   ]);
@@ -92,6 +93,8 @@ exports.getOptions = async (req, res) => {
     for (const { teacher, subject, classroom } of pairs.values()) {
       const cls = classById.get(String(classroom));
       if (!cls) continue;
+      // Marked by the term (utils/lumpMarks.js): no week, nothing to take off.
+      if (lumpIn(subject, schemes.get(String(classroom)))) continue;
       const tKey = String(teacher._id);
       if (!teachers.has(tKey)) teachers.set(tKey, { _id: teacher._id, name: nameOf(teacher), subjects: new Map() });
       const subjects = teachers.get(tKey).subjects;

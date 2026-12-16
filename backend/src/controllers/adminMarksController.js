@@ -8,7 +8,9 @@ const WeeklyEvaluation = require("../models/WeeklyEvaluation");
 const CourseworkOverride = require("../models/CourseworkOverride");
 const ClassworkNotebook = require("../models/ClassworkNotebook");
 const TermTest = require("../models/TermTest");
+const TermWork = require("../models/TermWork");
 const { scopeFilter, sameSchool } = require("../utils/tenant");
+const { WORK_MAX, WEEKLY_REFUSED, lumpIn } = require("../utils/lumpMarks");
 const { SCHEMES, schemeForClassroom } = require("../utils/gradebook");
 const { computeWeekScores, toWeekStart, maxScoresFor } = require("../utils/weekScores");
 const { markedWeeks, termOfDate } = require("../utils/schoolMonths");
@@ -98,7 +100,7 @@ const loadSheet = async (req, res, { classroom: classroomId, subject: subjectId 
     res.status(400).json({ success: false, message: "اختار المادة." });
     return null;
   }
-  const subject = await Subject.findOne({ _id: subjectId, school: classroom.school }).select("name noMarks");
+  const subject = await Subject.findOne({ _id: subjectId, school: classroom.school }).select("name noMarks lumpMarks");
   if (!subject || subject.noMarks) {
     res.status(400).json({ success: false, message: "المادة دي مالهاش درجات في الفصل ده." });
     return null;
@@ -112,7 +114,15 @@ const loadSheet = async (req, res, { classroom: classroomId, subject: subjectId 
     return null;
   }
   const scheme = await schemeForClassroom(classroom);
-  return { classroom, subject, teacher, scheme };
+  return { classroom, subject, teacher, scheme, lump: lumpIn(subject, scheme) };
+};
+
+// A week's sheet of a subject marked by the term (utils/lumpMarks.js): it has
+// none — its marks are on the term sheet.
+const refuseLumpWeek = (res, sheet) => {
+  if (!sheet.lump) return false;
+  res.status(400).json({ success: false, lumpMarks: true, message: WEEKLY_REFUSED });
+  return true;
 };
 
 // The pupils on the sheet, in the order of the paper register.
@@ -143,11 +153,11 @@ exports.getOptions = async (req, res) => {
     const ids = classrooms.map((c) => c._id);
     const [assignments, lessons] = await Promise.all([
       ClassAssignment.find({ classroom: { $in: ids } })
-        .populate("subject", "name noMarks")
+        .populate("subject", "name noMarks lumpMarks")
         .populate("teacher", "firstName lastName")
         .lean(),
       Schedule.find({ classroom: { $in: ids }, teacher: { $ne: null } })
-        .populate("subject", "name noMarks")
+        .populate("subject", "name noMarks lumpMarks")
         .populate("teacher", "firstName lastName")
         .lean(),
     ]);
@@ -164,6 +174,7 @@ exports.getOptions = async (req, res) => {
           _id: row.subject._id,
           name: row.subject.name,
           teacher: `${row.teacher.firstName} ${row.teacher.lastName}`,
+          lumpMarks: Boolean(row.subject.lumpMarks),
         });
       }
     }
@@ -178,7 +189,11 @@ exports.getOptions = async (req, res) => {
         grade: c.grade ? { _id: c.grade._id, name: c.grade.name } : null,
         scheme,
         terms: Boolean(SCHEMES[scheme]?.termTests),
-        subjects: [...(subjectsOf.get(String(c._id))?.values() || [])].sort((a, b) => a.name.localeCompare(b.name, "ar")),
+        // `lump`: marked by the term in this class — the term sheet only,
+        // no weeks (utils/lumpMarks.js).
+        subjects: [...(subjectsOf.get(String(c._id))?.values() || [])]
+          .map(({ lumpMarks, ...s }) => ({ ...s, lump: lumpIn({ lumpMarks }, scheme) }))
+          .sort((a, b) => a.name.localeCompare(b.name, "ar")),
       });
     }
     out.sort(
@@ -213,7 +228,7 @@ exports.getWeek = async (req, res) => {
     const weekStart = toWeekStart(req.query.weekStart);
     if (!weekStart) return res.status(400).json({ success: false, message: "اختار الأسبوع." });
     const sheet = await loadSheet(req, res, req.query);
-    if (!sheet) return undefined;
+    if (!sheet || refuseLumpWeek(res, sheet)) return undefined;
 
     const students = await rosterOf(sheet.classroom, sheet.subject._id);
     const scores = await computeWeekScores(
@@ -261,7 +276,7 @@ exports.saveWeek = async (req, res) => {
     if (list.length === 0) return res.status(400).json({ success: false, message: "مفيش درجات اتغيّرت." });
 
     const sheet = await loadSheet(req, res, req.body);
-    if (!sheet) return undefined;
+    if (!sheet || refuseLumpWeek(res, sheet)) return undefined;
     const max = maxScoresFor(sheet.scheme);
     const skipped = await skippedIn(sheet.classroom._id, sheet.subject._id, weekStart);
     const columns = weekColumnsFor(sheet.scheme, skipped);
@@ -459,6 +474,146 @@ exports.saveTest = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: list.length === 1 ? "اتحفظت درجة الطالب." : `اتحفظت درجات ${list.length} طالب.`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// The term sheet of a subject marked by the term (Subject.lumpMarks, utils/
+// lumpMarks.js): its whole term on one row per pupil — the two tests and
+// أعمال السنة out of 40 — and their total out of 70.
+const TERM_COLUMNS = (rules) => [
+  { key: "test1", label: "الاختبار الأول", max: rules.termTestMax },
+  { key: "test2", label: "الاختبار الثاني", max: rules.termTestMax },
+  { key: "work", label: "أعمال السنة", max: WORK_MAX },
+];
+
+const loadTermSheet = async (req, res, source) => {
+  const term = Number(source.term);
+  if (![1, 2].includes(term)) {
+    res.status(400).json({ success: false, message: "اختار الترم." });
+    return null;
+  }
+  const sheet = await loadSheet(req, res, source);
+  if (!sheet) return null;
+  if (!sheet.lump) {
+    res.status(400).json({
+      success: false,
+      message: "المادة دي بتترصد أسبوع بأسبوع — اختار الأسبوع أو الاختبار.",
+    });
+    return null;
+  }
+  return { ...sheet, term, rules: SCHEMES[sheet.scheme] };
+};
+
+// GET /admin-marks/term?classroom&subject&term
+exports.getTerm = async (req, res) => {
+  try {
+    const sheet = await loadTermSheet(req, res, req.query);
+    if (!sheet) return undefined;
+
+    const students = await rosterOf(sheet.classroom, sheet.subject._id);
+    const ids = students.map((s) => s._id);
+    const [tests, works] = await Promise.all([
+      TermTest.find({
+        subject: sheet.subject._id,
+        academicYear: sheet.classroom.academicYear,
+        term: sheet.term,
+        student: { $in: ids },
+      }).select("student testNo grade absent withdrawn"),
+      TermWork.find({
+        subject: sheet.subject._id,
+        academicYear: sheet.classroom.academicYear,
+        term: sheet.term,
+        student: { $in: ids },
+      }).select("student grade absent withdrawn"),
+    ]);
+    const shown = (d) => shownMark(d.grade, isAbsent(d.absent, d.grade), isWithdrawn(d.withdrawn, d.grade));
+    const marksOf = new Map(students.map((s) => [String(s._id), { test1: null, test2: null, work: null }]));
+    tests.forEach((t) => {
+      const row = marksOf.get(String(t.student));
+      if (row) row[`test${t.testNo}`] = shown(t);
+    });
+    works.forEach((w) => {
+      const row = marksOf.get(String(w.student));
+      if (row) row.work = shown(w);
+    });
+
+    const columns = TERM_COLUMNS(sheet.rules);
+    return res.status(200).json({
+      success: true,
+      data: {
+        columns,
+        total: columns.reduce((sum, c) => sum + c.max, 0),
+        students: students.map((s) => ({ _id: s._id, name: nameOf(s), marks: marksOf.get(String(s._id)) })),
+      },
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// PUT /admin-marks/term — { classroom, subject, term, list: [{ student,
+// marks: { test1?, test2?, work?: value | "غ" | "م" | null } }] }. Only the
+// columns sent are touched; null clears one.
+exports.saveTerm = async (req, res) => {
+  try {
+    const list = Array.isArray(req.body.list) ? req.body.list : [];
+    if (list.length === 0) return res.status(400).json({ success: false, message: "مفيش درجات اتغيّرت." });
+
+    const sheet = await loadTermSheet(req, res, req.body);
+    if (!sheet) return undefined;
+    const columns = TERM_COLUMNS(sheet.rules);
+    const onSheet = new Set((await rosterOf(sheet.classroom, sheet.subject._id)).map((s) => String(s._id)));
+    const owner = { classroom: sheet.classroom._id, teacher: sheet.teacher, school: sheet.classroom.school };
+    const academicYear = sheet.classroom.academicYear;
+
+    const testOps = [];
+    const workOps = [];
+    for (const item of list) {
+      const studentId = idOf(item?.student);
+      if (!onSheet.has(studentId)) {
+        return res.status(400).json({ success: false, message: "فيه طالب مش في الفصل ده." });
+      }
+      const marks = item.marks || {};
+      for (const key of Object.keys(marks)) {
+        const column = columns.find((c) => c.key === key);
+        if (!column) return res.status(400).json({ success: false, message: "العمود ده مش في كشف المادة." });
+        const mark = markOf(marks[key], column.max);
+        if (mark.error) {
+          return res.status(400).json({
+            success: false,
+            message: `درجة «${column.label}» لازم تكون رقم من 0 لـ ${column.max}، أو «غ» للغايب، أو «م» للمنقطع.`,
+          });
+        }
+        const at = { student: studentId, subject: sheet.subject._id, academicYear, term: sheet.term };
+        const op =
+          mark.value === null
+            ? { deleteOne: { filter: key === "work" ? at : { ...at, testNo: key === "test1" ? 1 : 2 } } }
+            : {
+                updateOne: {
+                  filter: key === "work" ? at : { ...at, testNo: key === "test1" ? 1 : 2 },
+                  update: markUpdate("grade", mark, owner),
+                  upsert: true,
+                },
+              };
+        (key === "work" ? workOps : testOps).push(op);
+      }
+    }
+
+    if (testOps.length) await TermTest.bulkWrite(testOps);
+    if (workOps.length) await TermWork.bulkWrite(workOps);
+    // Marks pupils brought from their old class for this term join it
+    // (utils/classMoves.js).
+    const at = { subject: sheet.subject._id, academicYear, term: sheet.term };
+    await joinWaiting(sheet.classroom._id, "term", { ...at, testNo: 1 });
+    await joinWaiting(sheet.classroom._id, "term", { ...at, testNo: 2 });
+    await joinWaiting(sheet.classroom._id, "termWork", at);
+
+    return res.status(200).json({
+      success: true,
+      message: list.length === 1 ? "اتحفظت درجات الطالب." : `اتحفظت درجات ${list.length} طالب.`,
     });
   } catch (err) {
     return res.status(500).json({ success: false, message: err.message });

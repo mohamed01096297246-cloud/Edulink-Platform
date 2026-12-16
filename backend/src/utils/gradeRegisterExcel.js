@@ -512,26 +512,31 @@ exports.buildTerm40Workbook = ({
   students,
   months,
   rows,
+  lump = false,
 }) => {
   const workbook = new ExcelJS.Workbook();
   const sheet = baseSheet(workbook, "أعمال السنة");
 
+  // A subject marked by the term (utils/lumpMarks.js) has no weeks: its
+  // أعمال السنة is one typed mark out of 40, and the 70 is its total.
   const groups = [
     { label: "م" },
     { label: "الاسم" },
-    {
-      label: "متوسط الأسابيع",
-      subs: [
-        ...months.map((m) => ({ label: withMax(m.label, 40) })),
-        { label: withMax("المتوسط", 40) },
-      ],
-    },
+    lump
+      ? { label: withMax("أعمال السنة", 40) }
+      : {
+          label: "متوسط الأسابيع",
+          subs: [
+            ...months.map((m) => ({ label: withMax(m.label, 40) })),
+            { label: withMax("المتوسط", 40) },
+          ],
+        },
     {
       label: "الاختبارات",
       subs: [{ label: withMax("الأول", 15) }, { label: withMax("الثاني", 15) }],
     },
     { label: withMax("مجموع الاختبار", 30) },
-    { label: withMax("أعمال السنة", 70) },
+    { label: withMax(lump ? "المجموع" : "أعمال السنة", 70) },
     { label: "عدد أيام الغياب" },
   ];
   const totalCols = countColumns(groups);
@@ -552,7 +557,7 @@ exports.buildTerm40Workbook = ({
     const test = (n) => (w[`test${n}`] ? WITHDRAWN : r.absent?.[`test${n}`] ? ABSENT : r[`test${n}`]);
     return [
       ...months.map((m) => (w[`month${m.month}`] ? WITHDRAWN : r.monthAverages?.[m.month] ?? null)),
-      w.weeksAverage ? WITHDRAWN : r.weeksAverage,
+      w.weeksAverage ? WITHDRAWN : r.absent?.work ? ABSENT : r.weeksAverage,
       test(1),
       test(2),
       w.testsTotal ? WITHDRAWN : r.testsTotal,

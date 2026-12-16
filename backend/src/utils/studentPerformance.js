@@ -16,6 +16,7 @@ const { isDailyMode } = require("./dailyAttendance");
 const { averageToHalf } = require("./halfMarks");
 const { isAbsent, isWithdrawn } = require("./absentMark");
 const { isInTotal } = require("./subjectsInTotal");
+const { WORK_MAX, lumpIn, termWorkOf } = require("./lumpMarks");
 
 // "أدائي" — one student's standing in each subject over a term, built from
 // exactly the numbers their teachers record and the register prints: every
@@ -41,14 +42,17 @@ const yearForMonth = (month, academicYear) => {
 
 const subjectPerformance = async ({ student, classroom, subject, scheme, term, daily }) => {
   const rules = SCHEMES[scheme];
-  const months = monthsOfTerm(term);
+  // Marked by the term (utils/lumpMarks.js): no weeks or months — its
+  // أعمال السنة out of 40 is typed once, and stands for the months' average.
+  const lump = lumpIn(subject, scheme);
+  const months = lump ? [] : monthsOfTerm(term);
   const { start, end } = termSpan(term);
   const inTerm = { $gte: start, $lte: end };
   const where = { classroom: classroom._id, subject: subject._id };
 
   // The weeks the teacher recorded something for — the weeks the register
   // lists.
-  const weekStarts = await recordedWeeks(classroom._id, subject._id, inTerm, scheme);
+  const weekStarts = lump ? [] : await recordedWeeks(classroom._id, subject._id, inTerm, scheme);
 
   const key = String(student._id);
   const weeks = await Promise.all(
@@ -96,7 +100,10 @@ const subjectPerformance = async ({ student, classroom, subject, scheme, term, d
       withdrawn: monthAvg === null && monthWeeks.some((w) => w.withdrawnWeek),
     };
   });
-  const weeksAverage = average(monthAverages.map((m) => m.average));
+  const work = lump
+    ? (await termWorkOf({ classroom, subjectId: subject._id, term, students: [student._id] }))[key] || null
+    : null;
+  const weeksAverage = lump ? work?.grade ?? null : average(monthAverages.map((m) => m.average));
 
   const [homework, attendance, praise, tests, monthly, exams] = await Promise.all([
     Homework.find({ ...where, createdAt: inTerm }).select("_id"),
@@ -176,6 +183,13 @@ const subjectPerformance = async ({ student, classroom, subject, scheme, term, d
     };
     out.yearWork =
       weeksAverage === null && testsTotal === null ? null : round1((weeksAverage || 0) + (testsTotal || 0));
+    if (lump) {
+      // The typed أعمال السنة out of 40, with its غ / م.
+      out.lumpMarks = true;
+      out.work = work
+        ? { grade: work.grade, outOf: WORK_MAX, absent: work.absent, withdrawn: work.withdrawn }
+        : null;
+    }
   } else {
     out.monthlyTests = monthly
       .map((m) => ({
@@ -200,6 +214,7 @@ const subjectPerformance = async ({ student, classroom, subject, scheme, term, d
     out.homework.set > 0 ||
     attendance.length > 0 ||
     exams.length > 0 ||
+    Boolean(out.work) ||
     (out.tests && out.tests.total !== null) ||
     (out.monthlyTests && out.monthlyTests.length > 0),
   );

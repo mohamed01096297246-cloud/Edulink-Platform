@@ -41,6 +41,18 @@ const subjectSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+
+  // «رصد مجمّع»: marked by the term, not by the week — Future's subjects
+  // outside the total (دين، فنية، حاسب، فرنساوي، ألماني; Mohamed,
+  // 2026-12-16). On the weekly40 register such a subject has no weeks at
+  // all: its term is الاختبار الأول (15) + الاختبار الثاني (15) + أعمال
+  // السنة typed once out of 40 (models/TermWork.js) = 70, the same total
+  // as any other subject. Ignored on the classic register, and under
+  // noMarks. See utils/lumpMarks.js.
+  lumpMarks: {
+    type: Boolean,
+    default: false,
+  },
   school: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "School",

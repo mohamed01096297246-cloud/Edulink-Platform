@@ -12,6 +12,8 @@ const Homework = require("../models/Homework");
 const HomeworkResult = require("../models/HomeworkResult");
 const MonthlyGrade = require("../models/MonthlyGrade");
 const TermTest = require("../models/TermTest");
+const TermWork = require("../models/TermWork");
+const { WORK_MAX, lumpIn } = require("../utils/lumpMarks");
 // Registered for the populates below, not used directly.
 require("../models/Subject");
 require("../models/User");
@@ -120,12 +122,16 @@ const testEntry = async ({ classrooms, schemeOf, range, onRoster }) => {
   const year = range.start.getUTCFullYear();
   const term = termOfDate(range.start);
   const idsOf = (scheme) => classrooms.filter((c) => schemeOf(c) === scheme).map((c) => c._id);
-  const [monthly, termTests] = await Promise.all([
+  const [monthly, termTests, termWork] = await Promise.all([
     MonthlyGrade.find({ classroom: { $in: idsOf("classic") }, month, year })
       .select("classroom subject student updatedAt")
       .lean(),
     TermTest.find({ classroom: { $in: idsOf("weekly40") }, term })
       .select("classroom subject student testNo updatedAt")
+      .lean(),
+    // أعمال السنة of the subjects marked by the term (utils/lumpMarks.js).
+    TermWork.find({ classroom: { $in: idsOf("weekly40") }, term })
+      .select("classroom subject student updatedAt")
       .lean(),
   ]);
 
@@ -142,21 +148,31 @@ const testEntry = async ({ classrooms, schemeOf, range, onRoster }) => {
   };
   const monthlyBy = byPair(monthly);
   const testBy = { 1: byPair(termTests.filter((t) => t.testNo === 1)), 2: byPair(termTests.filter((t) => t.testNo === 2)) };
+  const workBy = byPair(termWork);
 
-  const column = (key, label, entry, size) => {
+  const column = (key, label, entry, size, max = 15) => {
     const students = entry ? entry.students.size : 0;
-    return { key, label, max: 15, entered: true, applicable: true, students, full: students >= size, any: students > 0 };
+    return { key, label, max, entered: true, applicable: true, students, full: students >= size, any: students > 0 };
   };
 
   return {
     month,
     year,
     term,
-    columnsFor: (key, scheme, size) => {
-      const entries = scheme === "weekly40" ? [testBy[1].get(key), testBy[2].get(key)] : [monthlyBy.get(key)];
+    // `lump`: the subject is marked by the term — its أعمال السنة out of 40
+    // is owed beside the two tests.
+    columnsFor: (key, scheme, size, lump = false) => {
+      const entries =
+        scheme === "weekly40"
+          ? [testBy[1].get(key), testBy[2].get(key), ...(lump ? [workBy.get(key)] : [])]
+          : [monthlyBy.get(key)];
       const columns =
         scheme === "weekly40"
-          ? [column("test1", "الاختبار الأول", entries[0], size), column("test2", "الاختبار الثاني", entries[1], size)]
+          ? [
+              column("test1", "الاختبار الأول", entries[0], size),
+              column("test2", "الاختبار الثاني", entries[1], size),
+              ...(lump ? [column("work", "أعمال السنة", entries[2], size, WORK_MAX)] : []),
+            ]
           : [column("monthly", "اختبار الشهر", entries[0], size)];
       const lasts = entries.map((e) => e?.last).filter(Boolean);
       return { columns, last: lasts.length ? new Date(Math.max(...lasts.map((d) => new Date(d).getTime()))) : null };
@@ -191,12 +207,12 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
     ClassAssignment.find({ classroom: { $in: classIds } })
       .select("teacher classroom subject")
       .populate("teacher", "firstName lastName")
-      .populate("subject", "name noMarks")
+      .populate("subject", "name noMarks lumpMarks")
       .lean(),
     Schedule.find({ classroom: { $in: classIds }, teacher: { $ne: null } })
       .select("teacher classroom subject")
       .populate("teacher", "firstName lastName")
-      .populate("subject", "name noMarks")
+      .populate("subject", "name noMarks lumpMarks")
       .lean(),
   ]);
 
@@ -358,6 +374,10 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
 
     const scheme = schemeOf(classroom);
     const rules = SCHEMES[scheme];
+    // Marked by the term (utils/lumpMarks.js): it owes no week, only its
+    // tests and أعمال السنة.
+    const lump = lumpIn(row.subject, scheme);
+    if (weekly && lump) continue;
     const key = pairKey(row.classroom, row.subject._id);
     const src = sources(key, classroom);
     const set = homeworkSet.get(key) || 0;
@@ -393,7 +413,7 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
       });
       lasts = ["homework", "weekly", "classwork", "conduct"].map((k) => src[k]?.last).filter(Boolean);
     } else {
-      const entry = tests.columnsFor(key, scheme, size);
+      const entry = tests.columnsFor(key, scheme, size, lump);
       columns = entry.columns;
       lasts = entry.last ? [entry.last] : [];
     }
@@ -450,6 +470,7 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
       lastBy(HomeworkResult, "gradedBy"),
       lastBy(MonthlyGrade, "teacher"),
       lastBy(TermTest, "teacher"),
+      lastBy(TermWork, "teacher"),
     ])
   ).flat();
   const lastEver = new Map();

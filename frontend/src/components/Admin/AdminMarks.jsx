@@ -61,7 +61,9 @@ const AdminMarks = () => {
   const remembered = useRef(readRemembered());
   const [classId, setClassId] = useState("");
   const [subjectId, setSubjectId] = useState("");
-  const [sheetKey, setSheetKey] = useState(""); // "week:2026-10-18" or "test:1:2"
+  // "week:2026-10-18", "test:1:2", or — for a subject marked by the term
+  // (backend utils/lumpMarks.js) — "term:1": both tests and أعمال السنة.
+  const [sheetKey, setSheetKey] = useState("");
 
   const [sheet, setSheet] = useState(null); // { columns, total, students }
   const [sheetLoading, setSheetLoading] = useState(false);
@@ -90,6 +92,15 @@ const AdminMarks = () => {
 
   const currentClass = options?.classes.find((c) => c._id === classId) || null;
   const currentSubject = currentClass?.subjects.find((s) => s._id === subjectId) || null;
+  // A subject marked by the term has no weeks: its sheet is the term's.
+  const lump = Boolean(currentSubject?.lump);
+  const firstWeekKey = options?.weeks[0] ? `week:${options.weeks[0].weekStart}` : "";
+  const sheetFits = !currentSubject || lump === sheetKey.startsWith("term");
+
+  useEffect(() => {
+    if (!options || !currentSubject || sheetFits) return;
+    setSheetKey(lump ? `term:${options.term || 1}` : firstWeekKey);
+  }, [options, currentSubject, sheetFits, lump, firstWeekKey]);
 
   // Every typed cell that differs from what is saved.
   const changes = useMemo(() => {
@@ -129,7 +140,9 @@ const AdminMarks = () => {
   }, [changes.length]);
 
   const loadSheet = useCallback(async () => {
-    if (!classId || !subjectId || !sheetKey) {
+    // A week asked of a subject marked by the term (or the other way round)
+    // waits for the effect above to put the right sheet.
+    if (!classId || !subjectId || !sheetKey || !sheetFits) {
       setSheet(null);
       return;
     }
@@ -139,10 +152,13 @@ const AdminMarks = () => {
     setSaveError("");
     try {
       const [kind, a, b] = sheetKey.split(":");
+      const ids = { classroom: classId, subject: subjectId };
       const res =
         kind === "week"
-          ? await API.get("/admin-marks/week", { params: { classroom: classId, subject: subjectId, weekStart: a } })
-          : await API.get("/admin-marks/test", { params: { classroom: classId, subject: subjectId, term: a, testNo: b } });
+          ? await API.get("/admin-marks/week", { params: { ...ids, weekStart: a } })
+          : kind === "term"
+            ? await API.get("/admin-marks/term", { params: { ...ids, term: a } })
+            : await API.get("/admin-marks/test", { params: { ...ids, term: a, testNo: b } });
       setSheet(res.data?.data || null);
       setTyped({});
     } catch (err) {
@@ -151,7 +167,7 @@ const AdminMarks = () => {
     } finally {
       setSheetLoading(false);
     }
-  }, [classId, subjectId, sheetKey]);
+  }, [classId, subjectId, sheetKey, sheetFits]);
 
   useEffect(() => {
     loadSheet();
@@ -219,10 +235,13 @@ const AdminMarks = () => {
       }
       const list = [...byStudent].map(([student, marks]) => ({ student, marks }));
       const [kind, a, b] = sheetKey.split(":");
+      const ids = { classroom: classId, subject: subjectId };
       const res =
         kind === "week"
-          ? await API.put("/admin-marks/week", { classroom: classId, subject: subjectId, weekStart: a, list })
-          : await API.put("/admin-marks/test", { classroom: classId, subject: subjectId, term: Number(a), testNo: Number(b), list });
+          ? await API.put("/admin-marks/week", { ...ids, weekStart: a, list })
+          : kind === "term"
+            ? await API.put("/admin-marks/term", { ...ids, term: Number(a), list })
+            : await API.put("/admin-marks/test", { ...ids, term: Number(a), testNo: Number(b), list });
       await loadSheet();
       setSaved(res.data?.message || "اتحفظت الدرجات.");
     } catch (err) {
@@ -267,6 +286,7 @@ const AdminMarks = () => {
     if (!sheetKey || !options) return "";
     const [kind, a, b] = sheetKey.split(":");
     if (kind === "week") return options.weeks.find((w) => w.weekStart === a)?.label || "";
+    if (kind === "term") return `الترم ${a === "1" ? "الأول" : "الثاني"} — الاختبارين وأعمال السنة`;
     return `الاختبار ${b === "1" ? "الأول" : "الثاني"} — الترم ${a === "1" ? "الأول" : "الثاني"}`;
   })();
 
@@ -353,6 +373,7 @@ const AdminMarks = () => {
                   {currentClass?.subjects.map((s) => (
                     <option key={s._id} value={s._id}>
                       {s.name} — أ. {s.teacher}
+                      {s.lump ? " (رصد مجمّع)" : ""}
                     </option>
                   ))}
                 </select>
@@ -361,28 +382,39 @@ const AdminMarks = () => {
               <label className="space-y-2 block">
                 <span className="flex items-center gap-2 text-base font-black text-slate-900">
                   <span className={stepBadge}>3</span>
-                  الأسبوع أو الاختبار
+                  {lump ? "الترم" : "الأسبوع أو الاختبار"}
                 </span>
-                <select className={selectClass} value={sheetKey} onChange={(e) => pickSheet(e.target.value)}>
-                  <optgroup label="درجات الأسبوع">
-                    {options.weeks.map((w) => (
-                      <option key={w.weekStart} value={`week:${w.weekStart}`}>
-                        {w.label} ({fmtDay(w.from)} – {fmtDay(w.to)})
+                {lump ? (
+                  // Marked by the term: no weeks, one sheet a term.
+                  <select className={selectClass} value={sheetKey} onChange={(e) => pickSheet(e.target.value)}>
+                    {[1, 2].map((term) => (
+                      <option key={term} value={`term:${term}`}>
+                        الترم {term === 1 ? "الأول" : "الثاني"} — الاختبارين وأعمال السنة
                       </option>
                     ))}
-                  </optgroup>
-                  {(!currentClass || currentClass.terms) && (
-                    <optgroup label="اختبارات الترم (من 15)">
-                      {[1, 2].map((term) =>
-                        [1, 2].map((testNo) => (
-                          <option key={`${term}${testNo}`} value={`test:${term}:${testNo}`}>
-                            الترم {term === 1 ? "الأول" : "الثاني"} — الاختبار {testNo === 1 ? "الأول" : "الثاني"}
-                          </option>
-                        )),
-                      )}
+                  </select>
+                ) : (
+                  <select className={selectClass} value={sheetKey} onChange={(e) => pickSheet(e.target.value)}>
+                    <optgroup label="درجات الأسبوع">
+                      {options.weeks.map((w) => (
+                        <option key={w.weekStart} value={`week:${w.weekStart}`}>
+                          {w.label} ({fmtDay(w.from)} – {fmtDay(w.to)})
+                        </option>
+                      ))}
                     </optgroup>
-                  )}
-                </select>
+                    {(!currentClass || currentClass.terms) && (
+                      <optgroup label="اختبارات الترم (من 15)">
+                        {[1, 2].map((term) =>
+                          [1, 2].map((testNo) => (
+                            <option key={`${term}${testNo}`} value={`test:${term}:${testNo}`}>
+                              الترم {term === 1 ? "الأول" : "الثاني"} — الاختبار {testNo === 1 ? "الأول" : "الثاني"}
+                            </option>
+                          )),
+                        )}
+                      </optgroup>
+                    )}
+                  </select>
+                )}
               </label>
             </div>
 
@@ -416,6 +448,12 @@ const AdminMarks = () => {
                 {sheet.note && (
                   <div className="px-6 py-3 bg-sky-50 border-b-2 border-sky-300 text-sky-950 font-black text-base">
                     {sheet.note}
+                  </div>
+                )}
+                {sheetKey.startsWith("term") && (
+                  <div className="px-6 py-3 bg-sky-50 border-b-2 border-sky-300 text-sky-950 font-black text-base">
+                    المادة دي بتترصد مجمّعة: اكتب الاختبار الأول والتاني من 15، وأعمال السنة مرة واحدة من 40.
+                    المجموع من 70 بيظهر للطالب وولي الأمر أول ما التلات درجات يترصدوا.
                   </div>
                 )}
                 <div className="overflow-x-auto">

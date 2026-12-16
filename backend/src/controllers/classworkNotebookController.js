@@ -28,6 +28,7 @@ exports.getClassroomClassworkNotebook = async (req, res) => {
       classroomId,
       requestedSubjectId: req.query.subjectId,
       marks: true,
+      weekly: true,
     });
     if (!subjectId) return undefined;
 
@@ -131,6 +132,7 @@ exports.saveBulkClassworkNotebook = async (req, res) => {
       classroomId,
       requestedSubjectId: req.body.subjectId,
       marks: true,
+      weekly: true,
     });
     if (!subjectId) return undefined;
 

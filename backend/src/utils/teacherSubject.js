@@ -1,6 +1,7 @@
 const Subject = require("../models/Subject");
 const Classroom = require("../models/Classroom");
 const { teacherClassPairs, teacherSubjectsIn } = require("./teacherClassrooms");
+const { isLump, WEEKLY_REFUSED } = require("./lumpMarks");
 
 // Keeps only the teacher's subjects that are actually taught to this grade.
 // Returns the current pool untouched when that would leave nothing, so a
@@ -179,6 +180,11 @@ const teacherMayUse = async (teacher, { classroomId, gradeId }) => {
 
 // Wraps the whole thing for controllers: either you get a subjectId back, or
 // the response has already been sent and you stop.
+//
+// `weekly`: the screen records or prints a week (or a month of weeks). A
+// subject marked by the term in this class (Subject.lumpMarks, utils/
+// lumpMarks.js) has none, and says so — its tests and أعمال السنة are
+// recorded elsewhere.
 const requireTeacherSubject = async (res, args) => {
   if (args.teacher && !(await teacherMayUse(args.teacher, args))) {
     res.status(403).json({ success: false, message: "الفصل ده مش من فصولك." });
@@ -195,6 +201,13 @@ const requireTeacherSubject = async (res, args) => {
   if (outcome.ambiguous) {
     ambiguousResponse(res, outcome.options);
     return null;
+  }
+
+  if (args.weekly && args.classroomId) {
+    if (await isLump(outcome.subjectId, args.classroomId)) {
+      res.status(400).json({ success: false, lumpMarks: true, message: WEEKLY_REFUSED });
+      return null;
+    }
   }
 
   return outcome.subjectId;

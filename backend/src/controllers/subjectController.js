@@ -81,6 +81,8 @@ exports.createSubject = async (req, res) => {
       grades,
       allGrades,
       noMarks: Boolean(req.body.noMarks),
+      // «رصد مجمّع» (utils/lumpMarks.js) — meaningless without marks.
+      lumpMarks: Boolean(req.body.lumpMarks) && !req.body.noMarks,
       school,
     });
 
@@ -144,6 +146,9 @@ exports.updateSubject = async (req, res) => {
     if (req.body.name !== undefined) update.name = req.body.name.trim();
     if (req.body.code !== undefined) update.code = req.body.code;
     if (req.body.noMarks !== undefined) update.noMarks = Boolean(req.body.noMarks);
+    if (req.body.lumpMarks !== undefined) update.lumpMarks = Boolean(req.body.lumpMarks);
+    // «رصد مجمّع» is meaningless without marks (utils/lumpMarks.js).
+    if (update.noMarks) update.lumpMarks = false;
 
     // Coverage is only touched when the request actually says something
     // about it — a rename must not silently blank out a subject's grades.

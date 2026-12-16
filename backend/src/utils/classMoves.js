@@ -6,6 +6,7 @@ const ClassworkNotebook = require("../models/ClassworkNotebook");
 const CourseworkOverride = require("../models/CourseworkOverride");
 const MonthlyGrade = require("../models/MonthlyGrade");
 const TermTest = require("../models/TermTest");
+const TermWork = require("../models/TermWork");
 
 // A pupil moved to another class of the same grade takes their marks along
 // (Mohamed, 2026-11-24: «طلاب تم نقلهم من فصل لفصل المفروض يتنقلوا
@@ -31,6 +32,8 @@ const KINDS = {
   },
   month: { models: [MonthlyGrade], fields: ["subject", "month", "year"] },
   term: { models: [TermTest], fields: ["subject", "academicYear", "term", "testNo"] },
+  // أعمال السنة of a subject marked by the term (utils/lumpMarks.js).
+  termWork: { models: [TermWork], fields: ["subject", "academicYear", "term"] },
 };
 
 const toId = (id) => new mongoose.Types.ObjectId(String(id));
