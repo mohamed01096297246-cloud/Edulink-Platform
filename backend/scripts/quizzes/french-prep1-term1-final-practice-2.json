@@ -4,7 +4,7 @@
   "direction": "ltr",
   "paper": true,
   "scope": "على الوحدات الثلاث الأولى، بنفس شكل امتحان آخر الترم - تحت إشراف مس إسراء سيد، معلّمة المادة",
-  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-15: «اختبارات التدريبيه تكون مطابقة لكل الافكار اللي ممكن تيجي ف الامتحان»; content list: Modules 1-3, avoir/être/habiter/s'appeler, articles, nombres 1-30, profession, nationalité, Combien de/Qui/Comment, no Quand). Built to the ministry exam specification 2026/2027, French (2nd foreign language), 1st prep: I-A 4 images 4×1, I-B mets en ordre 4×2, II-A conjugaison 2×2, II-B QCM 4×2, III carte 3×2 = 30. Updated 2026-12-16 from the teacher's material: ministry assessment pictures and «Mets en ordre» sentences, her carte d'identité model (Nationalité : égyptienne for everyone; year of birth = 2026 − age).",
+  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-15: «اختبارات التدريبيه تكون مطابقة لكل الافكار اللي ممكن تيجي ف الامتحان»; content list: Modules 1-3, avoir/être/habiter/s'appeler, articles, nombres 1-30, profession, nationalité, Combien de/Qui/Comment, no Quand). Built to the ministry exam specification 2026/2027, French (2nd foreign language), 1st prep: I-A 4 images 4×1, I-B mets en ordre 4×2, II-A conjugaison 2×2, II-B QCM 4×2, III carte 3×2 = 30. Updated 2026-12-16 from the teacher's material: ministry assessment pictures and «Mets en ordre» sentences, her carte d'identité model (Nationalité : égyptienne for everyone; year of birth = 2026 − age). Updated 2026-12-17 from her sheet «L'interrogation» (Quelle est ta profession / nationalité ? Quel âge as-tu ? Quel est ton prénom ? Quand tu es né ? Quand est ton anniversaire ?): two QCM items per paper, all six across the three.",
   "passages": [
     {
       "key": "fiche",
@@ -173,16 +173,16 @@
       "type": "mcq",
       "section": "II-B. Choisis la bonne réponse",
       "points": 2,
-      "text": "Paolo est italien et Maria est ......",
+      "text": "Quelle est ta nationalité ? – ......",
       "choices": [
-        "italienne",
-        "italien",
-        "italiens",
-        "l'Italie"
+        "Je suis égyptien.",
+        "Je suis élève.",
+        "J'ai 12 ans.",
+        "J'habite au Caire."
       ],
       "answer": 0,
-      "explanation": "Maria est une fille : italien + ne = italienne.",
-      "lesson": "Les nationalités : masculin et féminin"
+      "explanation": "On demande la nationalité (الجنسية) : Je suis égyptien. Une fille dit : Je suis égyptienne.",
+      "lesson": "L'interrogation : Quel, Quelle, Quand"
     },
     {
       "type": "mcq",
@@ -218,16 +218,16 @@
       "type": "mcq",
       "section": "II-B. Choisis la bonne réponse",
       "points": 2,
-      "text": "J'...... treize ans.",
+      "text": "Quel est ton ...... ? – Je m'appelle Ali.",
       "choices": [
-        "suis",
-        "ai",
-        "as",
-        "a"
+        "âge",
+        "prénom",
+        "profession",
+        "nationalité"
       ],
       "answer": 1,
-      "explanation": "L'âge avec avoir : j'ai treize ans. (pas « je suis treize ans »)",
-      "lesson": "Être et avoir"
+      "explanation": "La réponse est un prénom (Ali) : Quel est ton prénom ? Avec un mot féminin : Quelle est ta profession ?",
+      "lesson": "L'interrogation : Quel, Quelle, Quand"
     },
     {
       "type": "mcq",
