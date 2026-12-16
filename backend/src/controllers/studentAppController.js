@@ -12,7 +12,8 @@ const ReviewFile = require("../models/ReviewFile");
 const { studentPerformance } = require("../utils/studentPerformance");
 const { testMarksOf } = require("../utils/testMarks");
 const { asTakenBy, otherLanguagesFor } = require("../utils/secondLanguage");
-const { monthsBegun, schoolMonth } = require("../utils/schoolMonths");
+const { reportMonth, reportMonthsBegun } = require("../utils/reportMonths");
+const { schemeForClassroom } = require("../utils/gradebook");
 const { buildMonthlyReport, testsWaiting, TEST_GATE_FROM_MONTH } = require("../utils/monthlyReport");
 const { writeMonthlyReportPdf } = require("../utils/monthlyReportPdf");
 const { signLink, downloadName } = require("../utils/downloadLink");
@@ -450,14 +451,17 @@ const schoolWaitsForTest = async (student) =>
   Boolean((await School.findById(student.school).select("features").lean())?.features?.reportAfterTest);
 const waitsForTest = (schoolWaits, monthNumber) => schoolWaits || monthNumber >= TEST_GATE_FROM_MONTH;
 
+// Which months have a report at all, and what they are called, is
+// utils/reportMonths.js: on weekly40 only the months with a test.
 exports.getMonthlyReports = async (req, res) => {
   try {
     const student = await myStudent(req);
     if (!student) return notFound(res);
     const { startOfDay } = schoolToday(await schoolTimezone(student.school));
     const schoolWaits = await schoolWaitsForTest(student);
+    const scheme = await schemeForClassroom(student.classroom);
     const months = await Promise.all(
-      monthsBegun(startOfDay).map(async (m) => {
+      reportMonthsBegun(startOfDay, scheme).map(async (m) => {
         const over = startOfDay > m.to;
         const gated = waitsForTest(schoolWaits, m.month);
         const waiting = over && gated ? await testsWaiting({ studentId: student._id, monthNumber: m.month }) : [];
@@ -477,8 +481,8 @@ exports.getMonthlyReports = async (req, res) => {
   }
 };
 
-const reportMonth = (value, today) => {
-  const month = schoolMonth(Number(value));
+const monthAsked = async (student, value, today) => {
+  const month = reportMonth(value, await schemeForClassroom(student.classroom));
   return month && month.from <= today ? month : null;
 };
 
@@ -499,7 +503,7 @@ exports.monthlyReportLink = async (req, res) => {
     const student = await myStudent(req);
     if (!student) return notFound(res);
     const { startOfDay } = schoolToday(await schoolTimezone(student.school));
-    const month = reportMonth(req.query.month, startOfDay);
+    const month = await monthAsked(student, req.query.month, startOfDay);
     if (!month) return res.status(400).json({ success: false, message: "اختار الشهر." });
     const why = await notOpenYet(student, month, startOfDay);
     if (why) return res.status(409).json({ success: false, message: why });
@@ -518,7 +522,7 @@ exports.getMonthlyReport = async (req, res) => {
     const student = await myStudent(req);
     if (!student) return notFound(res);
     const { startOfDay } = schoolToday(await schoolTimezone(student.school));
-    const month = reportMonth(req.query.month, startOfDay);
+    const month = await monthAsked(student, req.query.month, startOfDay);
     if (!month) return res.status(400).json({ success: false, message: "اختار الشهر." });
     const why = await notOpenYet(student, month, startOfDay);
     if (why) return res.status(409).json({ success: false, message: why });

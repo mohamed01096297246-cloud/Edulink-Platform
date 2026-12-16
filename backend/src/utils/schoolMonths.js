@@ -54,6 +54,9 @@ const schoolMonth = (n) => {
   };
 };
 
+// The Sunday of school week n (week 1 is FIRST_WEEK_START), as marks file it.
+const weekNumberStart = (n) => addDays(utc(FIRST_WEEK_START), 7 * (n - 1));
+
 const monthsOfTerm = (term) =>
   Array.from({ length: MONTHS_PER_TERM }, (_, i) => schoolMonth((term === 2 ? MONTHS_PER_TERM : 0) + i + 1));
 
@@ -150,6 +153,7 @@ const schoolMonthStartingIn = (month, year) => {
 module.exports = {
   schoolMonth,
   monthsOfTerm,
+  weekNumberStart,
   termSpan,
   termOfDate,
   monthsBegun,

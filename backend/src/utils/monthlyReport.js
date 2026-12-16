@@ -9,15 +9,16 @@ const Homework = require("../models/Homework");
 const HomeworkResult = require("../models/HomeworkResult");
 const { SCHEMES, schemeForClassroom } = require("./gradebook");
 const { computeMonthScores, monthAverage } = require("./weekScores");
-const { schoolMonth } = require("./schoolMonths");
+const { reportMonth, previousReportMonth } = require("./reportMonths");
 const { toHalf, averageToHalf } = require("./halfMarks");
 const { isAbsent, isWithdrawn } = require("./absentMark");
 const { isInTotal } = require("./subjectsInTotal");
 const { otherLanguagesFor } = require("./secondLanguage");
 const { adviceFor, levelOf } = require("./monthlyReportAdvice");
 
-// «تقريري الشهري» — one student's school month (four school weeks,
-// utils/schoolMonths.js), read off the same marks the register prints, with
+// «تقريري الشهري» — one student's month (utils/reportMonths.js: a school
+// month, or on weekly40 the two months the term's tests close — «أكتوبر»
+// weeks 2–5, «نوفمبر» weeks 7–11), read off the same marks the register prints, with
 // what the app's screens don't say: where in each subject the marks went,
 // how the month compares with the class's and with the month before, and
 // what to do next month (utils/monthlyReportAdvice.js). The PDF is
@@ -311,9 +312,9 @@ const reportContext = async (studentId) => {
 // month with a test opens only once this is empty: printed before, it reads
 // as the month's result with the test missing.
 const testsWaiting = async ({ studentId, monthNumber }) => {
-  const month = schoolMonth(Number(monthNumber));
-  const ctx = month && (await reportContext(studentId));
-  if (!ctx) return [];
+  const ctx = await reportContext(studentId);
+  const month = ctx && reportMonth(monthNumber, ctx.scheme);
+  if (!month) return [];
   const waiting = await Promise.all(
     ctx.subjects.map(async (subject) => {
       const { tests, testMax } = await monthTests({ ...ctx, subject, month });
@@ -331,16 +332,16 @@ const testsWaiting = async ({ studentId, monthNumber }) => {
   return waiting.filter(Boolean);
 };
 
-// `studentId`, and the school month (1–8). The student's own record only —
-// the caller decides whose that is.
+// `studentId`, and the school month's number (1–8; utils/reportMonths.js
+// says which have a report). The student's own record only — the caller
+// decides whose that is.
 const buildMonthlyReport = async ({ studentId, monthNumber, now = new Date() }) => {
-  const month = schoolMonth(Number(monthNumber));
-  if (!month) throw new Error("شهر غير معروف");
-  const previous = month.month > 1 && schoolMonth(month.month - 1).term === month.term ? schoolMonth(month.month - 1) : null;
-
   const ctx = await reportContext(studentId);
   if (!ctx) return null;
   const { student, classroom, scheme, subjects, roster } = ctx;
+  const month = reportMonth(monthNumber, scheme);
+  if (!month) throw new Error("شهر غير معروف");
+  const previous = previousReportMonth(month, scheme);
   const school = await School.findById(student.school).select("name");
 
   const perSubject = (

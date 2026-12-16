@@ -249,6 +249,44 @@ test("from month 2 every school's report waits for the month's test", async () =
   expect((await st.get("/api/student/monthly-reports/link?month=2")).status).toBe(200);
 });
 
+test("on weekly40 only the months with a test have a report, named and spanned like the certificate", async () => {
+  const { account, student, t, c, classmate } = await setUp();
+  const st = await f.signIn(account);
+
+  // Newest first; the term's months with no test aren't offered at all.
+  const months = (await st.get("/api/student/monthly-reports")).body.data.months.filter((m) => m.month <= 4);
+  expect(months.map((m) => [m.month, m.label])).toEqual([
+    [2, "نوفمبر"],
+    [1, "أكتوبر"],
+  ]);
+  expect(months[1]).toMatchObject({ from: "2026-09-20", to: "2026-10-15" });
+  expect(months[0]).toMatchObject({ from: "2026-10-25", to: "2026-11-26" });
+  expect((await st.get("/api/student/monthly-reports/link?month=3")).status).toBe(400);
+  expect((await st.get("/api/student/monthly-report?month=4")).status).toBe(400);
+
+  // «نوفمبر» is weeks 7–11: week 6 (18/10) is left out, week 11 (22/11) counts.
+  for (const [weekStart, homeworkScore] of [
+    ["2026-10-18", 0],
+    ["2026-10-25", 6],
+    ["2026-11-22", 10],
+  ]) {
+    const saved = await t.post("/api/coursework/week/bulk", {
+      classroomId: String(c._id),
+      weekStart,
+      list: [student, classmate].map((p) => ({ studentId: String(p._id), homeworkScore, attendanceScore: 10 })),
+    });
+    expect(saved.status).toBe(200);
+  }
+  const nov = await buildMonthlyReport({ studentId: student._id, monthNumber: 2, now: new Date("2026-12-17") });
+  expect(nov.month.label).toBe("نوفمبر");
+  const science = nov.subjects.find((x) => x.subject === "علوم");
+  expect(science.weeks).toHaveLength(5);
+  expect(science.weeks.map((w) => w.recorded)).toEqual([true, false, false, false, true]);
+  expect(science.columns.find((col) => col.key === "homeworkScore").average).toBe(8);
+  // Its «last month» is October's report.
+  expect(nov.change).not.toBeNull();
+});
+
 test("a classic school's month 1 takes October's monthly test and month 2 waits for November's", async () => {
   const s = await f.school();
   const g = await f.grade(s);
@@ -275,8 +313,12 @@ test("a classic school's month 1 takes October's monthly test and month 2 waits 
   const one = await buildMonthlyReport({ studentId: student._id, monthNumber: 1, now: new Date("2026-11-20") });
   expect(one.subjects[0].test).toMatchObject({ grade: 13, max: 15 });
 
-  // Month 2 is shut with October's test in, and opens with November's.
+  // A classic school keeps every school month, under its own name.
   const st = await f.signIn(account);
+  const labels = (await st.get("/api/student/monthly-reports")).body.data.months.map((m) => m.label);
+  expect(labels).toEqual(expect.arrayContaining(["الشهر الأول", "الشهر الثاني", "الشهر الثالث"]));
+
+  // Month 2 is shut with October's test in, and opens with November's.
   expect((await st.get("/api/student/monthly-reports/link?month=2")).status).toBe(409);
   await test(11, 9);
   expect((await st.get("/api/student/monthly-reports/link?month=2")).status).toBe(200);
