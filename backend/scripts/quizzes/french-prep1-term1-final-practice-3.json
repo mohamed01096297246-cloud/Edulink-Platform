@@ -4,13 +4,14 @@
   "direction": "ltr",
   "paper": true,
   "scope": "على الوحدات الثلاث الأولى، بنفس شكل امتحان آخر الترم - تحت إشراف مس إسراء سيد، معلّمة المادة",
-  "source": "End-of-term practice paper 3 of 3 (Mohamed, 2026-12-15: «اختبارات التدريبيه تكون مطابقة لكل الافكار اللي ممكن تيجي ف الامتحان»; content list: Modules 1-3, avoir/être/habiter/s'appeler, articles, nombres 1-30, profession, nationalité, Combien de/Qui/Comment, no Quand). Built to the ministry exam specification 2026/2027, French (2nd foreign language), 1st prep: I-A 4 images 4×1, I-B mets en ordre 4×2, II-A conjugaison 2×2, II-B QCM 4×2, III carte 3×2 = 30.",
+  "source": "End-of-term practice paper 3 of 3 (Mohamed, 2026-12-15: «اختبارات التدريبيه تكون مطابقة لكل الافكار اللي ممكن تيجي ف الامتحان»; content list: Modules 1-3, avoir/être/habiter/s'appeler, articles, nombres 1-30, profession, nationalité, Combien de/Qui/Comment, no Quand). Built to the ministry exam specification 2026/2027, French (2nd foreign language), 1st prep: I-A 4 images 4×1, I-B mets en ordre 4×2, II-A conjugaison 2×2, II-B QCM 4×2, III carte 3×2 = 30. Updated 2026-12-16 from the teacher's material: ministry assessment pictures and «Mets en ordre» sentences, her carte d'identité model (Nationalité : égyptienne for everyone; year of birth = 2026 − age).",
   "passages": [
     {
       "key": "fiche",
       "kind": "reading",
-      "title": "Document : Tarek Samy",
-      "text": "Voici mon ami. Il s'appelle Tarek Samy. Il a treize ans. Il est né le 9 mai 2013. Il est égyptien, mais il habite à Paris, 3, rue Victor Hugo. Il est collégien."
+      "title": "Lis le texte, puis complète la carte d'identité.",
+      "text": "Je m'appelle Youssef Samir. J'ai quatorze ans. Je suis au collège « Al Amal ». J'habite 5, rue Ramsès, au Caire. Je suis égyptien. Je suis élève. Mon anniversaire, c'est le 9 mai.",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr1-t3-card.png"
     }
   ],
   "questions": [
@@ -21,14 +22,14 @@
       "points": 1,
       "text": "Image a : Quel est le mot convenable ?",
       "choices": [
-        "un cadau",
-        "un gâteau",
-        "un cadeau",
-        "un livre"
+        "un sak",
+        "un livre",
+        "un sac",
+        "un stylo"
       ],
       "answer": 2,
-      "explanation": "C'est un cadeau (هدية) pour l'anniversaire. On écrit : c-a-d-e-a-u.",
-      "lesson": "L'anniversaire et la date de naissance"
+      "explanation": "C'est un sac (شنطة). On écrit sac avec c à la fin.",
+      "lesson": "Les mots du livre"
     },
     {
       "type": "mcq",
@@ -37,14 +38,14 @@
       "points": 1,
       "text": "Image b : Quel est le mot convenable ?",
       "choices": [
-        "treize",
-        "trieze",
-        "trois",
-        "quatorze"
+        "un café",
+        "un cafè",
+        "un chocolat",
+        "un ballon"
       ],
       "answer": 0,
-      "explanation": "Le gâteau d'anniversaire dit 13 : treize. trois = 3, quatorze = 14.",
-      "lesson": "Les nombres de 1 à 30"
+      "explanation": "C'est un café (قهوة). L'accent est é : café.",
+      "lesson": "Les mots du livre"
     },
     {
       "type": "mcq",
@@ -53,14 +54,14 @@
       "points": 1,
       "text": "Image c : Quel est le mot convenable ?",
       "choices": [
-        "un profeseur",
-        "un élève",
-        "un docteur",
-        "un professeur"
+        "l'Arc de triomf",
+        "le musée égyptien",
+        "les pyramides",
+        "l'Arc de triomphe"
       ],
       "answer": 3,
-      "explanation": "Il est devant le tableau : c'est un professeur (مدرس). On écrit professeur avec deux s.",
-      "lesson": "Les professions"
+      "explanation": "C'est l'Arc de triomphe, à Paris, en France. On écrit triomphe avec ph.",
+      "lesson": "Les lieux célèbres en Égypte et en France"
     },
     {
       "type": "mcq",
@@ -69,20 +70,20 @@
       "points": 1,
       "text": "Image d : Quel est le mot convenable ?",
       "choices": [
-        "français",
-        "française",
-        "francaise",
-        "italienne"
+        "la tour du Cair",
+        "la tour du Caire",
+        "la tour Eiffel",
+        "l'Arc de triomphe"
       ],
       "answer": 1,
-      "explanation": "Le drapeau bleu, blanc, rouge : la France. C'est une fille : française (avec ç).",
-      "lesson": "Les nationalités : masculin et féminin"
+      "explanation": "C'est la tour du Caire, en Égypte (برج القاهرة). Le Caire s'écrit avec e à la fin. La tour Eiffel est à Paris.",
+      "lesson": "Les lieux célèbres en Égypte et en France"
     },
     {
       "type": "mcq",
       "section": "I-B. Mets en ordre",
       "points": 2,
-      "text": "Mets les mots en ordre : vous / Comment / appelez ? / vous",
+      "text": "Mets les mots en ordre : vous appelez ? – Comment – vous",
       "choices": [
         "Vous comment vous appelez ?",
         "Comment vous vous appelez ?",
@@ -97,46 +98,61 @@
       "type": "mcq",
       "section": "I-B. Mets en ordre",
       "points": 2,
-      "text": "Mets les mots en ordre : Amir, / c'est un garçon. / Il / s'appelle",
+      "text": "Mets les mots en ordre : un livre. – veux – je – Pour mon anniversaire,",
       "choices": [
-        "Il Amir, s'appelle c'est un garçon.",
-        "S'appelle il Amir, c'est un garçon.",
-        "Amir, il s'appelle c'est un garçon.",
-        "Il s'appelle Amir, c'est un garçon."
-      ],
-      "answer": 3,
-      "explanation": "Il + s'appelle + Amir, puis : c'est un garçon. Le nom vient après s'appelle.",
-      "lesson": "Mettre les mots en ordre"
-    },
-    {
-      "type": "mcq",
-      "section": "I-B. Mets en ordre",
-      "points": 2,
-      "text": "Mets les mots en ordre : je veux / Pour mon anniversaire, / livre. / un",
-      "choices": [
-        "Pour mon anniversaire, je veux un livre.",
         "Pour mon anniversaire, un je veux livre.",
         "Pour mon anniversaire, je veux livre un.",
-        "Pour mon anniversaire, livre je veux un."
+        "Pour mon anniversaire, livre je veux un.",
+        "Pour mon anniversaire, je veux un livre."
       ],
-      "answer": 0,
-      "explanation": "Comme dans le livre : Pour mon anniversaire, je veux + un + livre.",
+      "answer": 3,
+      "explanation": "Comme dans le livre : Pour mon anniversaire, je veux + un livre. (le point : c'est la fin)",
       "lesson": "Mettre les mots en ordre"
     },
     {
       "type": "mcq",
       "section": "I-B. Mets en ordre",
       "points": 2,
-      "text": "Mets les mots en ordre : 13 ans / égyptien. / et je suis / J'ai",
+      "text": "Mets les mots en ordre : suis – égyptienne – Je – j'ai – 16 ans. – et",
       "choices": [
-        "J'ai égyptien et je suis 13 ans.",
-        "Je suis 13 ans et j'ai égyptien.",
-        "J'ai 13 ans et je suis égyptien.",
-        "13 ans j'ai et je suis égyptien."
+        "Je suis égyptienne et j'ai 16 ans.",
+        "J'ai égyptienne et je suis 16 ans.",
+        "Je suis 16 ans et j'ai égyptienne.",
+        "Je suis et égyptienne j'ai 16 ans."
+      ],
+      "answer": 0,
+      "explanation": "La nationalité avec être (Je suis égyptienne), l'âge avec avoir (j'ai 16 ans). « 16 ans. » a le point : c'est la fin.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "I-B. Mets en ordre",
+      "points": 2,
+      "text": "Mets les mots en ordre : est – Qui – ce ?",
+      "choices": [
+        "Est-ce qui ?",
+        "Ce est qui ?",
+        "Qui est-ce ?",
+        "Qui ce est ?"
       ],
       "answer": 2,
-      "explanation": "L'âge avec avoir (J'ai 13 ans), la nationalité avec être (je suis égyptien).",
-      "lesson": "Mettre les mots en ordre"
+      "explanation": "La question commence par Qui (majuscule). est + ce = est-ce, avec un trait d'union (-). (مَن هذا؟)",
+      "lesson": "Poser une question : Comment, Qui, Combien de"
+    },
+    {
+      "type": "mcq",
+      "section": "II-A. Conjugaison",
+      "points": 2,
+      "text": "Tu ...... tunisienne. (être)",
+      "choices": [
+        "est",
+        "as",
+        "êtes",
+        "es"
+      ],
+      "answer": 3,
+      "explanation": "être avec tu : tu es. (il / elle est) Tu es tunisienne.",
+      "lesson": "Être et avoir"
     },
     {
       "type": "mcq",
@@ -146,27 +162,12 @@
       "choices": [
         "vous appelle",
         "nous appelons",
-        "s'appelez",
-        "vous appelez"
-      ],
-      "answer": 3,
-      "explanation": "s'appeler avec vous : vous vous appelez (un seul l).",
-      "lesson": "S'appeler et habiter"
-    },
-    {
-      "type": "mcq",
-      "section": "II-A. Conjugaison",
-      "points": 2,
-      "text": "Elle ...... douze ans. (avoir)",
-      "choices": [
-        "est",
-        "as",
-        "a",
-        "ont"
+        "vous appelez",
+        "s'appelez"
       ],
       "answer": 2,
-      "explanation": "avoir : elle a. L'âge avec avoir : elle a douze ans.",
-      "lesson": "Être et avoir"
+      "explanation": "s'appeler avec vous : vous vous appelez (un seul l).",
+      "lesson": "S'appeler et habiter"
     },
     {
       "type": "mcq",
@@ -230,50 +231,50 @@
     },
     {
       "type": "mcq",
-      "section": "III. Complète la carte",
+      "section": "III. Complète la carte d'identité",
       "passage": "fiche",
       "points": 2,
       "text": "Carte d'identité — Nom : ......",
       "choices": [
-        "Tarek",
-        "Paris",
-        "Victor",
-        "Samy"
+        "Youssef",
+        "Al Amal",
+        "Ramsès",
+        "Samir"
       ],
       "answer": 3,
-      "explanation": "Le nom, c'est le nom de famille : Samy. Tarek, c'est le prénom.",
+      "explanation": "Nom = اسم الأب (اللقب) : le deuxième nom. « Je m'appelle Youssef Samir » : le nom, c'est Samir. Youssef, c'est le prénom.",
       "lesson": "Remplir une carte d'identité"
     },
     {
       "type": "mcq",
-      "section": "III. Complète la carte",
-      "passage": "fiche",
-      "points": 2,
-      "text": "Carte d'identité — Date de naissance : ......",
-      "choices": [
-        "09/05/2013",
-        "05/09/2013",
-        "13/05/2009",
-        "09/03/2013"
-      ],
-      "answer": 0,
-      "explanation": "Le 9 mai 2013 : le jour (09), puis le mois (mai = 05), puis l'année (2013).",
-      "lesson": "Remplir une carte d'identité"
-    },
-    {
-      "type": "mcq",
-      "section": "III. Complète la carte",
+      "section": "III. Complète la carte d'identité",
       "passage": "fiche",
       "points": 2,
       "text": "Carte d'identité — Nationalité : ......",
       "choices": [
-        "français",
         "égyptienne",
         "égyptien",
-        "Paris"
+        "au Caire",
+        "l'Égypte"
+      ],
+      "answer": 0,
+      "explanation": "Le mot « Nationalité » est féminin : sur la carte, on écrit égyptienne, même pour un garçon (remarque de la professeure). كلمة Nationalité مؤنثة، فنكتب égyptienne حتى للولد. Dans la phrase, un garçon dit : Je suis égyptien.",
+      "lesson": "Remplir une carte d'identité"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Complète la carte d'identité",
+      "passage": "fiche",
+      "points": 2,
+      "text": "Carte d'identité — Profession : ......",
+      "choices": [
+        "collège",
+        "Al Amal",
+        "élève",
+        "professeur"
       ],
       "answer": 2,
-      "explanation": "Tarek habite à Paris, mais il est égyptien. La ville n'est pas la nationalité.",
+      "explanation": "« Je suis élève. » : la profession, c'est élève. Al Amal, c'est le nom du collège, pas la profession.",
       "lesson": "Remplir une carte d'identité"
     }
   ]
