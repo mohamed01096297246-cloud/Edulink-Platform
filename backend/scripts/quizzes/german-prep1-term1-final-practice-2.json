@@ -3,247 +3,1466 @@
   "subjectName": "لغة ألمانية",
   "direction": "ltr",
   "paper": true,
-  "scope": "على الدرسين الأول والثاني، بنفس شكل امتحان آخر الترم - تحت إشراف مس فاطمة، معلّمة المادة",
-  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-12: «كل امتحان كامل زي اخر الترم بالظبط», «الامتحانات عايزها الكتروني علي التطبيق»). Built to the ministry exam specification 2026/2027, German (second foreign language), 1st prep: I. Bild und Satz 4×2, II. Grammatik 4×2, III. unpassendes Wort 5×2, IV. Dialog 2×2 = 30. Same items as the paper version in 04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027.",
+  "scope": "كل أسئلة تقييمات الوزارة الأسبوعية على الدرسين الأول والثاني، محلولة ومقسّمة على ٣ امتحانات بترتيب أسئلة امتحان آخر الترم - تحت إشراف مس فاطمة، معلّمة المادة",
+  "source": "Every question of the ministry's weekly German assessments 2026/2027 for 1st prep (weeks 1–9 and 11–13; week 10 isn't published and week 12's evaluation sheets are blank), split over three papers in the sections of the end-of-term exam. Ministry choices kept in its order; where the ministry asks the pupil to write, the choices are ours. Bank: bank_de1.py (04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027\\مصادر_المولد). Mohamed, 2026-12-18. Paper 2 of 3: weeks [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13], sheets W6A, W11A, W2K, W2B, W3A, W4K, W4C, W9K, W12H, W13C, W5A, W11K, W1A, W6H, W8A, W11K, W5H, W7C, W4H, W9C, W8K.",
   "passages": [
     {
-      "key": "dialog",
+      "key": "w01a-1",
       "kind": "reading",
-      "title": "Dialog: Tim und Mona",
-      "text": "Tim: Hallo, Mona! ......(1)......?\nMona: Das ist Martina. Sie kommt aus Österreich.\nTim: ......(2)......?\nMona: Sie ist dreizehn Jahre alt."
+      "title": "Pedro und Sabine",
+      "text": "Pedro: ......(1)......!\nSabine: Guten Morgen!\nPedro: Wer bist du?\nSabine: ......(2)...... . Und du?\nPedro: Ich heiße Pedro.\nSabine: Tschüs!\nPedro: ......(3)......"
+    },
+    {
+      "key": "w06h-2",
+      "kind": "reading",
+      "title": "Basem und Klaus",
+      "text": "Basem: Guten Morgen! Ich heiße Basem.\nKlaus: ......(1)......, Basem!\nBasem: ......(2)......?\nKlaus: Ich heiße Klaus.\nBasem: Ich spiele Fußball. Spielst du mit?\nKlaus: ......(3)...... .\nBasem: Also, dann los!"
+    },
+    {
+      "key": "w08a-3",
+      "kind": "reading",
+      "title": "Tina und Ralf",
+      "text": "Tina: ......(1)......?\nRalf: Das ist Philip.\nTina: Wie alt ist er?\nRalf: ......(2)...... .\nTina: ......(3)......?\nRalf: Ja, er spricht Deutsch."
+    },
+    {
+      "key": "w11k-4",
+      "kind": "reading",
+      "title": "Sofia und Sara",
+      "text": "Sofia: Hallo, wie geht’s?\nSara: Hallo, ......(1)......\nSofia: ......(2)......?\nSara: Das ist Petra.\nSofia: ......(3)......?\nSara: Ja, sie kommt aus Deutschland."
+    },
+    {
+      "key": "w04h-5",
+      "kind": "reading",
+      "title": "Peter",
+      "text": "Ich heiße Peter. Ich komme aus Österreich. Aber ich wohne in Dortmund in Deutschland. Ich spiele Fußball bei Borussia Dortmund. Deutsch und Englisch spreche ich gut."
+    },
+    {
+      "key": "w09c-6",
+      "kind": "reading",
+      "title": "Mia",
+      "text": "Mia ist vierzehn Jahre alt und kommt aus der Schweiz. Jetzt wohnt sie in Alexandria. Sie ist neu in der Klasse 7b. Mia spricht Deutsch und Französisch. Sie spielt gern Volleyball und hört Musik. Die Freundin von Mia heißt Inge. Sie ist dreizehn. Sie spielt gern Tennis."
     }
   ],
   "questions": [
     {
       "type": "mcq",
       "section": "I. Bild und Satz",
-      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-a.png",
-      "points": 2,
-      "text": "Bild a: Welcher Satz passt zum Bild?",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w06a-a.jpg",
+      "points": 1,
+      "text": "Bild A: Welcher Satz passt zum Bild?",
       "choices": [
-        "Sie spielt Volleyball.",
-        "Neun plus sieben ist sechzehn.",
-        "Guten Abend!",
-        "Hallo, hier ist Anne."
+        "Ich komme aus Ägypten.",
+        "Gute Nacht!",
+        "Spielst du Gitarre?"
       ],
-      "answer": 1,
-      "explanation": "9 + 7 = 16: Neun plus sieben ist sechzehn.",
-      "lesson": "Die Zahlen von 1 bis 20"
+      "answer": 2,
+      "explanation": "Der Junge spielt Gitarre (جيتار).",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
     },
     {
       "type": "mcq",
       "section": "I. Bild und Satz",
-      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-b.png",
-      "points": 2,
-      "text": "Bild b: Welcher Satz passt zum Bild?",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w06a-b.jpg",
+      "points": 1,
+      "text": "Bild B: Welcher Satz passt zum Bild?",
       "choices": [
-        "Sie spielt Volleyball.",
-        "Neun plus sieben ist sechzehn.",
-        "Guten Abend!",
-        "Hallo, hier ist Anne."
+        "Ich komme aus Ägypten.",
+        "Gute Nacht!",
+        "Spielst du Gitarre?"
       ],
-      "answer": 3,
-      "explanation": "Das Mädchen telefoniert: Hallo, hier ist Anne.",
+      "answer": 0,
+      "explanation": "Pyramiden und die ägyptische Fahne: Ich komme aus Ägypten.",
       "lesson": "Sich und andere vorstellen"
     },
     {
       "type": "mcq",
       "section": "I. Bild und Satz",
-      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-c.png",
-      "points": 2,
-      "text": "Bild c: Welcher Satz passt zum Bild?",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w06a-c.jpg",
+      "points": 1,
+      "text": "Bild C: Welcher Satz passt zum Bild?",
       "choices": [
-        "Sie spielt Volleyball.",
-        "Neun plus sieben ist sechzehn.",
-        "Guten Abend!",
-        "Hallo, hier ist Anne."
+        "Ich komme aus Ägypten.",
+        "Gute Nacht!",
+        "Spielst du Gitarre?"
       ],
-      "answer": 2,
-      "explanation": "Die Sonne geht unter, es ist Abend: Guten Abend!",
+      "answer": 1,
+      "explanation": "Es ist Nacht, das Kind ist im Bett: Gute Nacht!",
       "lesson": "Begrüßen und sich verabschieden"
     },
     {
       "type": "mcq",
       "section": "I. Bild und Satz",
-      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-t2-d.png",
-      "points": 2,
-      "text": "Bild d: Welcher Satz passt zum Bild?",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w11a-1.jpg",
+      "points": 1,
+      "text": "Bild 1: Welcher Satz passt zum Bild?",
       "choices": [
-        "Sie spielt Volleyball.",
-        "Neun plus sieben ist sechzehn.",
-        "Guten Abend!",
-        "Hallo, hier ist Anne."
+        "Wie geht’s?",
+        "Peter ist neun Jahre alt.",
+        "Karin spielt gern Tennis."
       ],
       "answer": 0,
-      "explanation": "Das Mädchen spielt Volleyball: Sie spielt Volleyball.",
+      "explanation": "Zwei Jungen treffen sich: Wie geht’s?",
+      "lesson": "Wie geht’s? Am Telefon"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w11a-2.jpg",
+      "points": 1,
+      "text": "Bild 2: Welcher Satz passt zum Bild?",
+      "choices": [
+        "Wie geht’s?",
+        "Peter ist neun Jahre alt.",
+        "Karin spielt gern Tennis."
+      ],
+      "answer": 2,
+      "explanation": "Das Mädchen spielt Tennis.",
       "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
     },
     {
       "type": "mcq",
-      "section": "II. Grammatik",
-      "points": 2,
-      "text": "Ich ...... in Alexandria.",
+      "section": "I. Bild und Satz",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/german/de1-w11a-3.jpg",
+      "points": 1,
+      "text": "Bild 3: Welcher Satz passt zum Bild?",
       "choices": [
+        "Wie geht’s?",
+        "Peter ist neun Jahre alt.",
+        "Karin spielt gern Tennis."
+      ],
+      "answer": 1,
+      "explanation": "Auf dem Kuchen steht 9: neun Jahre alt.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich ...... in Kairo.",
+      "choices": [
+        "wohne",
         "wohnst",
         "wohnt",
-        "wohne",
-        "wohnen"
+        "komme"
       ],
-      "answer": 2,
-      "explanation": "wohnen: ich wohne, du wohnst.",
+      "answer": 0,
+      "explanation": "wohnen: ich wohne (أسكن). in Kairo = der Wohnort.",
       "lesson": "Verben: heißen, kommen, spielen, wohnen"
     },
     {
       "type": "mcq",
       "section": "II. Grammatik",
-      "points": 2,
-      "text": "Sandy ...... gut Deutsch.",
+      "points": 1,
+      "text": "Wer ...... du? – Adel.",
       "choices": [
-        "spricht",
-        "spreche",
-        "sprichst",
-        "sprechen"
+        "bin",
+        "ist",
+        "bist",
+        "heißt"
       ],
-      "answer": 0,
-      "explanation": "sprechen: ich spreche, du sprichst, er / sie spricht. Sandy → sie spricht.",
+      "answer": 2,
+      "explanation": "sein: du bist. Wer bist du?",
       "lesson": "Verben: sein und sprechen"
     },
     {
       "type": "mcq",
       "section": "II. Grammatik",
-      "points": 2,
-      "text": "...... heißt du? – Mona.",
+      "points": 1,
+      "text": "Wie ...... du? – Omar.",
       "choices": [
-        "Wer",
-        "Wo",
-        "Woher",
-        "Wie"
+        "heiße",
+        "heißen",
+        "bist",
+        "heißt"
       ],
       "answer": 3,
-      "explanation": "Nach dem Namen fragen wir: Wie heißt du?",
+      "explanation": "heißen: du heißt. Wie heißt du?",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... du Tennis? – Ja.",
+      "choices": [
+        "Spiele",
+        "Spielt",
+        "Spielst",
+        "Bist"
+      ],
+      "answer": 2,
+      "explanation": "spielen: du spielst. Ja-/Nein-Frage: das Verb zuerst.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich ...... aus Alexandria.",
+      "choices": [
+        "komme",
+        "kommst",
+        "kommt",
+        "wohne"
+      ],
+      "answer": 0,
+      "explanation": "kommen aus: ich komme aus … (أنا من …)",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Guten Abend, Rita! – ......, Magda.",
+      "choices": [
+        "Abend",
+        "Tschüs",
+        "Guten Tag"
+      ],
+      "answer": 0,
+      "explanation": "Auf „Guten Abend“ antwortet man: (Guten) Abend!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "......, Dina. – Bis später, Helga.",
+      "choices": [
+        "Morgen",
+        "Tag",
+        "Tschüs"
+      ],
+      "answer": 2,
+      "explanation": "„Bis später“ sagt man beim Gehen, also: Tschüs!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Hallo, Svea! – ......, Bettine.",
+      "choices": [
+        "Gute Nacht",
+        "Auf Wiedersehen",
+        "Grüß dich"
+      ],
+      "answer": 2,
+      "explanation": "Hallo! – Grüß dich!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Bis ......!",
+      "choices": [
+        "Gott",
+        "Tschüs",
+        "später"
+      ],
+      "answer": 2,
+      "explanation": "Bis später! (أراك لاحقًا)",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Gott!",
+      "choices": [
+        "Gute",
+        "Grüß",
+        "Morgen"
+      ],
+      "answer": 1,
+      "explanation": "Grüß Gott! (تحية في جنوب ألمانيا والنمسا)",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Wiedersehen!",
+      "choices": [
+        "Aus",
+        "Auf",
+        "Guten"
+      ],
+      "answer": 1,
+      "explanation": "Auf Wiedersehen! – mit „Auf“, nicht „Aus“.",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Gute ......!",
+      "choices": [
+        "Nacht",
+        "Abend",
+        "Tag"
+      ],
+      "answer": 0,
+      "explanation": "Gute Nacht! Aber: Guten Abend, Guten Tag.",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Abend!",
+      "choices": [
+        "Grüß",
+        "Gute",
+        "Guten"
+      ],
+      "answer": 2,
+      "explanation": "Guten Abend! (der Abend → Guten)",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Du bist Manal.)",
+      "choices": [
+        "Nein, ich nicht bin Manal.",
+        "Nein, du bist nicht Manal.",
+        "Nein, ich bist nicht Manal.",
+        "Nein, ich bin nicht Manal."
+      ],
+      "answer": 3,
+      "explanation": "du bist → ich bin; „nicht“ kommt nach dem Verb.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Du kommst aus Spanien.)",
+      "choices": [
+        "Nein, ich komme nicht aus Spanien.",
+        "Nein, ich nicht komme aus Spanien.",
+        "Nein, ich kommst nicht aus Spanien.",
+        "Nein, ich komme aus nicht Spanien."
+      ],
+      "answer": 0,
+      "explanation": "du kommst → ich komme; nicht vor „aus Spanien“.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Du spielst gern Basketball.)",
+      "choices": [
+        "Nein, ich nicht spiele gern Basketball.",
+        "Nein, du spielst nicht gern Basketball.",
+        "Nein, ich spiele nicht gern Basketball.",
+        "Nein, ich spiele gern nicht Basketball."
+      ],
+      "answer": 2,
+      "explanation": "du spielst → ich spiele; nicht gern = لا أحب.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Du bist neu hier.)",
+      "choices": [
+        "Nein, ich bin neu nicht hier.",
+        "Nein, ich nicht bin neu hier.",
+        "Nein, du bist nicht neu hier.",
+        "Nein, ich bin nicht neu hier."
+      ],
+      "answer": 3,
+      "explanation": "du bist → ich bin; nicht vor „neu“.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Du heißt Adel.)",
+      "choices": [
+        "Nein, ich heißt nicht Adel.",
+        "Nein, ich heiße nicht Adel.",
+        "Nein, ich nicht heiße Adel.",
+        "Nein, du heißt nicht Adel."
+      ],
+      "answer": 1,
+      "explanation": "du heißt → ich heiße; nicht nach dem Verb.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... bist du denn? – Ich heiße Sabine.",
+      "choices": [
+        "Wie",
+        "Woher",
+        "Wer"
+      ],
+      "answer": 2,
+      "explanation": "Wer bist du? – Ich bin / Ich heiße Sabine.",
       "lesson": "W-Fragen und Ja- / Nein-Fragen"
     },
     {
       "type": "mcq",
       "section": "II. Grammatik",
-      "points": 2,
+      "points": 1,
       "text": "Ich ...... aus Ägypten.",
       "choices": [
-        "kommst",
-        "komme",
-        "kommt",
-        "kommen"
+        "wohne",
+        "bin",
+        "heiße"
       ],
       "answer": 1,
-      "explanation": "kommen: ich komme, du kommst.",
+      "explanation": "Ich bin aus Ägypten. (wohnen geht mit „in“)",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... du Gitarre?",
+      "choices": [
+        "Sprichst",
+        "Spielst",
+        "Bist"
+      ],
+      "answer": 1,
+      "explanation": "Gitarre spielt man: Spielst du Gitarre?",
       "lesson": "Verben: heißen, kommen, spielen, wohnen"
     },
     {
       "type": "mcq",
-      "section": "III. Welches Wort passt nicht?",
-      "points": 2,
-      "text": "Welches Wort passt nicht? Berlin – Spanien – Hamburg – München",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... wohnst du? – In Alexandria.",
       "choices": [
-        "Berlin",
-        "Spanien",
-        "Hamburg",
-        "München"
-      ],
-      "answer": 1,
-      "explanation": "Berlin, Hamburg und München sind Städte. Spanien ist ein Land (دولة).",
-      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
-    },
-    {
-      "type": "mcq",
-      "section": "III. Welches Wort passt nicht?",
-      "points": 2,
-      "text": "Welches Wort passt nicht? Deutsch – Englisch – Arabisch – Italien",
-      "choices": [
-        "Deutsch",
-        "Englisch",
-        "Arabisch",
-        "Italien"
-      ],
-      "answer": 3,
-      "explanation": "Deutsch, Englisch und Arabisch sind Sprachen. Italien ist ein Land.",
-      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
-    },
-    {
-      "type": "mcq",
-      "section": "III. Welches Wort passt nicht?",
-      "points": 2,
-      "text": "Welches Wort passt nicht? wer – ich – du – sie",
-      "choices": [
-        "wer",
-        "ich",
-        "du",
-        "sie"
+        "Wo",
+        "Wie",
+        "Wer"
       ],
       "answer": 0,
-      "explanation": "ich, du und sie sind Pronomen (ضمائر). wer ist ein Fragewort.",
+      "explanation": "Die Antwort hat „in“: Wo wohnst du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich wohne auch ...... Berlin.",
+      "choices": [
+        "in",
+        "aus",
+        "hier"
+      ],
+      "answer": 0,
+      "explanation": "wohnen in + Stadt.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Das ist Martina. ...... ist 14 Jahre alt.",
+      "choices": [
+        "Er",
+        "Ich",
+        "Du",
+        "Sie"
+      ],
+      "answer": 3,
+      "explanation": "Martina ist ein Mädchen → sie.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Susanne kommt aus Bremen. Aber ...... wohnt in Hamburg.",
+      "choices": [
+        "er",
+        "sie",
+        "ich",
+        "du"
+      ],
+      "answer": 1,
+      "explanation": "Susanne → sie.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ralf ist Schüler. ...... ist neu hier.",
+      "choices": [
+        "Sie",
+        "Er",
+        "Ich",
+        "Du"
+      ],
+      "answer": 1,
+      "explanation": "Ralf ist ein Junge → er.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Nadia spricht gut Deutsch. ...... lebt schon lange in Österreich.",
+      "choices": [
+        "Er",
+        "Ich",
+        "Du",
+        "Sie"
+      ],
+      "answer": 3,
+      "explanation": "Nadia → sie.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ramzi spielt gern Tennis. ...... spielt auch Gitarre.",
+      "choices": [
+        "Er",
+        "Sie",
+        "Ich",
+        "Du"
+      ],
+      "answer": 0,
+      "explanation": "Ramzi → er.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Karl – Österreich – aus – kommt)",
+      "choices": [
+        "Karl kommt aus Österreich.",
+        "Karl aus Österreich kommt.",
+        "Kommt Karl Österreich aus.",
+        "Karl kommt Österreich aus."
+      ],
+      "answer": 0,
+      "explanation": "Aussagesatz: das Verb an Position 2. Karl kommt aus Österreich.",
+      "lesson": "Satzbau: Wo steht das Verb?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (verstehe – nicht – ich)",
+      "choices": [
+        "Ich nicht verstehe.",
+        "Nicht ich verstehe.",
+        "Ich verstehe nicht.",
+        "Verstehe nicht ich."
+      ],
+      "answer": 2,
+      "explanation": "ich + Verb + nicht: Ich verstehe nicht.",
+      "lesson": "Satzbau: Wo steht das Verb?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (fünfzehn – Jahre alt – Kamal – ist)",
+      "choices": [
+        "Kamal fünfzehn ist Jahre alt.",
+        "Ist fünfzehn Kamal Jahre alt.",
+        "Kamal Jahre alt ist fünfzehn.",
+        "Kamal ist fünfzehn Jahre alt."
+      ],
+      "answer": 3,
+      "explanation": "Kamal ist … Jahre alt.",
+      "lesson": "Satzbau: Wo steht das Verb?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Wo – Eva – wohnt – jetzt?)",
+      "choices": [
+        "Wo Eva wohnt jetzt?",
+        "Wo wohnt Eva jetzt?",
+        "Eva wohnt wo jetzt?",
+        "Wohnt wo Eva jetzt?"
+      ],
+      "answer": 1,
+      "explanation": "W-Frage: Fragewort, dann das Verb: Wo wohnt Eva jetzt?",
+      "lesson": "Satzbau: Wo steht das Verb?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Englisch – sprichst – du?)",
+      "choices": [
+        "Sprichst du Englisch?",
+        "Du sprichst Englisch?",
+        "Englisch du sprichst?",
+        "Sprichst Englisch du?"
+      ],
+      "answer": 0,
+      "explanation": "Ja-/Nein-Frage: das Verb zuerst.",
+      "lesson": "Satzbau: Wo steht das Verb?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... bist du? – 13 Jahre alt.",
+      "choices": [
+        "Wo",
+        "Wie",
+        "Wer",
+        "Wie alt"
+      ],
+      "answer": 3,
+      "explanation": "Die Antwort ist das Alter: Wie alt bist du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Pedro ...... gut Deutsch.",
+      "choices": [
+        "spreche",
+        "spricht",
+        "sprecht",
+        "sprechen"
+      ],
+      "answer": 1,
+      "explanation": "sprechen: er spricht (Pedro = er).",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Am Telefon: „Hier ...... Anne.“",
+      "choices": [
+        "bin",
+        "bist",
+        "ist",
+        "sind"
+      ],
+      "answer": 2,
+      "explanation": "Am Telefon: Hier ist Anne. (معك آنا)",
+      "lesson": "Wie geht’s? Am Telefon"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ahmed ...... aus Ägypten.",
+      "choices": [
+        "kommt",
+        "kommst",
+        "komme",
+        "kommen"
+      ],
+      "answer": 0,
+      "explanation": "Ahmed = er → kommt.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "elf + zwei = ......",
+      "choices": [
+        "zwölf",
+        "dreizehn",
+        "vierzehn",
+        "zehn"
+      ],
+      "answer": 1,
+      "explanation": "11 + 2 = 13 = dreizehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 1,
+      "text": "Welches Wort passt nicht? wohne – wer – wo – woher",
+      "choices": [
+        "wohne",
+        "wer",
+        "wo",
+        "woher"
+      ],
+      "answer": 0,
+      "explanation": "wer, wo, woher: Fragewörter (أدوات استفهام). wohne: ein Verb.",
       "lesson": "W-Fragen und Ja- / Nein-Fragen"
     },
     {
       "type": "mcq",
       "section": "III. Welches Wort passt nicht?",
-      "points": 2,
-      "text": "Welches Wort passt nicht? Peter – Monika – Bonn – Klaus",
+      "points": 1,
+      "text": "Welches Wort passt nicht? England – Deutschland – Österreich – Schweiz",
       "choices": [
-        "Peter",
-        "Monika",
-        "Bonn",
-        "Klaus"
+        "England",
+        "Deutschland",
+        "Österreich",
+        "Schweiz"
       ],
-      "answer": 2,
-      "explanation": "Peter, Monika und Klaus sind Namen. Bonn ist eine Stadt.",
-      "lesson": "Sich und andere vorstellen"
+      "answer": 0,
+      "explanation": "Deutschland, Österreich, Schweiz: dort spricht man Deutsch. England nicht.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
     },
     {
       "type": "mcq",
       "section": "III. Welches Wort passt nicht?",
-      "points": 2,
-      "text": "Welches Wort passt nicht? drei – zehn – null – Karten",
+      "points": 1,
+      "text": "Welches Wort passt nicht? bin – heiße – neu – komme",
       "choices": [
-        "drei",
-        "zehn",
-        "null",
+        "bin",
+        "heiße",
+        "neu",
+        "komme"
+      ],
+      "answer": 2,
+      "explanation": "bin, heiße, komme: Verben. neu (جديد): kein Verb.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 1,
+      "text": "Welches Wort passt nicht? tschüs – Morgen – Tag – Abend",
+      "choices": [
+        "tschüs",
+        "Morgen",
+        "Tag",
+        "Abend"
+      ],
+      "answer": 0,
+      "explanation": "Morgen, Tag, Abend: Tageszeiten (أوقات اليوم). tschüs: Abschied.",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 1,
+      "text": "Welches Wort passt nicht? Fußball – Tennis – Basketball – Karten",
+      "choices": [
+        "Fußball",
+        "Tennis",
+        "Basketball",
         "Karten"
       ],
       "answer": 3,
-      "explanation": "drei, zehn und null sind Zahlen. Karten ist ein Spiel.",
+      "explanation": "Fußball, Tennis, Basketball: Ballspiele. Karten: kein Ball.",
+      "lesson": "Wörter: Länder, Städte, Sprachen, Spiele"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 1,
+      "text": "Welches Wort passt nicht? eins – zehn – hier – sieben",
+      "choices": [
+        "eins",
+        "zehn",
+        "hier",
+        "sieben"
+      ],
+      "answer": 2,
+      "explanation": "eins, zehn, sieben: Zahlen. hier (هنا): keine Zahl.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Welches Wort passt nicht?",
+      "points": 1,
+      "text": "Welches Wort passt nicht? ist – kommst – spielt – wohnt",
+      "choices": [
+        "ist",
+        "kommst",
+        "spielt",
+        "wohnt"
+      ],
+      "answer": 1,
+      "explanation": "ist, spielt, wohnt: er/sie-Form (-t). kommst: du-Form.",
+      "lesson": "Verben: heißen, kommen, spielen, wohnen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01a-1",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Pedro und Sabine)",
+      "choices": [
+        "Gute Nacht",
+        "Auf Wiedersehen",
+        "Tschüs",
+        "Guten Morgen"
+      ],
+      "answer": 3,
+      "explanation": "Sabine antwortet „Guten Morgen!“, also grüßt Pedro: Guten Morgen!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01a-1",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Pedro und Sabine)",
+      "choices": [
+        "Ich bin zwölf",
+        "Ich bin Sabine",
+        "Wer bist du",
+        "Ich wohne in Bonn"
+      ],
+      "answer": 1,
+      "explanation": "Pedro fragt „Wer bist du?“ – Antwort mit dem Namen: Ich bin Sabine.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01a-1",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Pedro und Sabine)",
+      "choices": [
+        "Tschüs!",
+        "Guten Tag!",
+        "Hallo!",
+        "Grüß dich!"
+      ],
+      "answer": 0,
+      "explanation": "Sabine sagt „Tschüs!“, Pedro antwortet auch: Tschüs!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w06h-2",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Basem und Klaus)",
+      "choices": [
+        "Gute Nacht",
+        "Auf Wiedersehen",
+        "Tschüs",
+        "Guten Morgen"
+      ],
+      "answer": 3,
+      "explanation": "Basem sagt „Guten Morgen!“ – Klaus antwortet: Guten Morgen, Basem!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w06h-2",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Basem und Klaus)",
+      "choices": [
+        "Wie heißt du",
+        "Woher kommst du",
+        "Wo wohnst du",
+        "Wie alt bist du"
+      ],
+      "answer": 0,
+      "explanation": "Klaus antwortet „Ich heiße Klaus.“ → Wie heißt du?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w06h-2",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Basem und Klaus)",
+      "choices": [
+        "Nein, tut mir leid",
+        "Schade",
+        "Ja, gern",
+        "Ich heiße Klaus"
+      ],
+      "answer": 2,
+      "explanation": "Basem sagt danach „Also, dann los!“ → Klaus spielt mit: Ja, gern!",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Tina und Ralf)",
+      "choices": [
+        "Wer bist du",
+        "Wer ist das",
+        "Wie heißt du",
+        "Wo wohnt er"
+      ],
+      "answer": 1,
+      "explanation": "Ralf antwortet „Das ist Philip.“ → Wer ist das?",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Tina und Ralf)",
+      "choices": [
+        "Ich bin dreizehn Jahre alt",
+        "Sie ist dreizehn Jahre alt",
+        "Er kommt aus Berlin",
+        "Er ist dreizehn Jahre alt"
+      ],
+      "answer": 3,
+      "explanation": "Wie alt ist er? → Er ist … Jahre alt.",
       "lesson": "Die Zahlen von 1 bis 20"
     },
     {
       "type": "mcq",
       "section": "IV. Dialog",
-      "passage": "dialog",
-      "points": 2,
-      "text": "Was passt in Lücke (1) im Dialog?",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Tina und Ralf)",
       "choices": [
-        "Wie heißt du?",
-        "Woher kommt sie?",
-        "Wer ist das?",
-        "Wo wohnt sie?"
+        "Spricht er Deutsch",
+        "Sprichst du Deutsch",
+        "Spricht sie Deutsch",
+        "Woher kommt er"
+      ],
+      "answer": 0,
+      "explanation": "Antwort: „Ja, er spricht Deutsch.“ → Spricht er Deutsch?",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w11k-4",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Sofia und Sara)",
+      "choices": [
+        "Ich heiße Sara.",
+        "Ich bin zwölf.",
+        "Danke, gut. Und dir?",
+        "Das ist Petra."
       ],
       "answer": 2,
-      "explanation": "Mona antwortet „Das ist Martina.“ Also fragt Tim nach der Person: Wer ist das?",
+      "explanation": "Wie geht’s? – Danke, gut. Und dir?",
+      "lesson": "Wie geht’s? Am Telefon"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w11k-4",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Sofia und Sara)",
+      "choices": [
+        "Wer bist du",
+        "Wer ist das",
+        "Wie alt ist sie",
+        "Woher kommt sie"
+      ],
+      "answer": 1,
+      "explanation": "Antwort: „Das ist Petra.“ → Wer ist das?",
       "lesson": "Sich und andere vorstellen"
     },
     {
       "type": "mcq",
       "section": "IV. Dialog",
-      "passage": "dialog",
-      "points": 2,
-      "text": "Was passt in Lücke (2) im Dialog?",
+      "passage": "w11k-4",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Sofia und Sara)",
       "choices": [
-        "Wie alt ist sie?",
-        "Wie alt bist du?",
-        "Wie alt ist er?",
-        "Woher kommt sie?"
+        "Kommst du aus Deutschland",
+        "Woher kommt sie",
+        "Wohnt er in Deutschland",
+        "Kommt sie aus Deutschland"
+      ],
+      "answer": 3,
+      "explanation": "Antwort: „Ja, sie kommt aus Deutschland.“ → Kommt sie aus Deutschland?",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Der Lehrer fragt: „Bist du Thomas?“",
+      "choices": [
+        "Nein, ich bin Thomas.",
+        "Ja, ich bin Alfred.",
+        "Nein, ich bin nicht Thomas."
+      ],
+      "answer": 2,
+      "explanation": "„Nein“ + nicht: Nein, ich bin nicht Thomas. Die anderen widersprechen sich.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Jemand fragt: „Sprichst du Deutsch?“",
+      "choices": [
+        "Schade.",
+        "Nicht so gut.",
+        "Tut mir leid."
+      ],
+      "answer": 1,
+      "explanation": "Nicht so gut = ليس جيدًا جدًا.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Jemand fragt: „Wo wohnst du?“",
+      "choices": [
+        "Nein, in Deutschland.",
+        "Aus Hamburg.",
+        "In Bremen."
+      ],
+      "answer": 2,
+      "explanation": "Wo? → in: In Bremen. (Aus = Woher)",
+      "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Der Lehrer fragt: „Kommst du aus Kairo?“",
+      "choices": [
+        "Nein, ich komme aus Kairo.",
+        "Nein, ich komme nicht aus Alexandria.",
+        "Nein, ich komme nicht aus Ägypten."
+      ],
+      "answer": 2,
+      "explanation": "Nur diese Antwort passt: nicht aus Ägypten = auch nicht aus Kairo.",
+      "lesson": "Die Verneinung mit nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Dein Freund sagt: „Nein, tut mir leid.“ – Was hast du gefragt?",
+      "choices": [
+        "Wo wohnst du?",
+        "Bist du neu hier?",
+        "Ich spiele Tennis. Spielst du mit?"
+      ],
+      "answer": 2,
+      "explanation": "„Nein, tut mir leid“ ist die Antwort auf eine Einladung: Spielst du mit?",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Du begrüßt Mama am Morgen. Was sagst du?",
+      "choices": [
+        "Guten Morgen!",
+        "Auf Wiedersehen!",
+        "Tschüs!"
       ],
       "answer": 0,
-      "explanation": "Mona antwortet „Sie ist dreizehn Jahre alt.“ Martina → sie: Wie alt ist sie?",
+      "explanation": "Am Morgen: Guten Morgen!",
+      "lesson": "Begrüßen und sich verabschieden"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Du fragst nach dem Alter. Was sagst du?",
+      "choices": [
+        "Wer bist du?",
+        "Bist du zwölf?",
+        "Fünfzehn Jahre alt."
+      ],
+      "answer": 1,
+      "explanation": "Eine Frage nach dem Alter: Bist du zwölf? (Fünfzehn Jahre alt ist eine Antwort.)",
       "lesson": "W-Fragen und Ja- / Nein-Fragen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Dein Lehrer fragt: „Wie alt bist du?“",
+      "choices": [
+        "Ich wohne in Kairo.",
+        "Vierzehn.",
+        "Nein, danke."
+      ],
+      "answer": 1,
+      "explanation": "Wie alt? → eine Zahl.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Deine Freundin fragt: „Spielst du Tennis mit?“",
+      "choices": [
+        "Nein, ich spiele Tennis.",
+        "Ja, ich spiele Gitarre.",
+        "Nein, tut mir leid."
+      ],
+      "answer": 2,
+      "explanation": "Nein, tut mir leid. – Die anderen passen nicht.",
+      "lesson": "Sich und andere vorstellen"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Eine Mitschülerin fragt: „Bist du neu hier?“",
+      "choices": [
+        "Ja.",
+        "Ja, ich bin neun Jahre alt.",
+        "Schade!"
+      ],
+      "answer": 0,
+      "explanation": "Bist du neu hier? – Ja.",
+      "lesson": "Verben: sein und sprechen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Name?",
+      "choices": [
+        "Peter.",
+        "Dortmund.",
+        "Borussia.",
+        "Österreich."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Ich heiße Peter.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Woher kommt Peter?",
+      "choices": [
+        "Aus Deutschland.",
+        "Aus Dortmund.",
+        "Aus Österreich.",
+        "In Österreich."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Ich komme aus Österreich.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Wo wohnt Peter?",
+      "choices": [
+        "In Dortmund.",
+        "In Österreich.",
+        "Aus Dortmund.",
+        "In Wien."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Aber ich wohne in Dortmund in Deutschland.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Klub?",
+      "choices": [
+        "Bayern München.",
+        "El-Ahly.",
+        "Österreich.",
+        "Borussia Dortmund."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Ich spiele Fußball bei Borussia Dortmund.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Was spricht Peter?",
+      "choices": [
+        "Deutsch und Arabisch.",
+        "Deutsch und Englisch.",
+        "Nur Deutsch.",
+        "Englisch und Spanisch."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Deutsch und Englisch spreche ich gut.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w04h-5",
+      "points": 1,
+      "text": "Sport?",
+      "choices": [
+        "Tennis.",
+        "Fußball.",
+        "Basketball.",
+        "Handball."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Ich spiele Fußball …“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w09c-6",
+      "points": 1,
+      "text": "Was spielt Mia?",
+      "choices": [
+        "Tennis.",
+        "Musik.",
+        "Volleyball."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Sie spielt gern Volleyball“. Tennis spielt Inge.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w09c-6",
+      "points": 1,
+      "text": "Wie alt ist Mia?",
+      "choices": [
+        "13 Jahre",
+        "14 Jahre",
+        "15 Jahre"
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Mia ist vierzehn“. 13 ist Inge.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w09c-6",
+      "points": 1,
+      "text": "Woher kommt Mia?",
+      "choices": [
+        "Aus Ägypten.",
+        "In Alexandria.",
+        "Aus der Schweiz."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „kommt aus der Schweiz“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w09c-6",
+      "points": 1,
+      "text": "Ist Inge zwölf?",
+      "choices": [
+        "Nein, elf.",
+        "Nein, 13.",
+        "Ja, 12."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: Inge „ist dreizehn“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Lesen: Texterfassung",
+      "passage": "w09c-6",
+      "points": 1,
+      "text": "Wer spielt Tennis?",
+      "choices": [
+        "Mia.",
+        "Inge.",
+        "Mia und Inge."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: Inge „spielt gern Tennis“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "null – ...... – zwei",
+      "choices": [
+        "elf",
+        "zwei",
+        "zehn",
+        "eins"
+      ],
+      "answer": 3,
+      "explanation": "1 = eins.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "zwei – ...... – vier",
+      "choices": [
+        "dreizehn",
+        "drei",
+        "zwei",
+        "vier"
+      ],
+      "answer": 1,
+      "explanation": "3 = drei.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "vier – ...... – sechs",
+      "choices": [
+        "fünf",
+        "fünfzehn",
+        "vier",
+        "sechs"
+      ],
+      "answer": 0,
+      "explanation": "5 = fünf.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "sechs – ...... – acht",
+      "choices": [
+        "siebzehn",
+        "sechs",
+        "sieben",
+        "acht"
+      ],
+      "answer": 2,
+      "explanation": "7 = sieben.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "acht – ...... – zehn",
+      "choices": [
+        "neun",
+        "neunzehn",
+        "acht",
+        "zehn"
+      ],
+      "answer": 0,
+      "explanation": "9 = neun.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "zehn – ...... – zwölf",
+      "choices": [
+        "eins",
+        "zwölf",
+        "zehn",
+        "elf"
+      ],
+      "answer": 3,
+      "explanation": "11 = elf.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "zwölf – ...... – vierzehn",
+      "choices": [
+        "drei",
+        "dreizehn",
+        "dreißig",
+        "vierzehn"
+      ],
+      "answer": 1,
+      "explanation": "13 = dreizehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "vierzehn – ...... – sechzehn",
+      "choices": [
+        "fünf",
+        "fünfzehn",
+        "fünfzig",
+        "sechzehn"
+      ],
+      "answer": 1,
+      "explanation": "15 = fünfzehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "fünfzehn – ...... – siebzehn",
+      "choices": [
+        "sechszehn",
+        "sechs",
+        "siebzehn",
+        "sechzehn"
+      ],
+      "answer": 3,
+      "explanation": "16 = sechzehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "siebzehn – ...... – neunzehn",
+      "choices": [
+        "achtzehn",
+        "acht",
+        "achtzig",
+        "siebzehn"
+      ],
+      "answer": 0,
+      "explanation": "18 = achtzehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
+    },
+    {
+      "type": "mcq",
+      "section": "VII. Zahlen und Buchstaben",
+      "points": 1,
+      "text": "achtzehn – ...... – zwanzig",
+      "choices": [
+        "neun",
+        "neunzig",
+        "neunzehn",
+        "achtzehn"
+      ],
+      "answer": 2,
+      "explanation": "19 = neunzehn.",
+      "lesson": "Die Zahlen von 1 bis 20"
     }
   ]
 }

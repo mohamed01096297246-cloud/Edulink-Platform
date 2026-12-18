@@ -3,301 +3,1509 @@
   "subjectName": "لغة ألمانية",
   "direction": "ltr",
   "paper": true,
-  "scope": "على الدرسين الخامس والسادس، بنفس شكل امتحان آخر الترم - تحت إشراف مس إيريني، معلّمة المادة",
-  "source": "End-of-term practice paper 2 of 3 (Mohamed, 2026-12-12: «واعمل امتحانات تانيه بالمرة», electronic on the app). Built to the ministry exam specification 2026/2027, German (second foreign language), 2nd prep: I. Texterfassung A 3×2 + B 3×2 (Ja/Nein: pick the right answer sentence), II. Grammatik A 3×1 + B 3×1, III. Schreib die Sätze richtig! 3×2 (pick the right sentence), IV. Dialog 3×2 = 30.",
+  "scope": "كل أسئلة تقييمات الوزارة الأسبوعية على الدرسين الخامس والسادس، محلولة ومقسّمة على ٣ امتحانات بترتيب أسئلة امتحان آخر الترم - تحت إشراف مس إيريني، معلّمة المادة",
+  "source": "Every question of the ministry's weekly German assessments 2026/2027 for 2nd prep (weeks 1–13; week 12 has no evaluation sheets), split over three papers in the sections of the end-of-term exam. Ministry choices kept in its order; where the ministry asks the pupil to write, the choices are ours. Bank: bank_de2.py. Mohamed, 2026-12-18. Paper 2 of 3: weeks [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13], sheets W2H, W5A, W8A, W10B, W1E, W2E, W4K, W6A, W7K, W9A, W10H, W11C, W13A, W1H, W3C, W7B, W11K, W1E, W2E, W4A, W5H, W11H, W1E.",
   "passages": [
     {
-      "key": "text",
+      "key": "w02h-1",
       "kind": "reading",
-      "title": "Text: Paul aus Bremen",
-      "text": "Hallo! Ich heiße Paul. Ich bin vierzehn Jahre alt und gehe in die Klasse 8b. Meine Schule ist ein Gymnasium in Bremen. Am Donnerstag habe ich sechs Stunden. In der ersten Stunde habe ich Physik. Dann habe ich zwei Stunden Englisch. In der vierten Stunde haben wir Sport. In Sport turnen wir und spielen Fußball. Sport ist mein Lieblingsfach. In Sport habe ich eine Eins, aber in Physik habe ich eine Vier. Am Freitag ist Wandertag. Das ist toll!"
+      "title": "Maria",
+      "text": "Das ist Maria. Sie ist Schülerin und 14 Jahre alt. Sie geht in die Klasse 8b. Sie ist aus Leipzig. Sie lernt Deutsch, Englisch und Mathe. Am Dienstag hat sie zwei Stunden Englisch und in der sechsten Stunde hat sie Mathe. Maria findet Mathe gut und ihr Lieblingsfach ist Deutsch."
     },
     {
-      "key": "dialog",
+      "key": "w05a-2",
       "kind": "reading",
-      "title": "Dialog: Mia und Ben",
-      "text": "Mia: Hallo, Ben! ......(1)......?\nBen: Das ist mein Malkasten.\nMia: ......(2)......?\nBen: Nein, das ist nicht mein Pinsel. Das ist Tims Pinsel.\nMia: Und wo ist deine Schere?\nBen: ......(3)......"
+      "title": "Sara und Lina",
+      "text": "Am Montag haben Sara und Lina fünf Stunden. In der 1. Stunde haben sie Deutsch. Frau Klein ist die Deutschlehrerin. Sie ist nett. In der 2. Stunde haben sie Mathe. Herr Weber ist der Mathelehrer. Sara findet Mathe gut. Danach haben sie Sport und Kunst. Kunst findet Lina schön."
+    },
+    {
+      "key": "w08a-3",
+      "kind": "reading",
+      "title": "Tony am Dienstag",
+      "text": "Am Dienstag hat Tony nur 5 Stunden. In der 1. Stunde hat er Chemie. Die Schüler machen Experimente in Chemie. Die Schüler haben in der 2. und 3. Stunde Deutsch. Die Schüler lernen Grammatik in Deutsch. Deutsch ist Tonys Lieblingsfach. In der 4. und 5. Stunde haben die Schüler Musik. Der Musiklehrer heißt Herr Hans. Die Schüler singen in Musik."
+    },
+    {
+      "key": "w10b-4",
+      "kind": "reading",
+      "title": "Anna",
+      "text": "Mein Name ist Anna und ich bin dreizehn. Ich wohne in München und gehe in die 7. Klasse. Jeden Tag habe ich sieben Stunden Unterricht. Mein Lieblingsschultag ist Freitag: In Musik singen wir und spielen Gitarre. In Kunst brauchen wir einen Kunstblock, Pinsel und einen Malkasten. In meinem Mäppchen sind ein Bleistift und ein Radiergummi. An der Tafel sehen wir oft schöne Bilder."
+    },
+    {
+      "key": "w01e-5",
+      "kind": "reading",
+      "title": "Dialog: Deutschstunden",
+      "text": "A: ......(1)......?\nB: Wir haben zwei Stunden Deutsch.\nA: ......(2)......?\nB: Wir lernen Grammatik und spielen Dialoge.\nA: ......(3)......?\nB: Mathe ist mein Lieblingsfach."
+    },
+    {
+      "key": "w02e-6",
+      "kind": "reading",
+      "title": "Timo und Karin",
+      "text": "Timo: Tag, Karin! ......(1)......?\nKarin: Ich möchte Tennis spielen. Und du?\nTimo: ......(2)...... ."
+    },
+    {
+      "key": "w04a-7",
+      "kind": "reading",
+      "title": "Petra und Lisa",
+      "text": "Petra: ......(1)......?\nLisa: Mein Lieblingsfach ist Kunst.\nPetra: Ist Sport interessant?\nLisa: Nein, ......(2)...... .\nPetra: Wann hast du Musik?\nLisa: ......(3)...... ."
+    },
+    {
+      "key": "w05h-8",
+      "kind": "reading",
+      "title": "Dialog: Mathe ist gut",
+      "text": "A: ......(1)......?\nB: Am Montag haben wir Mathe.\nA: ......(2)......?\nB: Mathe ist gut.\nA: Was macht ihr in Mathe?\nB: ......(3)......"
+    },
+    {
+      "key": "w11h-9",
+      "kind": "reading",
+      "title": "Dialog: Die Deutschlehrerin",
+      "text": "A: ......(1)......?\nB: Meine Deutschlehrerin heißt Frau Mariam.\nA: Wie findest du Deutsch?\nB: ......(2)......\nA: ......(3)......?\nB: Ich habe eine Eins in Deutsch."
     }
   ],
   "questions": [
     {
       "type": "mcq",
       "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "In welche Klasse geht Paul?",
+      "passage": "w02h-1",
+      "points": 1,
+      "text": "Was lernt Maria?",
       "choices": [
-        "In die 8a.",
-        "In die 4b.",
-        "In die 8b.",
-        "In die 6c."
-      ],
-      "answer": 2,
-      "explanation": "Im Text: „Ich … gehe in die Klasse 8b.“",
-      "lesson": "Schule in Deutschland: Schulen und Noten"
-    },
-    {
-      "type": "mcq",
-      "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "Wie viele Stunden hat Paul am Donnerstag?",
-      "choices": [
-        "Sechs.",
-        "Vier.",
-        "Fünf.",
-        "Zwei."
-      ],
-      "answer": 0,
-      "explanation": "Im Text: „Am Donnerstag habe ich sechs Stunden.“ (zwei = nur Englisch)",
-      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
-    },
-    {
-      "type": "mcq",
-      "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "Was machen die Schüler in Sport?",
-      "choices": [
-        "Sie singen.",
-        "Sie malen.",
-        "Sie machen Experimente.",
-        "Sie turnen und spielen Fußball."
-      ],
-      "answer": 3,
-      "explanation": "Im Text: „In Sport turnen wir und spielen Fußball.“",
-      "lesson": "Schulfächer: Was machen wir in …?"
-    },
-    {
-      "type": "mcq",
-      "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "Hat Paul in der ersten Stunde Englisch?",
-      "choices": [
-        "Ja, er hat in der ersten Stunde Englisch.",
-        "Nein, er hat in der ersten Stunde Physik.",
-        "Nein, er hat in der ersten Stunde Sport.",
-        "Nein, ich habe in der ersten Stunde Physik."
+        "Nur Deutsch.",
+        "Deutsch, Englisch und Mathe.",
+        "Deutsch und Musik.",
+        "Englisch und Kunst."
       ],
       "answer": 1,
-      "explanation": "Im Text: „In der ersten Stunde habe ich Physik.“ Wir antworten über Paul → er hat.",
-      "lesson": "Texterfassung: Paul aus Bremen"
+      "explanation": "Im Text: „Sie lernt Deutsch, Englisch und Mathe.“",
+      "lesson": "Texte verstehen"
     },
     {
       "type": "mcq",
       "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "Hat Paul in Sport eine Eins?",
+      "passage": "w02h-1",
+      "points": 1,
+      "text": "Wie alt ist sie?",
       "choices": [
-        "Nein, er hat in Sport eine Vier.",
-        "Ja, er hat in Sport eine Eins.",
-        "Ja, sie hat in Sport eine Eins.",
-        "Nein, er hat in Sport keine Note."
+        "Sie ist 8 Jahre alt.",
+        "Sie ist 16 Jahre alt.",
+        "Sie ist 12 Jahre alt.",
+        "Sie ist 14 Jahre alt."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „14 Jahre alt“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w02h-1",
+      "points": 1,
+      "text": "Was ist Marias Lieblingsfach?",
+      "choices": [
+        "Deutsch.",
+        "Mathe.",
+        "Englisch.",
+        "Musik."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „ihr Lieblingsfach ist Deutsch“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w02h-1",
+      "points": 1,
+      "text": "Wie findet Maria Mathe?",
+      "choices": [
+        "Blöd.",
+        "Langweilig.",
+        "Gut.",
+        "Nicht gut."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Maria findet Mathe gut“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w02h-1",
+      "points": 1,
+      "text": "Hat Maria Mathe am Dienstag?",
+      "choices": [
+        "Nein, sie hat Mathe am Montag.",
+        "Nein, sie hat am Dienstag frei.",
+        "Ja, in der ersten Stunde.",
+        "Ja, in der sechsten Stunde."
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Am Dienstag … in der sechsten Stunde hat sie Mathe“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w05a-2",
+      "points": 1,
+      "text": "Wie viele Stunden haben Sara und Lina am Montag? – Sie haben ...... Stunden.",
+      "choices": [
+        "fünften",
+        "fünf",
+        "sechs"
       ],
       "answer": 1,
-      "explanation": "Im Text: „In Sport habe ich eine Eins.“ Die Vier hat er in Physik.",
-      "lesson": "Texterfassung: Paul aus Bremen"
+      "explanation": "Im Text: „fünf Stunden“. (fünften = الخامسة)",
+      "lesson": "Texte verstehen"
     },
     {
       "type": "mcq",
       "section": "I. Texterfassung",
-      "passage": "text",
-      "points": 2,
-      "text": "Ist Pauls Schule eine Grundschule?",
-      "choices": [
-        "Ja, sie ist eine Grundschule.",
-        "Nein, sie ist eine Realschule.",
-        "Nein, er ist ein Gymnasium.",
-        "Nein, sie ist ein Gymnasium."
-      ],
-      "answer": 3,
-      "explanation": "Im Text: „Meine Schule ist ein Gymnasium.“ die Schule → sie. (Die Grundschule ist nur Klasse 1–4.)",
-      "lesson": "Texterfassung: Paul aus Bremen"
-    },
-    {
-      "type": "mcq",
-      "section": "II. Grammatik",
+      "passage": "w05a-2",
       "points": 1,
-      "text": "Das sind ...... Bücher.",
+      "text": "Wie findet Sara Mathe?",
       "choices": [
-        "meine",
-        "mein",
-        "ein",
-        "eine"
+        "Gut",
+        "Blöd",
+        "Langweilig"
       ],
       "answer": 0,
-      "explanation": "Plural: meine Bücher. Mit dem Plural gibt es kein „ein“.",
-      "lesson": "mein / dein"
+      "explanation": "Im Text: „Sara findet Mathe gut.“",
+      "lesson": "Texte verstehen"
     },
     {
       "type": "mcq",
-      "section": "II. Grammatik",
+      "section": "I. Texterfassung",
+      "passage": "w05a-2",
       "points": 1,
-      "text": "Ich habe Kunst in der ...... Stunde.",
+      "text": "Wer ist die Deutschlehrerin?",
       "choices": [
-        "dritte",
-        "drei",
-        "dritten",
-        "dritter"
-      ],
-      "answer": 2,
-      "explanation": "in der + Ordinalzahl mit -en: in der dritten Stunde.",
-      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
-    },
-    {
-      "type": "mcq",
-      "section": "II. Grammatik",
-      "points": 1,
-      "text": "Ist das dein Lineal? – Nein, das ist ...... mein Lineal.",
-      "choices": [
-        "kein",
-        "keine",
-        "nein",
-        "nicht"
-      ],
-      "answer": 3,
-      "explanation": "Vor mein / dein steht nicht: Das ist nicht mein Lineal.",
-      "lesson": "kein / keine / nicht"
-    },
-    {
-      "type": "mcq",
-      "section": "II. Grammatik",
-      "points": 1,
-      "text": "Du ...... gut Deutsch. (sprechen)",
-      "choices": [
-        "sprechst",
-        "spricht",
-        "sprichst",
-        "sprechen"
-      ],
-      "answer": 2,
-      "explanation": "sprechen: e → i mit du und er: du sprichst, er spricht.",
-      "lesson": "Verben: sein, haben, sprechen"
-    },
-    {
-      "type": "mcq",
-      "section": "II. Grammatik",
-      "points": 1,
-      "text": "Wir ...... heute Fußball spielen. (möchten)",
-      "choices": [
-        "möchten",
-        "möchtet",
-        "möchte",
-        "möchtest"
+        "Frau Klein",
+        "Nett",
+        "Herr Weber"
       ],
       "answer": 0,
-      "explanation": "möchten: wir möchten. Das zweite Verb (spielen) steht am Ende.",
+      "explanation": "Im Text: „Frau Klein ist die Deutschlehrerin.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w05a-2",
+      "points": 1,
+      "text": "Ist Herr Weber der Mathelehrer?",
+      "choices": [
+        "Ja.",
+        "Nein.",
+        "Nein, er ist der Deutschlehrer.",
+        "Nein, Frau Klein."
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Herr Weber ist der Mathelehrer.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w05a-2",
+      "points": 1,
+      "text": "Haben Sara und Lina am Montag Musik?",
+      "choices": [
+        "Ja.",
+        "Ja, in der ersten Stunde.",
+        "Nein.",
+        "Ja, nach Kunst."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: Deutsch, Mathe, Sport und Kunst – keine Musik.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Wie viele Stunden hat Tony am Dienstag?",
+      "choices": [
+        "fünf",
+        "zwei",
+        "drei"
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „nur 5 Stunden“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Wie heißt der Musiklehrer?",
+      "choices": [
+        "Herr Hans",
+        "Die Schüler",
+        "Tony"
+      ],
+      "answer": 0,
+      "explanation": "Im Text: „Der Musiklehrer heißt Herr Hans.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Was machen die Schüler in Chemie? – Sie ......",
+      "choices": [
+        "singen.",
+        "lernen Grammatik.",
+        "machen Experimente."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Die Schüler machen Experimente in Chemie.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Hat Tony Deutsch am Dienstag?",
+      "choices": [
+        "Nein.",
+        "Ja.",
+        "Nein, am Montag.",
+        "Nein, er hat Musik."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „in der 2. und 3. Stunde Deutsch“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w08a-3",
+      "points": 1,
+      "text": "Ist Chemie Tonys Lieblingsfach?",
+      "choices": [
+        "Ja, Chemie ist sein Lieblingsfach.",
+        "Nein, Musik ist sein Lieblingsfach.",
+        "Nein, Deutsch ist sein Lieblingsfach.",
+        "Ja."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „Deutsch ist Tonys Lieblingsfach.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w10b-4",
+      "points": 1,
+      "text": "In welcher Klasse ist Anna? – In der ......",
+      "choices": [
+        "6. Klasse",
+        "7. Klasse",
+        "8. Klasse",
+        "9. Klasse"
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „gehe in die 7. Klasse“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w10b-4",
+      "points": 1,
+      "text": "Welcher Schultag ist Annas Lieblingstag?",
+      "choices": [
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag"
+      ],
+      "answer": 3,
+      "explanation": "Im Text: „Mein Lieblingsschultag ist Freitag“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w10b-4",
+      "points": 1,
+      "text": "Was braucht Anna in Kunst?",
+      "choices": [
+        "Ein Englischbuch",
+        "Pinsel",
+        "Einen Computer",
+        "Eine Landkarte"
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „In Kunst brauchen wir … Pinsel …“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w10b-4",
+      "points": 1,
+      "text": "Wohnt Anna in München?",
+      "choices": [
+        "Nein.",
+        "Ja.",
+        "Nein, in Hamburg.",
+        "Nein, in Köln."
+      ],
+      "answer": 1,
+      "explanation": "Im Text: „Ich wohne in München“.",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Texterfassung",
+      "passage": "w10b-4",
+      "points": 1,
+      "text": "Singen die Schüler in Musik?",
+      "choices": [
+        "Nein.",
+        "Nein, sie malen.",
+        "Ja, und sie spielen Gitarre.",
+        "Nein, sie rechnen."
+      ],
+      "answer": 2,
+      "explanation": "Im Text: „In Musik singen wir und spielen Gitarre.“",
+      "lesson": "Texte verstehen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wer ...... das? – Das sind meine Freunde.",
+      "choices": [
+        "bist",
+        "sind",
+        "ist"
+      ],
+      "answer": 1,
+      "explanation": "Antwort im Plural: Das sind … → Wer sind das?",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... du Geschwister? – Ja.",
+      "choices": [
+        "Hast",
+        "Hat",
+        "Habe"
+      ],
+      "answer": 0,
+      "explanation": "haben: du hast.",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich ...... Fußball.",
+      "choices": [
+        "spiele",
+        "komme",
+        "heiße"
+      ],
+      "answer": 0,
+      "explanation": "Fußball spielt man.",
       "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
     },
     {
       "type": "mcq",
       "section": "II. Grammatik",
       "points": 1,
-      "text": "...... ist die Deutschlehrerin? – Frau Schulz.",
+      "text": "In Mathe ...... ich.",
       "choices": [
-        "Was",
-        "Wer",
-        "Wann",
-        "Wo"
+        "rechne",
+        "mache",
+        "arbeite"
+      ],
+      "answer": 0,
+      "explanation": "In Mathe rechnen wir. (نحسب)",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "In Deutsch ...... wir Grammatik.",
+      "choices": [
+        "machen",
+        "lernen",
+        "malen"
       ],
       "answer": 1,
-      "explanation": "Die Antwort ist eine Person: Wer?",
+      "explanation": "Grammatik lernt man: Wir lernen Grammatik.",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "In Chemie ...... ich Experimente.",
+      "choices": [
+        "mache",
+        "machen",
+        "arbeite"
+      ],
+      "answer": 0,
+      "explanation": "Experimente machen: ich mache. (أعمل تجارب)",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Was ...... du? – Eine E-Mail.",
+      "choices": [
+        "lest",
+        "lese",
+        "liest"
+      ],
+      "answer": 2,
+      "explanation": "lesen: du liest (تقرأ).",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Was sprecht ......? – Englisch.",
+      "choices": [
+        "ihr",
+        "du",
+        "er"
+      ],
+      "answer": 0,
+      "explanation": "sprecht → ihr.",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Sie Spanisch? – Nein.",
+      "choices": [
+        "Sprechen",
+        "Spricht",
+        "Sprecht"
+      ],
+      "answer": 0,
+      "explanation": "Sie (حضرتك) → sprechen.",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ibrahim ...... ein deutsches Buch.",
+      "choices": [
+        "lese",
+        "liest",
+        "lest"
+      ],
+      "answer": 1,
+      "explanation": "Ibrahim = er → liest.",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... du Frau Hoda? – Nein.",
+      "choices": [
+        "Sehe",
+        "Siehst",
+        "Sieht"
+      ],
+      "answer": 1,
+      "explanation": "sehen: du siehst (ترى).",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Stunden Deutsch habt ihr? – Nur 2 Stunden.",
+      "choices": [
+        "Was",
+        "Wie viele",
+        "wie viel",
+        "wann"
+      ],
+      "answer": 1,
+      "explanation": "Stunden kann man zählen: Wie viele Stunden?",
       "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
     },
     {
       "type": "mcq",
-      "section": "III. Schreib die Sätze richtig!",
-      "points": 2,
-      "text": "Schreib den Satz richtig: Schere – brauchen – ich – eine",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich habe ...... dritten Stunde Latein.",
       "choices": [
-        "Ich brauchen eine Schere.",
-        "Ich eine Schere brauche.",
-        "Ich brauche eine Schere.",
-        "Eine Schere ich brauche."
+        "im",
+        "in",
+        "in der",
+        "am"
       ],
       "answer": 2,
-      "explanation": "brauchen: ich brauche. Das Verb an Position 2: Ich brauche eine Schere.",
-      "lesson": "Sätze bilden: das Verb an Position 2"
+      "explanation": "die Stunde → in der dritten Stunde. (Tage: am Montag)",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
     },
     {
       "type": "mcq",
-      "section": "III. Schreib die Sätze richtig!",
-      "points": 2,
-      "text": "Schreib den Satz richtig: Fußball – spielen – Tim – gern",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Die Kinder ...... gern in Musik singen.",
       "choices": [
-        "Tim spielen gern Fußball.",
-        "Tim spielt gern Fußball.",
-        "Tim gern Fußball spielt.",
-        "Gern Tim spielt Fußball."
-      ],
-      "answer": 1,
-      "explanation": "spielen: er spielt. Das Verb an Position 2: Tim spielt gern Fußball.",
-      "lesson": "Sätze bilden: das Verb an Position 2"
-    },
-    {
-      "type": "mcq",
-      "section": "III. Schreib die Sätze richtig!",
-      "points": 2,
-      "text": "Schreib den Satz richtig: Sport – Wann – ihr – haben?",
-      "choices": [
-        "Wann haben ihr Sport?",
-        "Wann ihr habt Sport?",
-        "Wann hat ihr Sport?",
-        "Wann habt ihr Sport?"
-      ],
-      "answer": 3,
-      "explanation": "W-Frage: Wann + Verb + ihr. haben: ihr habt.",
-      "lesson": "Sätze bilden: das Verb an Position 2"
-    },
-    {
-      "type": "mcq",
-      "section": "IV. Dialog",
-      "passage": "dialog",
-      "points": 2,
-      "text": "Was passt in Lücke (1) im Dialog?",
-      "choices": [
-        "Was ist das?",
-        "Wer ist das?",
-        "Wo ist das?",
-        "Wie findest du das?"
+        "möchten",
+        "möchte",
+        "möchtet",
+        "möchtest"
       ],
       "answer": 0,
-      "explanation": "Ben antwortet „Das ist mein Malkasten.“ – ein Ding. Also: Was ist das?",
-      "lesson": "Dialog und Alltagssituationen"
+      "explanation": "die Kinder = sie → möchten.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
     },
     {
       "type": "mcq",
-      "section": "IV. Dialog",
-      "passage": "dialog",
-      "points": 2,
-      "text": "Was passt in Lücke (2) im Dialog?",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... heißt die Kunstlehrerin? – Frau Weber.",
       "choices": [
-        "Ist das mein Pinsel?",
-        "Ist das ein Pinsel?",
-        "Ist das dein Pinsel?",
-        "Wo ist dein Pinsel?"
+        "Wer",
+        "Wie",
+        "Was",
+        "Wo"
+      ],
+      "answer": 1,
+      "explanation": "Nach dem Namen: Wie heißt …?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Mein Bruder ...... gern Gymnastik. (machen)",
+      "choices": [
+        "mache",
+        "macht",
+        "machst",
+        "machen"
+      ],
+      "answer": 1,
+      "explanation": "Mein Bruder = er → macht.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Was ...... ihr heute? – Kunst und Musik.",
+      "choices": [
+        "hat",
+        "haben",
+        "habt"
       ],
       "answer": 2,
-      "explanation": "Ben antwortet „Nein, das ist nicht mein Pinsel.“ Also fragt Mia: Ist das dein Pinsel?",
+      "explanation": "ihr → habt.",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Monika ...... heute Wandertag.",
+      "choices": [
+        "ist",
+        "malt",
+        "hat"
+      ],
+      "answer": 2,
+      "explanation": "Wandertag hat man: Monika hat …",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ich habe Deutsch in der ...... Stunde.",
+      "choices": [
+        "erste",
+        "eins",
+        "ersten"
+      ],
+      "answer": 2,
+      "explanation": "in der ersten Stunde (mit -en).",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Petra ...... Gitarre spielen.",
+      "choices": [
+        "möchtet",
+        "möchte",
+        "möchten"
+      ],
+      "answer": 1,
+      "explanation": "Petra = sie → möchte.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wir ...... heute eine Klassenarbeit.",
+      "choices": [
+        "schreiben",
+        "sein",
+        "malen"
+      ],
+      "answer": 0,
+      "explanation": "Eine Klassenarbeit (امتحان) schreibt man.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Lieblingsfächer sind Deutsch und Bio.",
+      "choices": [
+        "Mein",
+        "Meine",
+        "Dein",
+        "Das"
+      ],
+      "answer": 1,
+      "explanation": "Plural (Lieblingsfächer) → meine.",
+      "lesson": "Pluralformen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Leider habe ich ...... Geschwister.",
+      "choices": [
+        "ein",
+        "eine",
+        "keinen",
+        "keine"
+      ],
+      "answer": 3,
+      "explanation": "Geschwister (Plural) → keine.",
+      "lesson": "kein / keine / nicht"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wie heißt deine Katze? – ...... heißt Mimi.",
+      "choices": [
+        "Er",
+        "Sie",
+        "Es",
+        "Das"
+      ],
+      "answer": 1,
+      "explanation": "die Katze → sie.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... findest du Mathe? – Ich finde Mathe interessant.",
+      "choices": [
+        "Was",
+        "Wie",
+        "Wer",
+        "Wann"
+      ],
+      "answer": 1,
+      "explanation": "Wie findest du …? – Ich finde … interessant.",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Das ...... mein Pinsel. (sein)",
+      "choices": [
+        "bin",
+        "ist",
+        "sind",
+        "bist"
+      ],
+      "answer": 1,
+      "explanation": "Das ist … (Pinsel = فرشاة)",
+      "lesson": "Verben: sein, haben, sprechen, lesen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo ist deine Schere? – ...... ist weg.",
+      "choices": [
+        "Er",
+        "Sie",
+        "Es"
+      ],
+      "answer": 1,
+      "explanation": "die Schere → sie.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Hier ist das Heft. ...... ist neu.",
+      "choices": [
+        "Er",
+        "Es",
+        "Sie"
+      ],
+      "answer": 1,
+      "explanation": "das Heft → es.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo sind deine Bücher? – ...... sind in der Schule.",
+      "choices": [
+        "Er",
+        "Es",
+        "Sie"
+      ],
+      "answer": 2,
+      "explanation": "die Bücher (Plural) → sie.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Der Schüler geht in Klasse 8c. ...... schreibt morgen eine Klassenarbeit.",
+      "choices": [
+        "Es",
+        "Sie",
+        "Er"
+      ],
+      "answer": 2,
+      "explanation": "der Schüler → er.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wie ist deine Tasche? – ...... ist groß.",
+      "choices": [
+        "Er",
+        "Es",
+        "Sie"
+      ],
+      "answer": 2,
+      "explanation": "die Tasche → sie.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Hefte sind neu.",
+      "choices": [
+        "Der",
+        "Das",
+        "Die",
+        "Dein"
+      ],
+      "answer": 2,
+      "explanation": "Plural → die: die Hefte.",
+      "lesson": "Pluralformen"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Ist das ...... Kugelschreiber? – Nein, das ist ein Füller.",
+      "choices": [
+        "eine",
+        "ein",
+        "deine",
+        "kein"
+      ],
+      "answer": 1,
+      "explanation": "der Kugelschreiber → ein.",
+      "lesson": "Schulsachen: der, das, die – ein, eine"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo ist dein Buch? – ...... ist weg.",
+      "choices": [
+        "Er",
+        "Es",
+        "Sie",
+        "Die"
+      ],
+      "answer": 1,
+      "explanation": "das Buch → es.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... ist dein Lieblingsfach? – Mathematik.",
+      "choices": [
+        "Wer",
+        "Wie",
+        "Wann",
+        "Was"
+      ],
+      "answer": 3,
+      "explanation": "Was ist dein Lieblingsfach?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Sara ...... eine neue Mappe haben. (möchten)",
+      "choices": [
+        "möchten",
+        "möchtest",
+        "möchte",
+        "möchtet"
+      ],
+      "answer": 2,
+      "explanation": "Sara = sie → möchte.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... Tasche ist neu.",
+      "choices": [
+        "Der",
+        "Das",
+        "Die",
+        "Den"
+      ],
+      "answer": 2,
+      "explanation": "die Tasche.",
+      "lesson": "Schulsachen: der, das, die – ein, eine"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Wo ist mein Füller? – ...... ist weg.",
+      "choices": [
+        "Er",
+        "Es",
+        "Sie",
+        "Ihr"
+      ],
+      "answer": 0,
+      "explanation": "der Füller → er.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Sara, ist das ...... Heft? – Nein, das ist nicht mein Heft.",
+      "choices": [
+        "mein",
+        "dein",
+        "deine",
+        "meine"
+      ],
+      "answer": 1,
+      "explanation": "Frage an Sara: dein → Antwort: mein. das Heft → dein.",
       "lesson": "mein / dein"
     },
     {
       "type": "mcq",
-      "section": "IV. Dialog",
-      "passage": "dialog",
-      "points": 2,
-      "text": "Was passt in Lücke (3) im Dialog?",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "...... hast du Sport? – Am Mittwoch.",
       "choices": [
-        "Sie ist in der Tasche.",
-        "Er ist in der Tasche.",
-        "Es ist in der Tasche.",
-        "Das ist keine Schere."
+        "Wie",
+        "Was",
+        "Wann",
+        "Wo"
+      ],
+      "answer": 2,
+      "explanation": "Antwort ist ein Tag: Wann?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Grammatik",
+      "points": 1,
+      "text": "Sabine ...... Deutsch sehr interessant. (finden)",
+      "choices": [
+        "findet",
+        "finde",
+        "findest",
+        "finden"
       ],
       "answer": 0,
-      "explanation": "die Schere → sie: Sie ist in der Tasche.",
-      "lesson": "Schulsachen: der, das, die – ein, eine"
+      "explanation": "Sabine = sie → findet.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Tasche – weg – ist – Meine)",
+      "choices": [
+        "Meine Tasche weg ist.",
+        "Ist meine Tasche weg.",
+        "Meine Tasche ist weg.",
+        "Weg meine Tasche ist."
+      ],
+      "answer": 2,
+      "explanation": "Aussagesatz: das Verb an Position 2. Meine Tasche ist weg. (حقيبتي ضاعت)",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (machen – in Musik – Was – die Schüler?)",
+      "choices": [
+        "Was machen die Schüler in Musik?",
+        "Was die Schüler machen in Musik?",
+        "Machen was die Schüler in Musik?",
+        "Die Schüler was machen in Musik?"
+      ],
+      "answer": 0,
+      "explanation": "W-Frage: Fragewort, dann das Verb.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (macht – die Hausaufgaben – am Abend – Ahmed)",
+      "choices": [
+        "Ahmed am Abend macht die Hausaufgaben.",
+        "Ahmed die Hausaufgaben am Abend macht.",
+        "Macht Ahmed am Abend die Hausaufgaben.",
+        "Ahmed macht am Abend die Hausaufgaben."
+      ],
+      "answer": 3,
+      "explanation": "Das Verb „macht“ an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (trinken – Meine Schwester – möchte – Tee)",
+      "choices": [
+        "Meine Schwester möchte trinken Tee.",
+        "Meine Schwester möchte Tee trinken.",
+        "Meine Schwester Tee möchte trinken.",
+        "Möchte meine Schwester trinken Tee."
+      ],
+      "answer": 1,
+      "explanation": "möchte an Position 2, der Infinitiv „trinken“ am Ende.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (das Buch – Der – Schüler – liest)",
+      "choices": [
+        "Der Schüler das Buch liest.",
+        "Der Schüler liest das Buch.",
+        "Liest der Schüler das Buch.",
+        "Das Buch der Schüler liest."
+      ],
+      "answer": 1,
+      "explanation": "Der Schüler (Subjekt) + liest (Verb) + das Buch.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (langweilig – Latein – ist)",
+      "choices": [
+        "Latein langweilig ist.",
+        "Latein ist langweilig.",
+        "Ist langweilig Latein.",
+        "Langweilig Latein ist."
+      ],
+      "answer": 1,
+      "explanation": "Subjekt + ist + Adjektiv.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Sonntag – frei – ich – habe – am)",
+      "choices": [
+        "Ich habe am Sonntag frei.",
+        "Ich am Sonntag habe frei.",
+        "Ich frei habe am Sonntag.",
+        "Habe ich frei am Sonntag."
+      ],
+      "answer": 0,
+      "explanation": "Das Verb an Position 2. (Auch richtig: Am Sonntag habe ich frei.)",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Geschichte – hat – heute – Sabine)",
+      "choices": [
+        "Sabine heute hat Geschichte.",
+        "Sabine Geschichte heute hat.",
+        "Sabine hat heute Geschichte.",
+        "Hat Sabine heute Geschichte."
+      ],
+      "answer": 2,
+      "explanation": "Das Verb „hat“ an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (ist – Deutsch – mein – Lieblingsfach)",
+      "choices": [
+        "Mein Lieblingsfach ist Deutsch.",
+        "Mein Lieblingsfach Deutsch ist.",
+        "Ist mein Lieblingsfach Deutsch.",
+        "Mein ist Lieblingsfach Deutsch."
+      ],
+      "answer": 0,
+      "explanation": "Mein Lieblingsfach ist …",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Stunden – Musik – du – Wie viele – hast?)",
+      "choices": [
+        "Wie viele Stunden Musik du hast?",
+        "Wie viele hast du Stunden Musik?",
+        "Hast wie viele Stunden Musik du?",
+        "Wie viele Stunden Musik hast du?"
+      ],
+      "answer": 3,
+      "explanation": "Wie viele Stunden … hast du?",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (und Sari – sind – Zwillinge – Mary)",
+      "choices": [
+        "Mary und Sari sind Zwillinge.",
+        "Mary und Sari Zwillinge sind.",
+        "Sind Mary und Sari Zwillinge.",
+        "Zwillinge Mary und Sari sind."
+      ],
+      "answer": 0,
+      "explanation": "Mary und Sari + sind.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (eine – das – Schere – ist)",
+      "choices": [
+        "Das eine Schere ist.",
+        "Ist das eine Schere.",
+        "Das ist eine Schere.",
+        "Eine Schere das ist."
+      ],
+      "answer": 2,
+      "explanation": "Das ist eine … (مقص)",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Stunden – habt – Mathe – drei – ihr?)",
+      "choices": [
+        "Habt ihr drei Stunden Mathe?",
+        "Ihr habt drei Stunden Mathe?",
+        "Drei Stunden habt Mathe ihr?",
+        "Habt drei ihr Stunden Mathe?"
+      ],
+      "answer": 0,
+      "explanation": "Ja-/Nein-Frage: das Verb zuerst.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (machst – was – in Sport – du?)",
+      "choices": [
+        "Was du machst in Sport?",
+        "Machst was du in Sport?",
+        "In Sport was du machst?",
+        "Was machst du in Sport?"
+      ],
+      "answer": 3,
+      "explanation": "W-Frage: Was + Verb + du.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (in Latein – eine Drei – mein Bruder – hat)",
+      "choices": [
+        "Mein Bruder in Latein hat eine Drei.",
+        "Mein Bruder hat in Latein eine Drei.",
+        "Mein Bruder eine Drei in Latein hat.",
+        "Hat mein Bruder in Latein eine Drei."
+      ],
+      "answer": 1,
+      "explanation": "Das Verb „hat“ an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (singen – Musik – in – die Schüler)",
+      "choices": [
+        "Die Schüler singen in Musik.",
+        "Die Schüler in Musik singen.",
+        "Singen die Schüler in Musik.",
+        "In Musik die Schüler singen."
+      ],
+      "answer": 0,
+      "explanation": "Das Verb an Position 2. (Auch richtig: In Musik singen die Schüler.)",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (macht – die Hausaufgaben – am Freitag – Ahmed)",
+      "choices": [
+        "Ahmed am Freitag macht die Hausaufgaben.",
+        "Ahmed die Hausaufgaben am Freitag macht.",
+        "Ahmed macht am Freitag die Hausaufgaben.",
+        "Macht Ahmed am Freitag die Hausaufgaben."
+      ],
+      "answer": 2,
+      "explanation": "Das Verb „macht“ an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (trinken – mein Vater – möchte – Tee)",
+      "choices": [
+        "Mein Vater möchte trinken Tee.",
+        "Mein Vater Tee möchte trinken.",
+        "Möchte mein Vater trinken Tee.",
+        "Mein Vater möchte Tee trinken."
+      ],
+      "answer": 3,
+      "explanation": "möchte an Position 2, trinken am Ende.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Schreib die Sätze richtig!",
+      "points": 1,
+      "text": "Welcher Satz ist richtig? (Mariam – Deutsch – gut – spricht)",
+      "choices": [
+        "Mariam gut Deutsch spricht.",
+        "Mariam spricht gut Deutsch.",
+        "Spricht Mariam gut Deutsch.",
+        "Mariam Deutsch gut spricht."
+      ],
+      "answer": 1,
+      "explanation": "Das Verb an Position 2.",
+      "lesson": "Sätze bilden: das Verb an Position 2"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01e-5",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Dialog: Deutschstunden)",
+      "choices": [
+        "Wann habt ihr Deutsch",
+        "Wie findet ihr Deutsch",
+        "Was macht ihr in Deutsch",
+        "Wie viele Stunden Deutsch habt ihr"
+      ],
+      "answer": 3,
+      "explanation": "Antwort: zwei Stunden → Wie viele Stunden Deutsch habt ihr?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01e-5",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Dialog: Deutschstunden)",
+      "choices": [
+        "Was macht ihr in Deutsch",
+        "Wie viele Stunden habt ihr",
+        "Wann habt ihr Deutsch",
+        "Wer ist eure Lehrerin"
+      ],
+      "answer": 0,
+      "explanation": "Antwort: Wir lernen Grammatik … → Was macht ihr in Deutsch?",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w01e-5",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Dialog: Deutschstunden)",
+      "choices": [
+        "Wie findest du Mathe",
+        "Wann hast du Mathe",
+        "Was ist dein Lieblingsfach",
+        "Wer ist dein Mathelehrer"
+      ],
+      "answer": 2,
+      "explanation": "Antwort: Mathe ist mein Lieblingsfach. → Was ist dein Lieblingsfach?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w02e-6",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Timo und Karin)",
+      "choices": [
+        "Was möchtest du spielen",
+        "Wie alt bist du",
+        "Woher kommst du",
+        "Wann hast du Sport"
+      ],
+      "answer": 0,
+      "explanation": "Antwort: Ich möchte Tennis spielen. → Was möchtest du spielen?",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w02e-6",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Timo und Karin)",
+      "choices": [
+        "Ich möchte Tennis spielen",
+        "Ich bin Timo",
+        "Du möchtest Fußball spielen",
+        "Ich möchte Fußball spielen"
+      ],
+      "answer": 3,
+      "explanation": "„Und du?“ – Timo sagt etwas anderes: Ich möchte Fußball spielen.",
+      "lesson": "Verben: singen, kommen, spielen, malen, schreiben, möchten"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w04a-7",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Petra und Lisa)",
+      "choices": [
+        "Wann hast du Kunst",
+        "Was ist dein Lieblingsfach",
+        "Wie findest du Kunst",
+        "Wie viele Stunden hast du"
+      ],
+      "answer": 1,
+      "explanation": "Antwort: Mein Lieblingsfach ist Kunst. → Was ist dein Lieblingsfach?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w04a-7",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Petra und Lisa)",
+      "choices": [
+        "Sport ist interessant",
+        "Sport ist langweilig",
+        "Ich habe Sport am Montag",
+        "Ja, Sport ist toll"
+      ],
+      "answer": 1,
+      "explanation": "„Nein“ → das Gegenteil von interessant: langweilig. (ممل)",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w04a-7",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Petra und Lisa)",
+      "choices": [
+        "Ich finde Musik gut",
+        "Ich habe zwei Stunden Musik",
+        "Musik ist mein Lieblingsfach",
+        "Am Montag habe ich Musik"
+      ],
+      "answer": 3,
+      "explanation": "Wann? → ein Tag: Am Montag habe ich Musik.",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w05h-8",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Dialog: Mathe ist gut)",
+      "choices": [
+        "Wie findet ihr Mathe",
+        "Was macht ihr in Mathe",
+        "Wann habt ihr Mathe",
+        "Wie viele Stunden habt ihr"
+      ],
+      "answer": 2,
+      "explanation": "Antwort: Am Montag haben wir Mathe. → Wann habt ihr Mathe?",
+      "lesson": "Stundenplan: am Montag, in der ersten Stunde"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w05h-8",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Dialog: Mathe ist gut)",
+      "choices": [
+        "Wann habt ihr Mathe",
+        "Wie ist Mathe",
+        "Wer ist der Mathelehrer",
+        "Was ist Mathe"
+      ],
+      "answer": 1,
+      "explanation": "Antwort: Mathe ist gut. → Wie ist Mathe?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w05h-8",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Dialog: Mathe ist gut)",
+      "choices": [
+        "Wir singen.",
+        "Wir turnen.",
+        "Wir malen.",
+        "Wir rechnen."
+      ],
+      "answer": 3,
+      "explanation": "In Mathe rechnen wir.",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w11h-9",
+      "points": 1,
+      "text": "Was passt in Lücke (1)? (Dialog: Die Deutschlehrerin)",
+      "choices": [
+        "Wie heißt deine Deutschlehrerin",
+        "Wie findest du Deutsch",
+        "Wann hast du Deutsch",
+        "Welche Note hast du"
+      ],
+      "answer": 0,
+      "explanation": "Antwort: Meine Deutschlehrerin heißt Frau Mariam. → Wie heißt deine Deutschlehrerin?",
+      "lesson": "Fragewörter: Wer? Was? Wann? Wie viele?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w11h-9",
+      "points": 1,
+      "text": "Was passt in Lücke (2)? (Dialog: Die Deutschlehrerin)",
+      "choices": [
+        "Ich habe eine Eins.",
+        "Sie heißt Frau Mariam.",
+        "Ich finde Deutsch toll.",
+        "Ich habe Deutsch am Montag."
+      ],
+      "answer": 2,
+      "explanation": "Wie findest du Deutsch? – Ich finde Deutsch toll / interessant.",
+      "lesson": "Schulfächer: Was machen wir in …?"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Dialog",
+      "passage": "w11h-9",
+      "points": 1,
+      "text": "Was passt in Lücke (3)? (Dialog: Die Deutschlehrerin)",
+      "choices": [
+        "Welche Note hast du in Deutsch",
+        "Wie heißt deine Lehrerin",
+        "Wann hast du Deutsch",
+        "Wie findest du Deutsch"
+      ],
+      "answer": 0,
+      "explanation": "Antwort: Ich habe eine Eins. → Welche Note …? (أي درجة)",
+      "lesson": "Schule in Deutschland: Schulen und Noten"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Dein Freund fragt: „Wo ist dein Heft?“ – Du antwortest:",
+      "choices": [
+        "Er ist weg.",
+        "Es ist weg.",
+        "Hier ist sie ja."
+      ],
+      "answer": 1,
+      "explanation": "das Heft → es: Es ist weg.",
+      "lesson": "Pronomen: er, es, sie – wir, ihr, Sie"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Alltagssituationen",
+      "points": 1,
+      "text": "Max fragt: „In welche Klasse gehst du?“ – Du antwortest:",
+      "choices": [
+        "Die Klasse ist toll.",
+        "In der sechsten Stunde.",
+        "In die achte Klasse."
+      ],
+      "answer": 2,
+      "explanation": "In welche Klasse? → In die achte Klasse. (في الصف الثامن)",
+      "lesson": "Schule in Deutschland: Schulen und Noten"
     }
   ]
 }
