@@ -1,10 +1,11 @@
 require("./helpers/setup");
 const f = require("./helpers/factory");
 const Schedule = require("../src/models/Schedule");
-const { signLiveSheetKey } = require("../src/utils/liveSheetKey");
+const LiveSheetKey = require("../src/models/LiveSheetKey");
+const { issueLiveSheetKey } = require("../src/utils/liveSheetKey");
 
 // The live term-1 marks sheet (Excel, Power Query): a class's weeks and its
-// «تجميع» as CSV, read with a key signed for that class only. أعمال السنة
+// «تجميع» as CSV, read with a key issued for that class only. أعمال السنة
 // averages the term's weeks without the weeks of the month's tests (6, 12),
 // the first week, or the sixteenth.
 const week = (n) => new Date(Date.UTC(2026, 8, 13 + 7 * (n - 1))).toISOString().slice(0, 10);
@@ -52,7 +53,7 @@ const get = (classroomId, part, key) =>
 
 test("the summary averages the counted weeks only and adds the two tests", async () => {
   const { c } = await setUp();
-  const key = signLiveSheetKey({ kind: "term-compilation", classroom: c._id });
+  const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });
 
   const res = await get(c._id, "summary", key);
   expect(res.status).toBe(200);
@@ -75,10 +76,15 @@ test("the summary averages the counted weeks only and adds the two tests", async
   expect(status[1][1]).toContain("ناقص");
 });
 
-test("a key opens its own class only", async () => {
+test("a key opens its own class only, until it is revoked", async () => {
   const { c, other } = await setUp();
-  const key = signLiveSheetKey({ kind: "term-compilation", classroom: c._id });
+  const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });
   expect((await get(c._id, "summary", "nonsense")).status).toBe(401);
+  expect((await get(c._id, "summary", "")).status).toBe(401);
   expect((await get(other._id, "summary", key)).status).toBe(401);
   expect((await get(c._id, "nothing", key)).status).toBe(404);
+
+  expect((await get(c._id, "summary", key)).status).toBe(200);
+  await LiveSheetKey.updateOne({ key }, { revokedAt: new Date() });
+  expect((await get(c._id, "summary", key)).status).toBe(401);
 });

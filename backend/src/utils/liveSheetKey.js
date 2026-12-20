@@ -1,26 +1,20 @@
-const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const LiveSheetKey = require("../models/LiveSheetKey");
 
-// The key a live Excel sheet (Power Query, refreshed on its own) reads a
-// class's marks with. Excel can't sign in, so the sheet carries this in its
-// link instead: signed for one classroom and one kind of table, with a key of
-// its own so it can never stand in for a sign-in token, and — since the file
-// keeps working all term — no expiry. If a file gets out, raise
-// LIVE_SHEET_VERSION on the server: every key signed before stops working.
-const secret = () => `${process.env.JWT_SECRET}:live-sheet`;
-const version = () => Number(process.env.LIVE_SHEET_VERSION || 1);
+// Keys for live Excel sheets (models/LiveSheetKey.js): random, kept in the
+// database, one per file. Revoke one to stop that file; the rest keep going.
 
-const signLiveSheetKey = ({ kind, classroom }) =>
-  jwt.sign({ kind, classroom: String(classroom), v: version() }, secret());
-
-// The classroom a key opens, or null.
-const readLiveSheetKey = (key, kind) => {
-  try {
-    const signed = jwt.verify(String(key || ""), secret());
-    if (signed.kind !== kind || signed.v !== version()) return null;
-    return signed.classroom;
-  } catch {
-    return null;
-  }
+const issueLiveSheetKey = async ({ kind, classroom, label = "" }) => {
+  const key = crypto.randomBytes(24).toString("base64url");
+  await LiveSheetKey.create({ key, kind, classroom, label });
+  return key;
 };
 
-module.exports = { signLiveSheetKey, readLiveSheetKey };
+// The classroom (as a string) a key opens, or null.
+const readLiveSheetKey = async (key, kind) => {
+  if (typeof key !== "string" || !key || key.length > 100) return null;
+  const found = await LiveSheetKey.findOne({ key, kind, revokedAt: null }).select("classroom").lean();
+  return found ? String(found.classroom) : null;
+};
+
+module.exports = { issueLiveSheetKey, readLiveSheetKey };

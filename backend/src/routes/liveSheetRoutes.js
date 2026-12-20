@@ -31,12 +31,13 @@ const compilationOf = (classroomId) => {
 // GET /api/live-sheets/term-compilation/:classroomId/:part?key=…
 //   part: summary | status | subject-0 … subject-4
 // CSV for the class's live term-1 marks sheet (utils/termCompilation.js).
+// The key is the file's own (models/LiveSheetKey.js) and opens its class only.
 router.get("/term-compilation/:classroomId/:part", async (req, res) => {
   const { classroomId, part } = req.params;
-  if (readLiveSheetKey(req.query.key, "term-compilation") !== classroomId) {
-    return res.status(401).type("text/plain").send("مفتاح الملف ده مش شغال.");
-  }
   try {
+    if ((await readLiveSheetKey(req.query.key, "term-compilation")) !== classroomId) {
+      return res.status(401).type("text/plain").send("مفتاح الملف ده مش شغال.");
+    }
     const data = await compilationOf(classroomId);
     if (!data) return res.status(404).type("text/plain").send("الفصل ده مش موجود.");
     let table = null;
