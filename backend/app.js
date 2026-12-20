@@ -71,6 +71,7 @@ const markingSkipRoutes = require("./src/routes/markingSkipRoutes");
 const bellScheduleRoutes = require("./src/routes/bellScheduleRoutes");
 const classAssignmentRoutes = require("./src/routes/classAssignmentRoutes");
 const surveyRoutes = require("./src/routes/surveyRoutes");
+const liveSheetRoutes = require("./src/routes/liveSheetRoutes");
 
 
 app.use("/api/auth", authRoutes);
@@ -113,6 +114,8 @@ app.use("/api/class-assignments", classAssignmentRoutes);
 // The app-subscription survey: a page anyone with the link answers, and the
 // platform owner's results.
 app.use("/api/surveys", surveyRoutes);
+// Live Excel sheets (Power Query) — each link carries its own key (utils/liveSheetKey.js).
+app.use("/api/live-sheets", liveSheetRoutes);
 
 
 
