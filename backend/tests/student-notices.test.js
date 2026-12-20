@@ -59,13 +59,13 @@ test("a weekly evaluation tells the student their mark, once, and again when it 
   expect(notices[0]).toMatchObject({
     type: "grade",
     title: "درجة جديدة في English",
-    message: "أسبوع 25 أكتوبر — التقييم الأسبوعي: 18 من 20",
+    message: "الأسبوع السابع من 25 إلى 29 أكتوبر — التقييم الأسبوعي: 18 من 20",
   });
   expect(pushed).toEqual([
     expect.objectContaining({
       to: "ExponentPushToken[student-1]",
       title: "درجة جديدة في English",
-      body: "أسبوع 25 أكتوبر — التقييم الأسبوعي: 18 من 20",
+      body: "الأسبوع السابع من 25 إلى 29 أكتوبر — التقييم الأسبوعي: 18 من 20",
       channelId: "default",
       data: { type: "grade" },
     }),
@@ -80,7 +80,7 @@ test("a weekly evaluation tells the student their mark, once, and again when it 
   expect((await save(16.5)).status).toBe(200);
   notices = await noticesOf(account);
   expect(notices).toHaveLength(2);
-  expect(notices[1]).toMatchObject({ title: "اتعدّلت درجتك في English", message: "أسبوع 25 أكتوبر — التقييم الأسبوعي: 16.5 من 20" });
+  expect(notices[1]).toMatchObject({ title: "اتعدّلت درجتك في English", message: "الأسبوع السابع من 25 إلى 29 أكتوبر — التقييم الأسبوعي: 16.5 من 20" });
 });
 
 test("الواجب and مواظبة وسلوك come in one notice; putting a column back to automatic says nothing", async () => {
@@ -93,7 +93,7 @@ test("الواجب and مواظبة وسلوك come in one notice; putting a col
   });
   expect(saved.status).toBe(200);
   expect(await noticesOf(account)).toEqual([
-    expect.objectContaining({ message: "أسبوع 25 أكتوبر — الواجب: 8 من 10 · مواظبة وسلوك: 9.5 من 10" }),
+    expect.objectContaining({ message: "الأسبوع السابع من 25 إلى 29 أكتوبر — الواجب: 8 من 10 · مواظبة وسلوك: 9.5 من 10" }),
   ]);
 
   await t.post("/api/coursework/week/bulk", {
@@ -178,4 +178,13 @@ test("a request naming another school's student tells them nothing", async () =>
     gradesList: [{ studentId: String(b.student._id), score: 5 }],
   });
   expect(await noticesOf(b.account)).toEqual([]);
+});
+
+test("a week is named by its number and its school days, as «أدائي» names it", () => {
+  const { weekName } = require("../src/utils/studentNotices");
+  expect(weekName(new Date("2026-09-20T00:00:00.000Z"))).toBe("الأسبوع الثاني من 20 إلى 24 سبتمبر");
+  // Sunday to Thursday across two months names both.
+  expect(weekName(new Date("2026-09-27T00:00:00.000Z"))).toBe("الأسبوع الثالث من 27 سبتمبر إلى 1 أكتوبر");
+  // Any day of the week names its Sunday's week.
+  expect(weekName("2026-12-16")).toBe("الأسبوع الرابع عشر من 13 إلى 17 ديسمبر");
 });

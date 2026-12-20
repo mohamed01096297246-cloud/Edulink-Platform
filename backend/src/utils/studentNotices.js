@@ -3,6 +3,7 @@ const Student = require("../models/Student");
 const { notifyStudents } = require("./notify");
 const { rosterWhere } = require("./secondLanguage");
 const { ABSENT } = require("./absentMark");
+const { weekStartOf, weekNumberOf, weekOrdinal } = require("./schoolMonths");
 
 // What a teacher does reaches the student as a notification (Mohamed,
 // 2026-10-31): a mark of theirs recorded or changed, an absence recorded, a
@@ -19,10 +20,19 @@ const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربع�
 
 const fmt = (n) => String(Math.round(Number(n) * 100) / 100);
 
-// "أسبوع 25 أكتوبر", as the student's «أدائي» names the week.
+// "الأسبوع السابع من 25 إلى 29 أكتوبر", as the student's «أدائي» names the
+// week (Mohamed, 2026-12-20): its number as the teachers pick it, then its
+// school days, Sunday to Thursday.
 const weekName = (weekStart) => {
-  const d = new Date(weekStart);
-  return `أسبوع ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+  const sunday = weekStartOf(weekStart);
+  const n = weekNumberOf(sunday);
+  const thursday = new Date(sunday.getTime() + 4 * 24 * 60 * 60 * 1000);
+  const to = `${thursday.getUTCDate()} ${MONTHS[thursday.getUTCMonth()]}`;
+  const from =
+    sunday.getUTCMonth() === thursday.getUTCMonth()
+      ? `${sunday.getUTCDate()}`
+      : `${sunday.getUTCDate()} ${MONTHS[sunday.getUTCMonth()]}`;
+  return `${n ? `الأسبوع ${weekOrdinal(n)}` : "أسبوع"} من ${from} إلى ${to}`;
 };
 
 // "الأحد 25 أكتوبر" — records are dated at midnight UTC on the school day.
@@ -45,8 +55,8 @@ const noticeValue = (mark) => (!mark || mark.withdrawn ? null : mark.absent ? AB
 // A save of marks: `columns` { key: { label, max } }; `before` from
 // marksBefore; `after` [{ studentId, marks: { key: value } }]. A mark saved
 // back as it was, or put back to automatic (null), says nothing; one new or
-// different does — "درجة جديدة في English / أسبوع 25 أكتوبر — التقييم
-// الأسبوعي: 18 من 20".
+// different does — "درجة جديدة في English / الأسبوع السابع من 25 إلى 29
+// أكتوبر — التقييم الأسبوعي: 18 من 20".
 const tellMarks = async ({ subjectId, when, columns, before, after, createdBy, school }) => {
   try {
     const items = [];

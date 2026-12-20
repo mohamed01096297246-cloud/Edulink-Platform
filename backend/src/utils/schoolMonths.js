@@ -109,6 +109,14 @@ const weekOrdinal = (n) => {
   return units === 0 ? WEEK_TENS[tens] : `${WEEK_ORDINALS_COMPOUND[units]} و${WEEK_TENS[tens]}`;
 };
 
+// The school week a date falls in, 1 for FIRST_WEEK_START; null before it.
+const weekNumberOf = (date) => {
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return null;
+  const n = Math.round((weekStartOf(d) - utc(FIRST_WEEK_START)) / (7 * DAY)) + 1;
+  return n >= 1 ? n : null;
+};
+
 // The weeks marks are recorded for, from the first marked week up to the
 // one `today` falls in, newest first, numbered and named as the teacher's
 // app numbers them (week 1 is FIRST_WEEK_START).
@@ -160,6 +168,8 @@ module.exports = {
   schoolMonthStartingIn,
   markedWeeks,
   weekStartOf,
+  weekNumberOf,
+  weekOrdinal,
   hasWeeklyEval,
   weeksWithoutWeeklyEval,
 };
