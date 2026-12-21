@@ -140,6 +140,15 @@ const schoolSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    // Weeks (their Sundays) the school leaves out of its reckoning altogether
+    // (Mohamed, 2026-12-21, Al-Rahma: the test weeks «6 و 12 اصلا مش
+    // هايبقوا ف الحسبة»). «آخر التطورات» and «رصد الدرجات» ask for nothing
+    // in them. Like marksOwedUntil, it changes no mark and no total.
+    weeksNotOwed: {
+      type: [Date],
+      default: undefined,
+    },
   },
   { timestamps: true }
 );

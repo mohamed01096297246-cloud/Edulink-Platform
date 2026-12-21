@@ -194,9 +194,18 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
 
   const schoolIds = [...new Set(classrooms.map((c) => String(c.school)))];
   const schools = await School.find({ _id: { $in: schoolIds } })
-    .select("gradebook conductEnteredFrom marksOwedUntil")
+    .select("gradebook conductEnteredFrom marksOwedUntil weeksNotOwed")
     .lean();
   const schoolById = new Map(schools.map((s) => [String(s._id), s]));
+
+  // Weeks the school leaves out of its reckoning altogether (School.
+  // weeksNotOwed — Al-Rahma's test weeks 6 and 12): nothing is asked for in
+  // them. Read here only, like marksOwedUntil below.
+  const notOwedBySchool = new Map(
+    schools.map((s) => [String(s._id), new Set((s.weeksNotOwed || []).map((d) => weekKey(d).getTime()))]),
+  );
+  const leftOut = (classroom, week) =>
+    notOwedBySchool.get(String(classroom.school))?.has(new Date(week).getTime()) || false;
 
   // A school whose marking has ended (School.marksOwedUntil — Al-Rahma, after
   // week 14): no week after its last owed one asks for anything. Read here
@@ -409,13 +418,17 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
         // school's admin took off for this class and subject): a month
         // counts its other weeks, and a period with nothing but such weeks
         // doesn't ask for the column.
-        // A week after the school's marking ended asks for nothing either.
+        // A week after the school's marking ended, or one it leaves out of
+        // its reckoning, asks for nothing either.
         const isOff = (week) =>
-          pastMarking(classroom, week) || skipsAt(takenOff, row.classroom, row.subject._id, week).has(col.maxField);
+          pastMarking(classroom, week) ||
+          leftOut(classroom, week) ||
+          skipsAt(takenOff, row.classroom, row.subject._id, week).has(col.maxField);
         const weeks = range.weeks.filter((week) => !isOff(week));
         const applicable = weeks.length > 0 || range.weeks.length === 0;
         const whyOff = () => {
           if (range.weeks.every((week) => pastMarking(classroom, week))) return markingEndedNote(classroom);
+          if (range.weeks.every((week) => leftOut(classroom, week))) return "الأسبوع ده مش داخل في الحسبة";
           return range.weeks.every((week) => isEverySchoolSkip(col.maxField, week))
             ? "مالوش تقييم الأسبوع ده"
             : "اترفع من الرصد";

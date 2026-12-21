@@ -144,6 +144,17 @@ test("after the school's last owed week «آخر التطورات» asks for not
   expect(month.body.teachers[0].classes[0].status).toBe("complete");
   expect(month.body.summary).toMatchObject({ complete: 1, partial: 0, none: 0 });
 
+  // A week the school leaves out of its reckoning (School.weeksNotOwed —
+  // Al-Rahma's test weeks 6 and 12) asks for nothing; the week before it still
+  // does, and a month counts its other weeks.
+  await School.updateOne({ _id: x.s._id }, { $set: { weeksNotOwed: [new Date("2026-10-18T00:00:00.000Z"), new Date("2026-11-29T00:00:00.000Z")] } });
+  const week12 = await t.get("/api/teacher/progress?date=2026-11-29");
+  const cols12 = week12.body.classes[0].columns;
+  expect(cols12.every((c) => !c.applicable && c.note === "الأسبوع ده مش داخل في الحسبة")).toBe(true);
+  expect(week12.body.status).toBe("complete");
+  const week11 = await t.get("/api/teacher/progress?date=2026-11-22");
+  expect(week11.body.classes[0].columns.some((c) => c.entered)).toBe(true);
+
   // A school with no end keeps asking.
   const other = await setUp();
   const open = await (await f.signIn(other.teacher)).get("/api/teacher/progress?date=2026-12-20");
