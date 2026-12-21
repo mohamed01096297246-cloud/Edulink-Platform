@@ -394,7 +394,7 @@ const AdminMarks = () => {
               <label className="space-y-2 block">
                 <span className="flex items-center gap-2 text-base font-black text-slate-900">
                   <span className={stepBadge}>3</span>
-                  {lump ? "الترم" : "الأسبوع أو الاختبار"}
+                  {lump ? "الترم" : showMonthly && !showTermTests ? "الأسبوع أو اختبار الشهر" : "الأسبوع أو الاختبار"}
                 </span>
                 {lump ? (
                   // Marked by the term: no weeks, one sheet a term.
@@ -407,14 +407,9 @@ const AdminMarks = () => {
                   </select>
                 ) : (
                   <select className={selectClass} value={sheetKey} onChange={(e) => pickSheet(e.target.value)}>
-                    <optgroup label="درجات الأسبوع">
-                      {options.weeks.map((w) => (
-                        <option key={w.weekStart} value={`week:${w.weekStart}`}>
-                          {w.label} ({fmtDay(w.from)} – {fmtDay(w.to)})
-                        </option>
-                      ))}
-                    </optgroup>
-                    {/* The classic register's month test, for a class with no term tests. */}
+                    {/* The classic register's month test, for a class with no term tests —
+                        first, above the long list of weeks: below them the browser's
+                        list cut it off and it couldn't be found (Mohamed, 2026-12-21). */}
                     {showMonthly && (
                       <optgroup label="اختبار الشهر (من 15)">
                         {(options.months || []).map((m) => (
@@ -424,6 +419,13 @@ const AdminMarks = () => {
                         ))}
                       </optgroup>
                     )}
+                    <optgroup label="درجات الأسبوع">
+                      {options.weeks.map((w) => (
+                        <option key={w.weekStart} value={`week:${w.weekStart}`}>
+                          {w.label} ({fmtDay(w.from)} – {fmtDay(w.to)})
+                        </option>
+                      ))}
+                    </optgroup>
                     {showTermTests && (
                       <optgroup label="اختبارات الترم (من 15)">
                         {[1, 2].map((term) =>
