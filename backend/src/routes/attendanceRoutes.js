@@ -15,9 +15,19 @@ const {
   saveAttendanceRegister,
 } = require("../controllers/attendanceController");
 
-const { protect, authorize, requireUserFeature } = require("../middleware/authMiddleware");
+const {
+  protect,
+  authorize,
+  requireUserFeature,
+  refuseWhenAttendanceStopped,
+} = require("../middleware/authMiddleware");
 
-router.post("/bulk", protect, authorize("teacher"), recordBulkAttendance);
+// A school that has stopped taking attendance (School.attendanceStopped)
+// refuses every teacher's register: opening it, taking it, adding to it and
+// changing it. The administration's register (/register) stays open.
+const takesAttendance = [protect, authorize("teacher"), refuseWhenAttendanceStopped];
+
+router.post("/bulk", ...takesAttendance, recordBulkAttendance);
 
 // The daily register (School.attendanceMode "daily"): the teacher's classes
 // today and their registers, and adding absentees after the first period.
@@ -28,7 +38,7 @@ router.get("/daily/today", protect, authorize("teacher"), getDailyToday);
 router.get("/register", protect, authorize("admin"), getAttendanceRegister);
 router.put("/register", protect, authorize("admin"), saveAttendanceRegister);
 router.get("/daily/first-lessons", protect, authorize("teacher"), getDailyFirstLessons);
-router.post("/daily/absent", protect, authorize("teacher"), addDailyAbsentees);
+router.post("/daily/absent", ...takesAttendance, addDailyAbsentees);
 
 router.get("/", protect, authorize("teacher", "admin"), getAllAttendance);
 
@@ -42,11 +52,10 @@ router.get(
   getStudentAttendance,
 );
 
-router.put("/:id", protect, authorize("teacher"), updateAttendance);
+router.put("/:id", ...takesAttendance, updateAttendance);
 router.get(
   "/check/:scheduleId",
-  protect,
-  authorize("teacher"),
+  ...takesAttendance,
   checkExistingAttendance,
 );
 module.exports = router;

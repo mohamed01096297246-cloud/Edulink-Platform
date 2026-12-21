@@ -224,7 +224,11 @@ const remindForSchool = async (school, now) => {
 
 const sweep = async () => {
   const now = clock.now();
-  const schools = await School.find({ active: true }).select("timezone attendanceMode").lean();
+  // A school that has stopped taking attendance (School.attendanceStopped)
+  // is sent no reminder and no alarm.
+  const schools = await School.find({ active: true, attendanceStopped: { $ne: true } })
+    .select("timezone attendanceMode")
+    .lean();
 
   let sent = 0;
   for (const school of schools) {

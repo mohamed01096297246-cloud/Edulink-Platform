@@ -84,7 +84,7 @@ exports.protect = async (req, res, next) => {
     // check in authController.login) is the entire enforcement point for
     // "stop a whole school from using the platform/app".
     if (user.school) {
-      const school = await School.findById(user.school).select("active features parentInbox");
+      const school = await School.findById(user.school).select("active features parentInbox attendanceStopped");
       if (!school || !school.active) {
         return res.status(403).json({
           message: "عذرًا، وصول هذه المدرسة إلى النظام موقوف مؤقتًا. تواصل مع إدارة المنصة.",
@@ -182,6 +182,26 @@ exports.requireUserFeature = (featureKey) => {
     }
     next();
   };
+};
+
+
+// A school that has stopped taking attendance (School.attendanceStopped):
+// a teacher's register can't be opened, taken or changed. Answered with a
+// message rather than an empty register, so the app's register screen shows
+// why — it prints the server's message in place of the class list. Must run
+// after `protect`, which loads `req.userSchool`.
+exports.ATTENDANCE_STOPPED_MESSAGE =
+  "أخذ الغياب متوقف في المدرسة دلوقتي بقرار من الإدارة، فمش مطلوب تسجّل غياب.";
+
+exports.refuseWhenAttendanceStopped = (req, res, next) => {
+  if (req.userSchool?.attendanceStopped) {
+    return res.status(403).json({
+      success: false,
+      attendanceStopped: true,
+      message: exports.ATTENDANCE_STOPPED_MESSAGE,
+    });
+  }
+  next();
 };
 
 

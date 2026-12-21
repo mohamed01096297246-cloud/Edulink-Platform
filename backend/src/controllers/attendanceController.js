@@ -359,7 +359,9 @@ exports.addDailyAbsentees = async (req, res) => {
 // else who is missing.
 exports.getDailyToday = async (req, res) => {
   try {
-    if (!(await isDailyMode(req.user.school))) {
+    // A school that has stopped taking attendance (School.attendanceStopped)
+    // shows no register cards on the teacher's home screen.
+    if (req.userSchool?.attendanceStopped || !(await isDailyMode(req.user.school))) {
       return res.json({ success: true, data: { enabled: false, classes: [] } });
     }
 
@@ -427,7 +429,9 @@ exports.getDailyToday = async (req, res) => {
 // alarm for on the phone itself (it rings even with no connection).
 exports.getDailyFirstLessons = async (req, res) => {
   try {
-    if (!(await isDailyMode(req.user.school))) {
+    // Stopped (School.attendanceStopped): nothing to ring for — the app
+    // clears every alarm it had set on the phone when it reads this.
+    if (req.userSchool?.attendanceStopped || !(await isDailyMode(req.user.school))) {
       return res.json({ success: true, data: { enabled: false, lessons: [] } });
     }
 

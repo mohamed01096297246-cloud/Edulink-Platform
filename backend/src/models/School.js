@@ -119,6 +119,27 @@ const schoolSchema = new mongoose.Schema(
       enum: ["lesson", "daily"],
       default: "lesson",
     },
+
+    // The school has stopped taking attendance (Mohamed, 2026-12-21, Al-Rahma:
+    // «وقف اخذ الغياب»). Teachers can neither take nor change a register, the
+    // register screen says so, and no reminder or alarm goes out — the app
+    // clears the alarms it set on the phone the next time it opens. Registers
+    // already taken stay as they are, and the administration's own register
+    // page still opens and saves. Set back to false to start again.
+    attendanceStopped: {
+      type: Boolean,
+      default: false,
+    },
+
+    // The Sunday of the last week the teachers owe weekly marks for
+    // (Mohamed, 2026-12-21, Al-Rahma: «وقف آخر التطورات عند الأسبوع 14»).
+    // «آخر التطورات» and «رصد الدرجات» ask for nothing after it. Marks
+    // themselves are untouched: a mark entered for a later week is still
+    // saved and still counts. Unset means every week is owed.
+    marksOwedUntil: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );

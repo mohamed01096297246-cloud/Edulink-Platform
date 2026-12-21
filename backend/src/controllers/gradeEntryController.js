@@ -22,7 +22,7 @@ const { scopeFilter } = require("../utils/tenant");
 const { SCHEMES, schemeFor } = require("../utils/gradebook");
 const { isDailyMode } = require("../utils/dailyAttendance");
 const { reportPeriod, weekKey } = require("../utils/reportPeriod");
-const { termOfDate } = require("../utils/schoolMonths");
+const { termOfDate, weekNumberOf, weekOrdinal } = require("../utils/schoolMonths");
 const { electivesByClass } = require("../utils/secondLanguage");
 const { skipsInWindow, skipsAt, isEverySchoolSkip } = require("../utils/markingSkips");
 
@@ -193,8 +193,26 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
   const classById = new Map(classrooms.map((c) => [String(c._id), c]));
 
   const schoolIds = [...new Set(classrooms.map((c) => String(c.school)))];
-  const schools = await School.find({ _id: { $in: schoolIds } }).select("gradebook conductEnteredFrom").lean();
+  const schools = await School.find({ _id: { $in: schoolIds } })
+    .select("gradebook conductEnteredFrom marksOwedUntil")
+    .lean();
   const schoolById = new Map(schools.map((s) => [String(s._id), s]));
+
+  // A school whose marking has ended (School.marksOwedUntil — Al-Rahma, after
+  // week 14): no week after its last owed one asks for anything. Read here
+  // only; the marks themselves and every total are untouched.
+  const lastOwedWeek = (classroom) => {
+    const until = schoolById.get(String(classroom.school))?.marksOwedUntil;
+    return until ? weekKey(until).getTime() : null;
+  };
+  const pastMarking = (classroom, week) => {
+    const last = lastOwedWeek(classroom);
+    return last !== null && new Date(week).getTime() > last;
+  };
+  const markingEndedNote = (classroom) => {
+    const n = weekNumberOf(schoolById.get(String(classroom.school))?.marksOwedUntil);
+    return n ? `الرصد خلص عند الأسبوع ${weekOrdinal(n)}` : "الرصد خلص";
+  };
   const dailyBySchool = new Map(
     await Promise.all(schoolIds.map(async (id) => [id, await isDailyMode(id)])),
   );
@@ -391,23 +409,26 @@ const buildGradeEntry = async ({ classFilter, range, teacherId = null, kind = "w
         // school's admin took off for this class and subject): a month
         // counts its other weeks, and a period with nothing but such weeks
         // doesn't ask for the column.
-        const isOff = (week) => skipsAt(takenOff, row.classroom, row.subject._id, week).has(col.maxField);
+        // A week after the school's marking ended asks for nothing either.
+        const isOff = (week) =>
+          pastMarking(classroom, week) || skipsAt(takenOff, row.classroom, row.subject._id, week).has(col.maxField);
         const weeks = range.weeks.filter((week) => !isOff(week));
         const applicable = weeks.length > 0 || range.weeks.length === 0;
+        const whyOff = () => {
+          if (range.weeks.every((week) => pastMarking(classroom, week))) return markingEndedNote(classroom);
+          return range.weeks.every((week) => isEverySchoolSkip(col.maxField, week))
+            ? "مالوش تقييم الأسبوع ده"
+            : "اترفع من الرصد";
+        };
         return {
           key: col.key,
           label: col.label,
           max: rules.max[col.maxField],
           entered: col.entered && applicable,
           applicable,
-          // Why it isn't asked for: taken off in every school, or here.
-          ...(applicable
-            ? {}
-            : {
-                note: range.weeks.every((week) => isEverySchoolSkip(col.maxField, week))
-                  ? "مالوش تقييم الأسبوع ده"
-                  : "اترفع من الرصد",
-              }),
+          // Why it isn't asked for: marking over, taken off in every school,
+          // or here.
+          ...(applicable ? {} : { note: whyOff() }),
           ...measure(src[col.key], size, weeks, range.period),
         };
       });
