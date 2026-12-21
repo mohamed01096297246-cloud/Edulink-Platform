@@ -260,3 +260,77 @@ test("another school's class or a subject the class isn't taught are refused", a
   await School.updateOne({ _id: r.s._id }, { $set: { "features.adminMarks": false } });
   expect((await a.get("/api/admin-marks/options")).status).toBe(403);
 });
+
+// Al-Rahma's register (classic): the admin records the week's four columns
+// and «اختبار الشهر» out of 15, into the very records the teacher's app
+// reads (Mohamed, 2026-12-21: «ضفلي رصد من المنصة ف مدرسة الرحمة زي فيوتشر»).
+test("a classic school's admin records the week and the month's test, as the teacher's own", async () => {
+  const MonthlyGrade = require("../src/models/MonthlyGrade");
+  const s = await f.school({ features: { adminMarks: true }, conductEnteredFrom: new Date("2026-10-18T00:00:00.000Z") });
+  const g = await f.grade(s, { stage: "primary" });
+  const c = await f.classroom(g);
+  const arabic = await f.subject(s, [g], { name: "لغة عربيه" });
+  const teacher = await f.user("teacher", s, { subjects: [arabic._id], teachingGrades: [g._id] });
+  await Schedule.create({ school: s._id, classroom: c._id, subject: arabic._id, teacher: teacher._id, day: "sun", period: 1, startTime: "08:00", endTime: "08:45" });
+  const admin = await f.signIn(await f.user("admin", s));
+  const { student: a } = await f.student(c);
+  const { student: b } = await f.student(c);
+
+  const options = await admin.get("/api/admin-marks/options");
+  expect(options.status).toBe(200);
+  const cls = options.body.data.classes.find((x) => x._id === String(c._id));
+  expect(cls).toMatchObject({ scheme: "classic", terms: false });
+  expect(options.body.data.months.map((m) => m.month)).toContain(11);
+
+  // The week: مواظبة وسلوك, الواجب, التقييم الأسبوعي, كراسة الحصة.
+  const week = await admin.get(`/api/admin-marks/week?classroom=${c._id}&subject=${arabic._id}&weekStart=2026-11-22`);
+  expect(week.status).toBe(200);
+  expect(week.body.data.columns.map((x) => [x.key, x.max])).toEqual([
+    ["attendanceScore", 5], ["weeklyEvalScore", 10], ["homeworkScore", 5], ["classworkScore", 5],
+  ]);
+  expect((await admin.put("/api/admin-marks/week", {
+    classroom: String(c._id), subject: String(arabic._id), weekStart: "2026-11-22",
+    list: [{ student: String(a._id), marks: { homeworkScore: 5, weeklyEvalScore: 9, classworkScore: 4, attendanceScore: 5 } }],
+  })).status).toBe(200);
+  const t = await f.signIn(teacher);
+  const teacherWeek = await t.get(`/api/teacher/progress?date=2026-11-22`);
+  const cols = Object.fromEntries(teacherWeek.body.classes[0].columns.map((x) => [x.key, x]));
+  expect(cols.weekly.students).toBe(1);
+  expect(cols.conduct.students).toBe(1);
+
+  // The month's test: out of 15, غ allowed, filed for the teacher.
+  const sheet = await admin.get(`/api/admin-marks/monthly?classroom=${c._id}&subject=${arabic._id}&month=11`);
+  expect(sheet.status).toBe(200);
+  expect(sheet.body.data.columns).toEqual([{ key: "grade", label: "درجة الاختبار", max: 15 }]);
+  expect(sheet.body.data.students.map((x) => x.marks.grade)).toEqual([null, null]);
+  expect((await admin.put("/api/admin-marks/monthly", {
+    classroom: String(c._id), subject: String(arabic._id), month: 11,
+    list: [{ student: String(a._id), marks: { grade: 13.5 } }, { student: String(b._id), marks: { grade: "غ" } }],
+  })).status).toBe(200);
+  expect((await admin.put("/api/admin-marks/monthly", {
+    classroom: String(c._id), subject: String(arabic._id), month: 11,
+    list: [{ student: String(a._id), marks: { grade: 16 } }],
+  })).status).toBe(400);
+  const saved = await MonthlyGrade.find({ subject: arabic._id, month: 11, year: 2026 }).lean();
+  expect(saved).toHaveLength(2);
+  expect(saved.every((x) => String(x.teacher) === String(teacher._id) && String(x.classroom) === String(c._id))).toBe(true);
+  expect(saved.find((x) => String(x.student) === String(b._id))).toMatchObject({ grade: 0, absent: true });
+
+  // The teacher's own «اختبار الشهر» screen shows them.
+  const mine = await t.get(`/api/monthly-grades/classroom/${c._id}?month=11&subjectId=${arabic._id}`);
+  expect(mine.status).toBe(200);
+  expect(mine.body.data.grades[String(a._id)]).toBe(13.5);
+  expect(mine.body.data.absent[String(b._id)]).toBe(true);
+
+  // Cleared from the page: gone.
+  expect((await admin.put("/api/admin-marks/monthly", {
+    classroom: String(c._id), subject: String(arabic._id), month: 11,
+    list: [{ student: String(a._id), marks: { grade: null } }],
+  })).status).toBe(200);
+  expect(await MonthlyGrade.countDocuments({ subject: arabic._id, month: 11 })).toBe(1);
+
+  // Future's classes keep their term tests and have no month's test.
+  const fut = await future();
+  const futAdmin = await f.signIn(fut.admin);
+  expect((await futAdmin.get(`/api/admin-marks/monthly?classroom=${fut.c._id}&subject=${fut.math._id}&month=11`)).status).toBe(400);
+});

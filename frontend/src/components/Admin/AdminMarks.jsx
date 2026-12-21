@@ -61,8 +61,9 @@ const AdminMarks = () => {
   const remembered = useRef(readRemembered());
   const [classId, setClassId] = useState("");
   const [subjectId, setSubjectId] = useState("");
-  // "week:2026-10-18", "test:1:2", or — for a subject marked by the term
-  // (backend utils/lumpMarks.js) — "term:1": both tests and أعمال السنة.
+  // "week:2026-10-18", "test:1:2" (a term's test), "monthly:11" (the classic
+  // register's «اختبار الشهر», Al-Rahma), or — for a subject marked by the
+  // term (backend utils/lumpMarks.js) — "term:1": both tests and أعمال السنة.
   const [sheetKey, setSheetKey] = useState("");
 
   const [sheet, setSheet] = useState(null); // { columns, total, students }
@@ -96,6 +97,9 @@ const AdminMarks = () => {
   const lump = Boolean(currentSubject?.lump);
   const firstWeekKey = options?.weeks[0] ? `week:${options.weeks[0].weekStart}` : "";
   const sheetFits = !currentSubject || lump === sheetKey.startsWith("term");
+  // Before a class is picked, offer what the school's classes have.
+  const showTermTests = currentClass ? currentClass.terms : Boolean(options?.classes.some((c) => c.terms));
+  const showMonthly = currentClass ? !currentClass.terms : Boolean(options?.classes.some((c) => !c.terms));
 
   useEffect(() => {
     if (!options || !currentSubject || sheetFits) return;
@@ -158,7 +162,9 @@ const AdminMarks = () => {
           ? await API.get("/admin-marks/week", { params: { ...ids, weekStart: a } })
           : kind === "term"
             ? await API.get("/admin-marks/term", { params: { ...ids, term: a } })
-            : await API.get("/admin-marks/test", { params: { ...ids, term: a, testNo: b } });
+            : kind === "monthly"
+              ? await API.get("/admin-marks/monthly", { params: { ...ids, month: a } })
+              : await API.get("/admin-marks/test", { params: { ...ids, term: a, testNo: b } });
       setSheet(res.data?.data || null);
       setTyped({});
     } catch (err) {
@@ -188,7 +194,10 @@ const AdminMarks = () => {
     // Keep the subject when the new class has it too — the usual way through
     // a pile of one teacher's registers is class after class.
     setSubjectId(cls?.subjects.some((s) => s._id === subjectId) ? subjectId : "");
-    if (sheetKey.startsWith("test") && !cls?.terms) setSheetKey(`week:${options.weeks[0]?.weekStart}`);
+    // A term's test only fits a class with term tests, a month's test only
+    // one without (backend SCHEMES): otherwise back to the latest week.
+    const wrongTest = cls && (sheetKey.startsWith("test") ? !cls.terms : sheetKey.startsWith("monthly") && cls.terms);
+    if (wrongTest) setSheetKey(`week:${options.weeks[0]?.weekStart}`);
   };
   const pickSubject = (id) => {
     if (!confirmLeave()) return;
@@ -241,7 +250,9 @@ const AdminMarks = () => {
           ? await API.put("/admin-marks/week", { ...ids, weekStart: a, list })
           : kind === "term"
             ? await API.put("/admin-marks/term", { ...ids, term: Number(a), list })
-            : await API.put("/admin-marks/test", { ...ids, term: Number(a), testNo: Number(b), list });
+            : kind === "monthly"
+              ? await API.put("/admin-marks/monthly", { ...ids, month: Number(a), list })
+              : await API.put("/admin-marks/test", { ...ids, term: Number(a), testNo: Number(b), list });
       await loadSheet();
       setSaved(res.data?.message || "اتحفظت الدرجات.");
     } catch (err) {
@@ -287,6 +298,7 @@ const AdminMarks = () => {
     const [kind, a, b] = sheetKey.split(":");
     if (kind === "week") return options.weeks.find((w) => w.weekStart === a)?.label || "";
     if (kind === "term") return `الترم ${a === "1" ? "الأول" : "الثاني"} — الاختبارين وأعمال السنة`;
+    if (kind === "monthly") return options.months?.find((m) => String(m.month) === a)?.label || "اختبار الشهر";
     return `الاختبار ${b === "1" ? "الأول" : "الثاني"} — الترم ${a === "1" ? "الأول" : "الثاني"}`;
   })();
 
@@ -402,7 +414,17 @@ const AdminMarks = () => {
                         </option>
                       ))}
                     </optgroup>
-                    {(!currentClass || currentClass.terms) && (
+                    {/* The classic register's month test, for a class with no term tests. */}
+                    {showMonthly && (
+                      <optgroup label="اختبار الشهر (من 15)">
+                        {(options.months || []).map((m) => (
+                          <option key={m.month} value={`monthly:${m.month}`}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {showTermTests && (
                       <optgroup label="اختبارات الترم (من 15)">
                         {[1, 2].map((term) =>
                           [1, 2].map((testNo) => (
@@ -448,6 +470,11 @@ const AdminMarks = () => {
                 {sheet.note && (
                   <div className="px-6 py-3 bg-sky-50 border-b-2 border-sky-300 text-sky-950 font-black text-base">
                     {sheet.note}
+                  </div>
+                )}
+                {sheetKey.startsWith("monthly") && (
+                  <div className="px-6 py-3 bg-sky-50 border-b-2 border-sky-300 text-sky-950 font-black text-base">
+                    درجة اختبار الشهر من 15: بتتحفظ عند المعلم في «اختبار الشهر» زي ما يكون هو اللي رصدها.
                   </div>
                 )}
                 {sheetKey.startsWith("term") && (

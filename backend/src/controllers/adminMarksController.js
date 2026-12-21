@@ -9,6 +9,7 @@ const CourseworkOverride = require("../models/CourseworkOverride");
 const ClassworkNotebook = require("../models/ClassworkNotebook");
 const TermTest = require("../models/TermTest");
 const TermWork = require("../models/TermWork");
+const MonthlyGrade = require("../models/MonthlyGrade");
 const { scopeFilter, sameSchool } = require("../utils/tenant");
 const { WORK_MAX, WEEKLY_REFUSED, lumpIn } = require("../utils/lumpMarks");
 const { SCHEMES, schemeForClassroom } = require("../utils/gradebook");
@@ -54,9 +55,17 @@ const WEEK_COLUMNS = [
 // The week sheet's columns for a class's scheme — without those taken off
 // that week (utils/markingSkips.js: تقييم أسبوعي in a week that has none in
 // any school, or a column the school took off for this class and subject).
+// The classic register prints مواظبة وسلوك، تقييم أسبوعي، واجب، كراسة الحصة
+// in that order (utils/gradeRegisterExcel.js), and the sheet copies it.
+const CLASSIC_ORDER = ["attendanceScore", "weeklyEvalScore", "homeworkScore", "classworkScore"];
+
 const weekColumnsFor = (scheme, skipped) => {
   const max = maxScoresFor(scheme);
-  return WEEK_COLUMNS.filter((c) => max[c.key] !== undefined && !skipped.has(c.key)).map((c) => ({
+  const ordered =
+    scheme === "classic"
+      ? CLASSIC_ORDER.map((key) => WEEK_COLUMNS.find((c) => c.key === key))
+      : WEEK_COLUMNS;
+  return ordered.filter((c) => max[c.key] !== undefined && !skipped.has(c.key)).map((c) => ({
     ...c,
     max: max[c.key],
   }));
@@ -214,6 +223,9 @@ exports.getOptions = async (req, res) => {
           to: w.to.toISOString().slice(0, 10),
         })),
         term: termOfDate(today),
+        // The classic register's «اختبار الشهر», for a class with no term
+        // tests: the school year's months begun so far.
+        months: monthsBegunSoFar(today),
       },
     });
   } catch (err) {
@@ -470,6 +482,135 @@ exports.saveTest = async (req, res) => {
       term: which.term,
       testNo: which.testNo,
     });
+
+    return res.status(200).json({
+      success: true,
+      message: list.length === 1 ? "اتحفظت درجة الطالب." : `اتحفظت درجات ${list.length} طالب.`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// «اختبار الشهر» — the classic register's monthly test, out of 15 (Al-Rahma;
+// Mohamed, 2026-12-21: «ضفلي رصد من المنصة ف مدرسة الرحمة زي فيوتشر»).
+// Filed exactly as the teacher's «اختبار الشهر» screen files it
+// (controllers/monthlyGradeController.js): one MonthlyGrade per pupil,
+// subject, calendar month and year.
+const MONTHLY_MAX = 15;
+const SCHOOL_MONTHS = [9, 10, 11, 12, 1, 2, 3, 4, 5];
+const MONTH_NAMES = ["", "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+// September–December in the academic year's first calendar year, January–May
+// in its second ("2026/2027").
+const yearForMonth = (month, academicYear) => {
+  const [yearStart, yearEnd] = String(academicYear || "").split("/").map(Number);
+  return month >= 9 ? yearStart : yearEnd;
+};
+
+// The school year's months that have begun by `today`, newest first like the
+// weeks. In the summer (June–August) every month of the year past is shown.
+function monthsBegunSoFar(today) {
+  const month = today.getUTCMonth() + 1;
+  const sinceSeptember = (m) => (m - 9 + 12) % 12;
+  return SCHOOL_MONTHS.filter((m) => sinceSeptember(m) <= sinceSeptember(month))
+    .map((m) => ({ month: m, label: `اختبار شهر ${MONTH_NAMES[m]}` }))
+    .reverse();
+}
+
+const loadMonthlySheet = async (req, res, source) => {
+  const month = Number(source.month);
+  if (!SCHOOL_MONTHS.includes(month)) {
+    res.status(400).json({ success: false, message: "اختار الشهر." });
+    return null;
+  }
+  const sheet = await loadSheet(req, res, source);
+  if (!sheet) return null;
+  if (SCHEMES[sheet.scheme]?.termTests) {
+    res.status(400).json({ success: false, message: "الفصل ده بيترصد له اختبارات الترم، مش اختبار الشهر." });
+    return null;
+  }
+  const year = yearForMonth(month, sheet.classroom.academicYear);
+  if (!year) {
+    res.status(400).json({ success: false, message: "السنة الدراسية للفصل مش متسجلة." });
+    return null;
+  }
+  return { ...sheet, month, year };
+};
+
+// GET /admin-marks/monthly?classroom&subject&month
+exports.getMonthly = async (req, res) => {
+  try {
+    const sheet = await loadMonthlySheet(req, res, req.query);
+    if (!sheet) return undefined;
+
+    const students = await rosterOf(sheet.classroom, sheet.subject._id);
+    const grades = await MonthlyGrade.find({
+      subject: sheet.subject._id,
+      month: sheet.month,
+      year: sheet.year,
+      student: { $in: students.map((s) => s._id) },
+    }).select("student grade absent withdrawn");
+    const gradeOf = new Map(
+      grades.map((g) => [
+        String(g.student),
+        shownMark(g.grade, isAbsent(g.absent, g.grade), isWithdrawn(g.withdrawn, g.grade)),
+      ]),
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        columns: [{ key: "grade", label: "درجة الاختبار", max: MONTHLY_MAX }],
+        total: null,
+        students: students.map((s) => ({
+          _id: s._id,
+          name: nameOf(s),
+          marks: { grade: gradeOf.has(String(s._id)) ? gradeOf.get(String(s._id)) : null },
+        })),
+      },
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// PUT /admin-marks/monthly — { classroom, subject, month, list: [{ student,
+// marks: { grade: value | "غ" | "م" | null } }] }.
+exports.saveMonthly = async (req, res) => {
+  try {
+    const list = Array.isArray(req.body.list) ? req.body.list : [];
+    if (list.length === 0) return res.status(400).json({ success: false, message: "مفيش درجات اتغيّرت." });
+
+    const sheet = await loadMonthlySheet(req, res, req.body);
+    if (!sheet) return undefined;
+    const onSheet = new Set((await rosterOf(sheet.classroom, sheet.subject._id)).map((s) => String(s._id)));
+    const owner = { classroom: sheet.classroom._id, teacher: sheet.teacher, school: sheet.classroom.school };
+
+    const ops = [];
+    for (const item of list) {
+      const studentId = idOf(item?.student);
+      if (!onSheet.has(studentId)) {
+        return res.status(400).json({ success: false, message: "فيه طالب مش في الفصل ده." });
+      }
+      const mark = markOf(item.marks?.grade, MONTHLY_MAX);
+      if (mark.error) {
+        return res.status(400).json({
+          success: false,
+          message: `درجة الاختبار لازم تكون رقم من 0 لـ ${MONTHLY_MAX}، أو «غ» للغايب، أو «م» للمنقطع.`,
+        });
+      }
+      const at = { student: studentId, subject: sheet.subject._id, month: sheet.month, year: sheet.year };
+      ops.push(
+        mark.value === null
+          ? { deleteOne: { filter: at } }
+          : { updateOne: { filter: at, update: markUpdate("grade", mark, owner), upsert: true } },
+      );
+    }
+    await MonthlyGrade.bulkWrite(ops);
+    // The month's test is recorded here now: marks pupils brought from their
+    // old class for it join it (utils/classMoves.js).
+    await joinWaiting(sheet.classroom._id, "month", { subject: sheet.subject._id, month: sheet.month, year: sheet.year });
 
     return res.status(200).json({
       success: true,
