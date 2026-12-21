@@ -326,7 +326,10 @@ const WEEK_COLUMNS = ["attendanceScore", "homeworkScore", "weeklyEvalScore", "cl
 // «م» (منقطع, utils/absentMark.js) is no mark at all: a week whose every mark
 // is م is left out like a week not recorded, and a column that is م in one
 // week stands as that pupil's column taken off there.
-const monthAverage = (weeks, scheme = null) => {
+//
+// monthTotals gives the weeks' totals so made, before they are averaged, for
+// a caller that rounds the average its own way (utils/termCompilation.js).
+const monthTotals = (weeks, scheme = null) => {
   const recorded = weeks.filter((w) => w && w.total !== null && w.total !== undefined && !w.withdrawnWeek);
   const rules = scheme ? SCHEMES[scheme] : null;
   const keys = rules ? WEEK_COLUMNS.filter((k) => rules.max[k] !== undefined) : ["weeklyEvalScore"];
@@ -359,8 +362,10 @@ const monthAverage = (weeks, scheme = null) => {
     if (!rules || missing === 0) totals.push(total);
     else if (missing < rules.weekTotal) totals.push((total * rules.weekTotal) / (rules.weekTotal - missing));
   }
-  return averageToHalf(totals);
+  return totals;
 };
+
+const monthAverage = (weeks, scheme = null) => averageToHalf(monthTotals(weeks, scheme));
 
 // The weeks a class's subject has something recorded in — the weeks the
 // register lists — among `weekStart` (a list of Sundays, or a range): a mark
@@ -410,6 +415,7 @@ module.exports = {
   computeWeekScores,
   computeMonthScores,
   monthAverage,
+  monthTotals,
   recordedWeeks,
   normalizeDate,
   toWeekStart,

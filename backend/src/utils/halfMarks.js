@@ -23,4 +23,22 @@ const averageToHalf = (values) => {
   return nums.length ? toHalf(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
 };
 
-module.exports = { toHalf, averageToHalf };
+// The school control's rounding (Mohamed, 2026-12-21, from the control
+// officer), used where a mark is kept to one decimal — the term sheets'
+// months and أعمال السنة: the second decimal decides, 1–4 dropped and 5–9
+// lifting the first one:
+//   39.24 → 39.2    39.25 → 39.3    37.74 → 37.7    37.75 → 37.8
+// Taken to six places first, so 39.25 held as 39.2499999… still reads 39.25.
+const toTenth = (n) => {
+  if (n === null || n === undefined || Number.isNaN(n)) return null;
+  return Math.round(Math.round(n * 1e6) / 1e5) / 10;
+};
+
+// The average of the values given, those still missing left out, to one
+// decimal by the control's rule; null when there is none.
+const averageToTenth = (values) => {
+  const nums = values.filter((v) => v !== null && v !== undefined && !Number.isNaN(v));
+  return nums.length ? toTenth(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+};
+
+module.exports = { toHalf, averageToHalf, toTenth, averageToTenth };

@@ -3,22 +3,28 @@ const Subject = require("../models/Subject");
 const Schedule = require("../models/Schedule");
 const Student = require("../models/Student");
 const TermTest = require("../models/TermTest");
-const { computeMonthScores, monthAverage } = require("./weekScores");
+const { computeMonthScores, monthTotals } = require("./weekScores");
+const { averageToTenth } = require("./halfMarks");
 const { weekNumberStart } = require("./schoolMonths");
 const { rosterWhere } = require("./secondLanguage");
 
 // «تجميع درجات الترم» on the weekly40 scheme, as Mohamed set it out on
-// 2026-12-20 for the term-1 marks sheets:
-//   أعمال السنة (40) = the average of the term's weeks, where a week that
-//                      held the month's test counts in nothing, nor does the
-//                      first week or the sixteenth
+// 2026-12-20/21 for the term-1 marks sheets, the way the paper register adds
+// it up:
+//   الشهر (40)       = the average of the month's weeks — the term's sixteen
+//                      weeks four to a month — where a week that held the
+//                      month's test counts in nothing, nor does the first
+//                      week or the sixteenth
+//   أعمال السنة (40) = the average of the months
 //   الاختبارات (30)  = الاختبار الأول (15) + الاختبار الثاني (15)
 //   المجموع (70)     = the two together
-// Unlike the term register (utils/term40.js), which averages the months,
-// this averages the weeks themselves. The averaging is the register's own
-// (weekScores.monthAverage): a column taken off a week is the average of the
-// weeks that had it, a withdrawn (م) week counts nowhere, and the result is a
-// whole mark or a half.
+// These months are the sheet's own, weeks 1–4, 5–8, 9–12, 13–16 — not the
+// app's school months (utils/schoolMonths.js, weeks 2–5, 6–9…). A month's
+// weeks are averaged the register's way (weekScores.monthTotals): a column
+// taken off a week is the average of the month's weeks that had it, and a
+// withdrawn (م) week counts nowhere. Each month, and أعمال السنة, is kept to
+// one decimal by the school control's rule (halfMarks.toTenth: 39.25 → 39.3),
+// not to the half the app uses elsewhere.
 //
 // Each school year: set the weeks here, as FIRST_WEEK_START in schoolMonths.
 const TERM_WEEKS = {
@@ -28,6 +34,14 @@ const TERM_WEEKS = {
     counted: [2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15],
     // Why each shown week outside `counted` is left out.
     off: { 6: "أسبوع اختبار شهر أكتوبر", 12: "أسبوع اختبار شهر نوفمبر", 16: "الأسبوع 16" },
+    // Each month's counted weeks (its weeks 1–4, 5–8, 9–12, 13–16 less the
+    // ones off).
+    months: [
+      { title: "الشهر الأول", weeks: [2, 3, 4] },
+      { title: "الشهر الثاني", weeks: [5, 7, 8] },
+      { title: "الشهر الثالث", weeks: [9, 10, 11] },
+      { title: "الشهر الرابع", weeks: [13, 14, 15] },
+    ],
   },
 };
 
@@ -81,12 +95,36 @@ const testsSum = (tests) => {
   return tests.filter(isNumber).reduce((a, b) => a + b, 0);
 };
 
+// Added to three places, so 39.3 + 25.5 reads 64.8 and not 64.80000000000001
+// (a test can be a quarter, 12.25, so it isn't cut to one decimal).
 const termSum = (work, tests) => {
   if (work === WITHDRAWN && tests === WITHDRAWN) return WITHDRAWN;
   if (!isNumber(work)) return "";
-  if (isNumber(tests)) return work + tests;
+  if (isNumber(tests)) return Math.round((work + tests) * 1000) / 1000;
   if (tests === ABSENT) return work;
   return "";
+};
+
+// One month of one pupil, from their entries of its counted weeks the class
+// has recorded (`entryOf`, by week number): the month's average to one
+// decimal; "" while a week the class has is still empty for the pupil; م when
+// every week is م; null when the class has none of its weeks yet, so the
+// month is left out of أعمال السنة rather than counted as nothing.
+const monthCell = (monthWeeks, entryOf, emptyWeeks) => {
+  if (monthWeeks.some((n) => emptyWeeks.has(n))) return "";
+  const entries = monthWeeks.map((n) => entryOf[n]).filter(Boolean);
+  if (!entries.length) return null;
+  if (entries.every((e) => e.withdrawnWeek)) return WITHDRAWN;
+  return averageToTenth(monthTotals(entries, "weekly40"));
+};
+
+// أعمال السنة: the average of the months as they read, to one decimal; blank
+// while any month is; م when every month is م.
+const termWork = (months) => {
+  if (months.some((m) => m === "")) return "";
+  const nums = months.filter(isNumber);
+  if (nums.length) return averageToTenth(nums);
+  return months.some((m) => m === WITHDRAWN) ? WITHDRAWN : "";
 };
 
 const computeTermCompilation = async (classroomId, term = 1) => {
@@ -138,8 +176,8 @@ const computeTermCompilation = async (classroomId, term = 1) => {
     const cells = {};
     for (const id of ids.map(String)) {
       const byWeek = {};
-      const entries = [];
-      let emptyCounted = false;
+      const entryOf = {};
+      const emptyWeeks = new Set();
       scored.forEach((week, i) => {
         const n = weeks.shown[i];
         if (!week.scores) return;
@@ -150,16 +188,14 @@ const computeTermCompilation = async (classroomId, term = 1) => {
           total: empty ? "" : entry.withdrawnWeek ? WITHDRAWN : entry.total,
         };
         if (!weeks.counted.includes(n)) return;
-        if (empty) emptyCounted = true;
-        else entries.push(entry);
+        if (empty) emptyWeeks.add(n);
+        else entryOf[n] = entry;
       });
-      const live = entries.filter((e) => !e.withdrawnWeek);
-      let work = "";
-      if (entries.length && !live.length) work = WITHDRAWN;
-      else if (!emptyCounted && live.length) work = monthAverage(entries, "weekly40") ?? "";
+      const months = weeks.months.map((m) => monthCell(m.weeks, entryOf, emptyWeeks));
+      const work = termWork(months);
       const tests = [1, 2].map((n) => testCell(testDocs.find((t) => String(t.student) === id && t.testNo === n)));
       const testTotal = testsSum(tests);
-      cells[id] = { weeks: byWeek, tests, work, testTotal, sum: termSum(work, testTotal) };
+      cells[id] = { weeks: byWeek, months, tests, work, testTotal, sum: termSum(work, testTotal) };
     }
     subjects.push({
       row,
@@ -210,13 +246,17 @@ const summaryTable = (data) => {
   return [header, ...rows];
 };
 
-// One subject's weeks: each shown week's columns and total, then the tests.
+// One subject's weeks: each shown week's columns and total, then the months
+// and their average (أعمال السنة), then the tests, their sum and the total —
+// the paper register's order.
 const subjectTable = (data, row) => {
   const s = data.subjects.find((x) => x.row === row);
   if (!s) return null;
+  const blank = (v) => (v === null || v === undefined ? "" : v);
   const header = ["م", "الطالب"];
   for (const n of data.weeks.shown) header.push(`${n} تقييم`, `${n} واجب`, `${n} مواظبة`, `${n} المجموع`);
-  header.push("اختبار 1", "اختبار 2");
+  header.push(...data.weeks.months.map((m) => m.title), "المتوسط");
+  header.push("اختبار 1", "اختبار 2", "مجموع الاختبارين", "المجموع");
   const rows = data.pupils
     .filter((p) => s.cells[p.id])
     .map((p, i) => {
@@ -226,7 +266,8 @@ const subjectTable = (data, row) => {
         const w = c.weeks[n];
         out.push(...(w ? [...w.cols, w.total] : ["", "", "", ""]));
       }
-      out.push(...c.tests.map((t) => (t === null ? "" : t)));
+      out.push(...c.months.map(blank), c.work);
+      out.push(...c.tests.map(blank), c.testTotal, c.sum);
       return out;
     });
   return [header, ...rows];
