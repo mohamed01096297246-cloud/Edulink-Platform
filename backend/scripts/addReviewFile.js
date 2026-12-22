@@ -1,7 +1,8 @@
 // Puts a revision file in «ملفات المراجعة» on the واجباتي page of every
 // student in the grades named (models/ReviewFile.js). The file itself goes
 // in frontend/public/booklets and is pushed first, so the link already works:
-// this checks it before writing. Run again with the same title, it updates
+// this checks it before writing. A YouTube video/playlist link is accepted as
+// it is (the app gives it a watch button). Run again with the same title, it updates
 // that file in place instead of adding a second.
 //
 //   node scripts/addReviewFile.js <school name part> <grade name part> <subject name | -> "<title>" <https url> ["<note>"] [--dry] [--hide]
@@ -21,9 +22,20 @@ const ReviewFile = require("../src/models/ReviewFile");
     process.exit(1);
   }
 
-  const served = await fetch(url, { method: "HEAD" });
+  // A YouTube video or playlist is a page, not a file: the app shows it with
+  // a watch button (mobile ReviewFiles.jsx). Anything else must be the file.
+  const video = /^https:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)\//i.test(url);
+  const served = await fetch(url, { method: video ? "GET" : "HEAD" });
   const type = served.headers.get("content-type") || "";
-  if (!served.ok || /text\/html/.test(type)) throw new Error(`the link doesn't serve the file yet: ${served.status} ${type}`);
+  if (!served.ok || (!video && /text\/html/.test(type))) throw new Error(`the link doesn't serve the file yet: ${served.status} ${type}`);
+  if (video) {
+    const listId = new URL(url).searchParams.get("list");
+    if (listId) {
+      const oembed = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/playlist?list=${listId}`)}`);
+      if (!oembed.ok) throw new Error(`YouTube doesn't know this playlist (private or deleted?): ${oembed.status}`);
+      console.log("playlist:", (await oembed.json()).title);
+    }
+  }
 
   await mongoose.connect(process.env.MONGO_URI);
   console.log("database:", mongoose.connection.host, mongoose.connection.name);
