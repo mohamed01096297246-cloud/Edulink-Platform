@@ -1,0 +1,1210 @@
+{
+  "title": "امتحان تدريبي على آخر الترم (١ من ٣) - لغة فرنسية - الصف الثاني الإعدادي",
+  "subjectName": "لغة فرنسية",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "كل أسئلة تقييمات الوزارة الأسبوعية من الأسبوع الأول إلى الرابع عشر (المراجعة والوحدات الثلاث الأولى)، محلولة ومقسّمة على ٣ امتحانات بترتيب أسئلة امتحان آخر الترم",
+  "source": "Every question of the ministry's weekly French assessments 2026/2027 for 2nd prep (weeks 1–14: Tâche de classe, Devoir hebdomadaire, Évaluation hebdomadaire), split over three papers in the sections of the end-of-term exam spec (I. Compréhension, II. Vocabulaire, III. Grammaire, IV. Conjugaison, V. Complète; plus the sheets' Mets en ordre). Ministry choices kept in its order; where the ministry asks the pupil to write, the choices are ours. Bank: bank_fr2.py (04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027\\مصادر_المولد). Mohamed, 2026-12-23. Paper 1 of 3: weeks [1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14], sheets W6E, W9E, W12E, W2H, W5H, W11H, W14H, W1E, W2H, W4H, W6K, W11K, W5H, W9K, W12K, W14H, W3H, W4H, W5K, W9H, W13H, W2E, W7K, W14K.",
+  "passages": [
+    {
+      "key": "w06e-1",
+      "kind": "reading",
+      "title": "Omar au magasin de vêtements",
+      "text": "Omar est au magasin de vêtements. C'est la rentrée de l'école. Il veut acheter son uniforme : une chemise verte, taille 30 et un pantalon noir. Il veut un survêtement jaune pour faire du sport avec ses collègues. Omar est content."
+    },
+    {
+      "key": "w09e-2",
+      "kind": "reading",
+      "title": "Salma",
+      "text": "Salma et sa famille habitent dans un appartement au deuxième étage. L'appartement a quatre pièces : un salon, deux chambres et une cuisine. Le salon est grand. La cuisine est petite. Le matin, Salma prend son petit déjeuner dans la cuisine."
+    },
+    {
+      "key": "w12e-3",
+      "kind": "reading",
+      "title": "Hoda",
+      "text": "Je m'appelle Hoda. J'habite au Caire avec ma famille. Chaque matin, je prends le bus pour aller à l'école. Le week-end, je vais à Alexandrie avec mon frère Omar et ma sœur Leila pour visiter mes grands-parents. Nous prenons le train parce qu'il est moins cher. À Alexandrie, j'aime faire une promenade en bateau avec mes cousines sur la mer."
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w06e-1",
+      "points": 1,
+      "text": "Est-ce que Omar est au magasin de vêtements ?",
+      "choices": [
+        "Oui, Omar est au magasin de vêtements.",
+        "Non, Omar n'est pas au magasin de vêtements.",
+        "Non, Omar est à l'école.",
+        "Oui, Omar est à la maison."
+      ],
+      "answer": 0,
+      "explanation": "Dans le texte : « Omar est au magasin de vêtements. »",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w06e-1",
+      "points": 1,
+      "text": "Est-ce que Omar veut acheter un pantalon jaune ?",
+      "choices": [
+        "Oui, il veut acheter un pantalon jaune.",
+        "Non, il veut acheter un pantalon vert.",
+        "Non, il veut acheter un pantalon noir.",
+        "Oui, il veut acheter un pantalon blanc."
+      ],
+      "answer": 2,
+      "explanation": "Dans le texte : « un pantalon noir ». Le jaune, c'est le survêtement.",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w06e-1",
+      "points": 1,
+      "text": "Qu'est-ce que Omar veut acheter pour faire du sport ?",
+      "choices": [
+        "Il veut acheter une chemise verte.",
+        "Il veut acheter un pantalon noir.",
+        "Il veut acheter un manteau.",
+        "Il veut acheter un survêtement jaune."
+      ],
+      "answer": 3,
+      "explanation": "Dans le texte : « Il veut un survêtement jaune pour faire du sport ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w06e-1",
+      "points": 1,
+      "text": "Quelle est la taille de la chemise de Omar ?",
+      "choices": [
+        "La taille de la chemise est 13.",
+        "La taille de la chemise est 30.",
+        "La taille de la chemise est 20.",
+        "La taille de la chemise est 40."
+      ],
+      "answer": 1,
+      "explanation": "Dans le texte : « une chemise verte, taille 30 ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w09e-2",
+      "points": 1,
+      "text": "Est-ce que l'appartement est au deuxième étage ?",
+      "choices": [
+        "Non, il est au premier étage.",
+        "Non, il est au troisième étage.",
+        "Oui, il est au quatrième étage.",
+        "Oui, il est au deuxième étage."
+      ],
+      "answer": 3,
+      "explanation": "Dans le texte : « un appartement au deuxième étage ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w09e-2",
+      "points": 1,
+      "text": "Est-ce que l'appartement a quatre chambres ?",
+      "choices": [
+        "Non, il a deux chambres.",
+        "Oui, il a quatre chambres.",
+        "Non, il a trois chambres.",
+        "Oui, il a une chambre."
+      ],
+      "answer": 0,
+      "explanation": "Quatre pièces (أربع غرف) : un salon, deux chambres et une cuisine.",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w09e-2",
+      "points": 1,
+      "text": "Comment est la cuisine ?",
+      "choices": [
+        "Elle est grande.",
+        "Elle est au deuxième étage.",
+        "Elle est petite.",
+        "Elle est dans le salon."
+      ],
+      "answer": 2,
+      "explanation": "Dans le texte : « La cuisine est petite. »",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w09e-2",
+      "points": 1,
+      "text": "Quand est-ce que Salma prend son petit déjeuner ?",
+      "choices": [
+        "Le soir.",
+        "L'après-midi.",
+        "À midi.",
+        "Le matin."
+      ],
+      "answer": 3,
+      "explanation": "Quand ? (متى؟) → « Le matin, Salma prend son petit déjeuner ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w12e-3",
+      "points": 1,
+      "text": "Est-ce que Hoda habite à Alexandrie ?",
+      "choices": [
+        "Oui, elle habite à Alexandrie.",
+        "Non, elle habite au Caire.",
+        "Non, elle habite à Louxor.",
+        "Oui, elle habite avec ses cousines."
+      ],
+      "answer": 1,
+      "explanation": "Dans le texte : « J'habite au Caire avec ma famille. »",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w12e-3",
+      "points": 1,
+      "text": "Est-ce que Hoda prend le bus pour aller à l'école ?",
+      "choices": [
+        "Non, elle prend le train.",
+        "Non, elle va à l'école à pied.",
+        "Oui, elle prend le bus pour aller à l'école.",
+        "Non, elle prend le bateau."
+      ],
+      "answer": 2,
+      "explanation": "Dans le texte : « je prends le bus pour aller à l'école ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w12e-3",
+      "points": 1,
+      "text": "Avec qui Hoda aime faire une promenade ?",
+      "choices": [
+        "Avec ses grands-parents.",
+        "Avec ses cousines.",
+        "Avec son frère Omar.",
+        "Avec ses amis de l'école."
+      ],
+      "answer": 1,
+      "explanation": "Avec qui ? (مع مَن؟) → « avec mes cousines ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "I. Compréhension écrite",
+      "passage": "w12e-3",
+      "points": 1,
+      "text": "Quand Hoda visite-t-elle ses grands-parents ?",
+      "choices": [
+        "Chaque matin.",
+        "Le soir.",
+        "En été.",
+        "Le week-end."
+      ],
+      "answer": 3,
+      "explanation": "Dans le texte : « Le week-end, je vais à Alexandrie … pour visiter mes grands-parents ».",
+      "lesson": "Comprendre un texte"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02h-1.jpg",
+      "points": 1,
+      "text": "Image 1 : relie l'image au bon mot.",
+      "choices": [
+        "pantalon",
+        "casquette",
+        "manteau",
+        "cravate"
+      ],
+      "answer": 1,
+      "explanation": "C'est une casquette (كاب).",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02h-2.jpg",
+      "points": 1,
+      "text": "Image 2 : relie l'image au bon mot.",
+      "choices": [
+        "pantalon",
+        "casquette",
+        "manteau",
+        "cravate"
+      ],
+      "answer": 3,
+      "explanation": "C'est une cravate (كرافتة).",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02h-3.jpg",
+      "points": 1,
+      "text": "Image 3 : relie l'image au bon mot.",
+      "choices": [
+        "pantalon",
+        "casquette",
+        "manteau",
+        "cravate"
+      ],
+      "answer": 0,
+      "explanation": "C'est un pantalon (بنطلون).",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02h-4.jpg",
+      "points": 1,
+      "text": "Image 4 : relie l'image au bon mot.",
+      "choices": [
+        "pantalon",
+        "casquette",
+        "manteau",
+        "cravate"
+      ],
+      "answer": 2,
+      "explanation": "C'est un manteau (بالطو).",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05h-magasin.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je voudrais un pantalon .......",
+      "choices": [
+        "noire",
+        "blanc",
+        "noir",
+        "gris"
+      ],
+      "answer": 2,
+      "explanation": "Le pantalon est noir. pantalon est masculin → noir.",
+      "lesson": "Les couleurs : masculin, féminin, pluriel"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05h-magasin.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je voudrais une chemise .......",
+      "choices": [
+        "blanche",
+        "blanc",
+        "noire",
+        "grise"
+      ],
+      "answer": 0,
+      "explanation": "La chemise est blanche (blanc → blanche au féminin).",
+      "lesson": "Les couleurs : masculin, féminin, pluriel"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05h-magasin.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je voudrais une veste .......",
+      "choices": [
+        "gris",
+        "blanche",
+        "noire",
+        "grise"
+      ],
+      "answer": 3,
+      "explanation": "La veste est grise (gris → grise au féminin).",
+      "lesson": "Les couleurs : masculin, féminin, pluriel"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05h-magasin.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je voudrais des chaussures ...... pour aller au travail.",
+      "choices": [
+        "marrons",
+        "marron",
+        "grises",
+        "blanches"
+      ],
+      "answer": 1,
+      "explanation": "Les chaussures sont marron. marron ne change pas : des chaussures marron.",
+      "lesson": "Les couleurs : masculin, féminin, pluriel"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "points": 1,
+      "text": "Même bagage linguistique : Est – Ouest – ......",
+      "choices": [
+        "Nord – Sud",
+        "Bus – Train",
+        "Salon – Cuisine",
+        "Jupe – Pull"
+      ],
+      "answer": 0,
+      "explanation": "Les points cardinaux (الاتجاهات الأربعة) : nord, sud, est, ouest.",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "points": 1,
+      "text": "Même bagage linguistique : Paris – Assiout – ......",
+      "choices": [
+        "Avion – Bateau",
+        "Lit – Table",
+        "Louxor – Alexandrie",
+        "Rouge – Noir"
+      ],
+      "answer": 2,
+      "explanation": "Des villes (مدن) : Louxor, Alexandrie, Assouan…",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "points": 1,
+      "text": "Même bagage linguistique : Ouest – Sud – ......",
+      "choices": [
+        "Taxi – Métro",
+        "Cuisine – Chambre",
+        "Robe – Chemise",
+        "Nord – Est"
+      ],
+      "answer": 3,
+      "explanation": "Les points cardinaux : nord, sud, est, ouest.",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "points": 1,
+      "text": "Même bagage linguistique : Minieh – Assiout – ......",
+      "choices": [
+        "Sohag – Assouan",
+        "Avion – Train",
+        "Balcon – Terrasse",
+        "Pull – Short"
+      ],
+      "answer": 0,
+      "explanation": "Des villes d'Égypte (مدن مصرية) : Sohag, Assouan, Louxor…",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "II. Vocabulaire",
+      "points": 1,
+      "text": "Même bagage linguistique : Avion – autocar – ......",
+      "choices": [
+        "Est – Ouest",
+        "Table – Chaise",
+        "Bateau – Vélo",
+        "Rouge – Bleu"
+      ],
+      "answer": 2,
+      "explanation": "Les moyens de transport : bateau, vélo, bus…",
+      "lesson": "Les moyens de transport"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Leila ...... au Caire.",
+      "choices": [
+        "habites",
+        "habite",
+        "habitez"
+      ],
+      "answer": 1,
+      "explanation": "Leila = elle → habite.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Mon frère ...... 15 ans.",
+      "choices": [
+        "a",
+        "ai",
+        "as"
+      ],
+      "answer": 0,
+      "explanation": "L'âge se dit avec avoir : il a 15 ans.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Lili ...... un chemisier blanc.",
+      "choices": [
+        "achètes",
+        "achète",
+        "achetez"
+      ],
+      "answer": 1,
+      "explanation": "Lili = elle → achète (avec è).",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "C'est ...... jupe.",
+      "choices": [
+        "un",
+        "une",
+        "des"
+      ],
+      "answer": 1,
+      "explanation": "jupe est féminin → une jupe.",
+      "lesson": "Les articles : un, une, des"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... avez des baskets ?",
+      "choices": [
+        "Nous",
+        "Vous",
+        "Ils"
+      ],
+      "answer": 1,
+      "explanation": "avoir : vous avez.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... jupe est noire.",
+      "choices": [
+        "Mon",
+        "Ma",
+        "Mes"
+      ],
+      "answer": 1,
+      "explanation": "jupe est féminin singulier → Ma.",
+      "lesson": "Les possessifs : mon, ma, mes – son, sa, ses"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... uniforme est propre.",
+      "choices": [
+        "Son",
+        "Sa",
+        "Ses"
+      ],
+      "answer": 0,
+      "explanation": "uniforme est masculin → Son.",
+      "lesson": "Les possessifs : mon, ma, mes – son, sa, ses"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... aime le blanc.",
+      "choices": [
+        "Vous",
+        "Tu",
+        "Il"
+      ],
+      "answer": 2,
+      "explanation": "aime (sans s) → il. tu aimes, vous aimez.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... vêtements achètes-tu ?",
+      "choices": [
+        "Quel",
+        "Quelles",
+        "Quels"
+      ],
+      "answer": 2,
+      "explanation": "vêtements est masculin pluriel → Quels.",
+      "lesson": "L'interrogation : Quel, Quelle, Quels, Quelles"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "J'achète ...... animal.",
+      "choices": [
+        "ce",
+        "cet",
+        "cette"
+      ],
+      "answer": 1,
+      "explanation": "animal est masculin et commence par une voyelle → cet.",
+      "lesson": "Les démonstratifs : ce, cet, cette, ces"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Nous mettons ...... short.",
+      "choices": [
+        "un",
+        "une",
+        "des"
+      ],
+      "answer": 0,
+      "explanation": "short est masculin singulier → un short.",
+      "lesson": "Les articles : un, une, des"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "...... pull vous prenez ?",
+      "choices": [
+        "Quel",
+        "Quels",
+        "Quelle"
+      ],
+      "answer": 0,
+      "explanation": "pull est masculin singulier → Quel.",
+      "lesson": "L'interrogation : Quel, Quelle, Quels, Quelles"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "J'habite ...... Paris, la capitale de la France.",
+      "choices": [
+        "à",
+        "au",
+        "aux"
+      ],
+      "answer": 0,
+      "explanation": "à + une ville : à Paris.",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Le musée du Louvre est ...... de la Seine.",
+      "choices": [
+        "sous",
+        "à côté",
+        "sur"
+      ],
+      "answer": 1,
+      "explanation": "à côté de la Seine (بجوار النهر).",
+      "lesson": "Les prépositions : sur, sous, dans, devant, à côté de"
+    },
+    {
+      "type": "mcq",
+      "section": "III. Grammaire : choisis la bonne réponse",
+      "points": 1,
+      "text": "Nous habitons ...... Assouan, au sud de l'Égypte.",
+      "choices": [
+        "à côté",
+        "sur",
+        "à"
+      ],
+      "answer": 2,
+      "explanation": "à + une ville : à Assouan.",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Je ...... toujours un blouson. (porter)",
+      "choices": [
+        "portes",
+        "portons",
+        "portez",
+        "porte"
+      ],
+      "answer": 3,
+      "explanation": "je → porte.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Ma mère ...... ces accessoires, pour la fête. (acheter)",
+      "choices": [
+        "achètes",
+        "achète",
+        "achetez",
+        "achètent"
+      ],
+      "answer": 1,
+      "explanation": "Ma mère = elle → achète (avec è).",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Au collège, tu ...... l'uniforme noir. (mettre)",
+      "choices": [
+        "mets",
+        "met",
+        "mettez",
+        "mettons"
+      ],
+      "answer": 0,
+      "explanation": "mettre : tu mets (avec s), il met.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Marie ...... au Caire. (habiter)",
+      "choices": [
+        "habite",
+        "habites",
+        "habitez",
+        "habitent"
+      ],
+      "answer": 0,
+      "explanation": "Marie = elle → habite.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Je ...... italienne. (être)",
+      "choices": [
+        "es",
+        "est",
+        "suis",
+        "sommes"
+      ],
+      "answer": 2,
+      "explanation": "être : je suis.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Tu ...... une étagère dans le salon ? (avoir)",
+      "choices": [
+        "a",
+        "ai",
+        "avez",
+        "as"
+      ],
+      "answer": 3,
+      "explanation": "avoir : tu as.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Mes amis ...... le bus pour aller au club. (prendre)",
+      "choices": [
+        "prend",
+        "prennent",
+        "prenons",
+        "prenez"
+      ],
+      "answer": 1,
+      "explanation": "Mes amis = ils → prennent.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Nous ...... au parc. (aller)",
+      "choices": [
+        "allez",
+        "allons",
+        "vont",
+        "vais"
+      ],
+      "answer": 1,
+      "explanation": "aller : nous allons.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "J'...... à Paris. (habiter)",
+      "choices": [
+        "habites",
+        "habitons",
+        "habitez",
+        "habite"
+      ],
+      "answer": 3,
+      "explanation": "j' → habite.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Tu ...... un garçon. (être)",
+      "choices": [
+        "est",
+        "suis",
+        "êtes",
+        "es"
+      ],
+      "answer": 3,
+      "explanation": "être : tu es.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Elle ...... à Siwah. (habiter)",
+      "choices": [
+        "habites",
+        "habite",
+        "habitez",
+        "habitent"
+      ],
+      "answer": 1,
+      "explanation": "elle → habite.",
+      "lesson": "Les verbes en -er : porter, aimer, acheter, préférer, habiter"
+    },
+    {
+      "type": "mcq",
+      "section": "IV. Conjugaison",
+      "points": 1,
+      "text": "Vous ...... la carte d'Égypte. (avoir)",
+      "choices": [
+        "avez",
+        "avons",
+        "ont",
+        "as"
+      ],
+      "answer": 0,
+      "explanation": "avoir : vous avez.",
+      "lesson": "Être, avoir, mettre, prendre, aller"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Au magasin de vêtements, j'achète .......",
+      "choices": [
+        "une chemise et un pantalon",
+        "un lit et une table",
+        "un ballon et un vélo",
+        "des livres et des stylos"
+      ],
+      "answer": 0,
+      "explanation": "Au magasin de vêtements (محل الملابس), on achète des vêtements.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Pour faire du sport, je porte .......",
+      "choices": [
+        "une cravate et une chemise",
+        "une robe de soirée",
+        "un survêtement et des baskets",
+        "un manteau et un pyjama"
+      ],
+      "answer": 2,
+      "explanation": "Pour faire du sport : un survêtement, un short, des baskets.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05k-valise.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je pars à Hurghada, je prends .......",
+      "choices": [
+        "un manteau et une écharpe",
+        "une cravate et un costume",
+        "un short de bain et des lunettes de soleil",
+        "un pull et des bottes"
+      ],
+      "answer": 2,
+      "explanation": "Sur l'image : une robe, un short de bain, une chemise, un short en jean, un chapeau, des lunettes de soleil, des baskets, des chaussettes. À Hurghada : la mer et le soleil (البحر والشمس).",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05k-valise.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je pars chez ma grand-mère, je prends .......",
+      "choices": [
+        "un manteau et des bottes",
+        "une robe et des baskets",
+        "une cravate et un costume",
+        "un pyjama et des gants"
+      ],
+      "answer": 1,
+      "explanation": "Sur l'image : une robe, un short de bain, une chemise, un short en jean, un chapeau, des lunettes de soleil, des baskets, des chaussettes. Le manteau, la cravate, le pyjama ne sont pas sur l'image.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05k-valise.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je pars à Paris, je prends .......",
+      "choices": [
+        "un costume et une cravate",
+        "un pull et une écharpe",
+        "un manteau et des gants",
+        "une chemise et des chaussettes"
+      ],
+      "answer": 3,
+      "explanation": "Sur l'image : une robe, un short de bain, une chemise, un short en jean, un chapeau, des lunettes de soleil, des baskets, des chaussettes. Le costume, le pull, le manteau ne sont pas sur l'image.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05k-valise.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Je pars au Caire, je prends .......",
+      "choices": [
+        "un chapeau et un short en jean",
+        "une écharpe et des gants",
+        "un manteau et un pull",
+        "un uniforme et une cravate"
+      ],
+      "answer": 0,
+      "explanation": "Sur l'image : une robe, un short de bain, une chemise, un short en jean, un chapeau, des lunettes de soleil, des baskets, des chaussettes. Au Caire, il fait chaud : un chapeau, un short.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w05k-valise.jpg",
+      "points": 1,
+      "text": "Regarde l'image : Dans ma valise, je prends .......",
+      "choices": [
+        "un lit, une table et une chaise",
+        "un bus, un train et un avion",
+        "une robe, un chapeau et des lunettes de soleil",
+        "un manteau, une écharpe et des bottes"
+      ],
+      "answer": 2,
+      "explanation": "Sur l'image : une robe, un short de bain, une chemise, un short en jean, un chapeau, des lunettes de soleil, des baskets, des chaussettes. Dans la valise (الشنطة) : des vêtements de l'image.",
+      "lesson": "Les vêtements et les accessoires"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Sur mon bureau, il y a .......",
+      "choices": [
+        "un lit et une armoire",
+        "une douche",
+        "des livres et des stylos",
+        "un canapé et un fauteuil"
+      ],
+      "answer": 2,
+      "explanation": "Sur le bureau (المكتب) : des livres, des stylos, un ordinateur.",
+      "lesson": "La maison : les pièces et les meubles"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "La chambre est .......",
+      "choices": [
+        "grand",
+        "grande",
+        "grands",
+        "grandes"
+      ],
+      "answer": 1,
+      "explanation": "chambre est féminin singulier → grande.",
+      "lesson": "Les adjectifs : grand, grande – petit, petite"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "L'après-midi, .......",
+      "choices": [
+        "je prends mon petit déjeuner",
+        "je dis « Bonjour » au réveil",
+        "je joue au football avec mes amis",
+        "je dors toute la journée"
+      ],
+      "answer": 2,
+      "explanation": "L'après-midi (بعد الظهر) : je joue, je fais mes devoirs.",
+      "lesson": "Les moyens de transport"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Dans ma ville, il y a .......",
+      "choices": [
+        "un musée et un grand parc",
+        "un lit et une armoire",
+        "une douche",
+        "un tapis et une lampe"
+      ],
+      "answer": 0,
+      "explanation": "Dans une ville : des musées, des parcs, des magasins.",
+      "lesson": "Les villes et les points cardinaux"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Pour aller à Alexandrie, .......",
+      "choices": [
+        "je prends une douche",
+        "je prends l'ascenseur",
+        "je prends mon petit déjeuner",
+        "je prends le train"
+      ],
+      "answer": 3,
+      "explanation": "Pour aller dans une ville : le train, le bus, la voiture.",
+      "lesson": "Les moyens de transport"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Je vais au collège .......",
+      "choices": [
+        "à bus",
+        "en bus",
+        "au bus",
+        "dans bus"
+      ],
+      "answer": 1,
+      "explanation": "en + un moyen de transport : en bus, en voiture, en métro ; à pied, à vélo.",
+      "lesson": "Les moyens de transport"
+    },
+    {
+      "type": "mcq",
+      "section": "V. Complète les phrases",
+      "points": 1,
+      "text": "Elle prend le vélo pour .......",
+      "choices": [
+        "aller à Paris",
+        "aller au parc",
+        "traverser la mer",
+        "aller à New York"
+      ],
+      "answer": 1,
+      "explanation": "Le vélo, c'est pour aller près : au parc, au club.",
+      "lesson": "Les moyens de transport"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (un jean – porte – Je – pour sortir.)",
+      "choices": [
+        "Je porte un jean pour sortir.",
+        "Je un jean porte pour sortir.",
+        "Porte je un jean pour sortir.",
+        "Pour sortir un jean je porte."
+      ],
+      "answer": 0,
+      "explanation": "Je + porte + un jean + pour sortir.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (un pull – noir. – Il – met)",
+      "choices": [
+        "Il un pull met noir.",
+        "Il met un pull noir.",
+        "Il met noir un pull.",
+        "Met il un pull noir."
+      ],
+      "answer": 1,
+      "explanation": "La couleur vient après le nom : un pull noir.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (achète – une robe. – Elle)",
+      "choices": [
+        "Elle une robe achète.",
+        "Achète elle une robe.",
+        "Elle achète une robe.",
+        "Une robe elle achète."
+      ],
+      "answer": 2,
+      "explanation": "Elle + achète + une robe.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (bleu. – Je – le – préfère)",
+      "choices": [
+        "Je le bleu préfère.",
+        "Je préfère le bleu.",
+        "Bleu je préfère le.",
+        "Préfère je le bleu."
+      ],
+      "answer": 1,
+      "explanation": "Je + préfère + le bleu.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (une porte – à l'entrée. – Il y a)",
+      "choices": [
+        "Il y a une porte à l'entrée.",
+        "Une porte il y a à l'entrée.",
+        "À l'entrée une porte il y a.",
+        "Une porte à l'entrée il y a."
+      ],
+      "answer": 0,
+      "explanation": "Il y a + une porte + à l'entrée.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (Les toilettes – la maison. – dans – sont)",
+      "choices": [
+        "Les toilettes dans sont la maison.",
+        "Dans la maison les toilettes sont.",
+        "Les toilettes sont dans la maison.",
+        "Sont les toilettes dans la maison."
+      ],
+      "answer": 2,
+      "explanation": "Les toilettes + sont + dans la maison.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (blancs. – Les escaliers – sont)",
+      "choices": [
+        "Les escaliers sont blancs.",
+        "Les escaliers blancs sont.",
+        "Sont les escaliers blancs.",
+        "Blancs les escaliers sont."
+      ],
+      "answer": 0,
+      "explanation": "Les escaliers + sont + blancs.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (est – bleue. – La chaise-longue)",
+      "choices": [
+        "La chaise-longue bleue est.",
+        "Est la chaise-longue bleue.",
+        "Bleue la chaise-longue est.",
+        "La chaise-longue est bleue."
+      ],
+      "answer": 3,
+      "explanation": "La chaise-longue + est + bleue.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (un poster. – il y a – Dans ma chambre,)",
+      "choices": [
+        "Dans ma chambre, un poster il y a.",
+        "Dans ma chambre, il y a un poster.",
+        "Un poster dans ma chambre, il y a.",
+        "Un poster il y a dans ma chambre."
+      ],
+      "answer": 1,
+      "explanation": "Dans ma chambre, + il y a + un poster.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (à Assiout, – Pour aller – prend – le train. – Il)",
+      "choices": [
+        "Pour aller il prend à Assiout, le train.",
+        "Il prend pour aller à Assiout, le train.",
+        "Pour aller à Assiout, il prend le train.",
+        "Pour aller à Assiout, le train il prend."
+      ],
+      "answer": 2,
+      "explanation": "Pour aller à Assiout, + il prend + le train.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (suis – à Paris. – Je)",
+      "choices": [
+        "Je suis à Paris.",
+        "Je à Paris suis.",
+        "Suis je à Paris.",
+        "À Paris suis je."
+      ],
+      "answer": 0,
+      "explanation": "Je + suis + à Paris.",
+      "lesson": "Mettre les mots en ordre"
+    },
+    {
+      "type": "mcq",
+      "section": "VI. Mets les mots en ordre",
+      "points": 1,
+      "text": "Mets les mots en ordre : (est – Alexandrie – du Caire. – au nord)",
+      "choices": [
+        "Alexandrie au nord est du Caire.",
+        "Alexandrie est au nord du Caire.",
+        "Alexandrie est du Caire au nord.",
+        "Est Alexandrie au nord du Caire."
+      ],
+      "answer": 1,
+      "explanation": "Alexandrie + est + au nord du Caire.",
+      "lesson": "Mettre les mots en ordre"
+    }
+  ]
+}
