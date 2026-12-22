@@ -4,7 +4,7 @@
   "direction": "ltr",
   "paper": true,
   "scope": "كل أسئلة تقييمات الوزارة الأسبوعية من الأسبوع الأول إلى الرابع عشر (المراجعة والوحدات الثلاث الأولى)، محلولة ومقسّمة على ٣ امتحانات بترتيب أسئلة امتحان آخر الترم",
-  "source": "Every question of the ministry's weekly French assessments 2026/2027 for 2nd prep (weeks 1–14: Tâche de classe, Devoir hebdomadaire, Évaluation hebdomadaire), split over three papers in the sections of the end-of-term exam spec (I. Compréhension, II. Vocabulaire, III. Grammaire, IV. Conjugaison, V. Complète; plus the sheets' Mets en ordre). Ministry choices kept in its order; where the ministry asks the pupil to write, the choices are ours. Bank: bank_fr2.py (04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027\\مصادر_المولد). Mohamed, 2026-12-23. Paper 3 of 3: weeks [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13], sheets W8E, W10E, W13E, W2E, W6H, W9H, W13K, W1H, W3H, W4K, W4E, W10H, W2K, W10K, W13K, W1E, W3E, W4E, W5E, W7H, W11K, W1H, W3K, W4H, W9K.",
+  "source": "Every question of the ministry's weekly French assessments 2026/2027 for 2nd prep (weeks 1–14: Tâche de classe, Devoir hebdomadaire, Évaluation hebdomadaire), split over three papers in the sections of the end-of-term exam spec (I-1 Compréhension, I-2 bagage linguistique, II-A grammaire QCM, II-B conjugaison, III phrases à compléter; plus the sheets' Mets en ordre). Ministry choices kept in its order; where the ministry asks the pupil to write, the choices are ours. Bank: bank_fr2.py (04_الاختبارات_التدريبية\\امتحانات_آخر_الترم_الأول_2027\\مصادر_المولد). Mohamed, 2026-12-23. Paper 3 of 3: weeks [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13], sheets W8E, W10E, W13E, W2E, W6H, W9H, W13K, W1H, W3H, W4K, W4E, W10H, W2K, W10K, W13K, W1E, W3E, W4E, W5E, W7H, W11K, W1H, W3K, W4H, W9K.",
   "passages": [
     {
       "key": "w08e-1",
@@ -28,7 +28,7 @@
   "questions": [
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w08e-1",
       "points": 1,
       "text": "Est-ce que Rachida habite à Paris ?",
@@ -44,7 +44,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w08e-1",
       "points": 1,
       "text": "Est-ce que sa chambre est petite ?",
@@ -60,7 +60,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w08e-1",
       "points": 1,
       "text": "Qu'est-ce qu'il y a sur le bureau ?",
@@ -76,7 +76,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w08e-1",
       "points": 1,
       "text": "Où est l'armoire ?",
@@ -92,7 +92,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w10e-2",
       "points": 1,
       "text": "Est-ce que Karim habite au Caire ?",
@@ -108,7 +108,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w10e-2",
       "points": 1,
       "text": "Est-ce que les amis jouent au football le soir ?",
@@ -124,7 +124,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w10e-2",
       "points": 1,
       "text": "Où est-ce que les amis jouent au football ?",
@@ -140,7 +140,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w10e-2",
       "points": 1,
       "text": "Quand est-ce que les amis étudient les maths ?",
@@ -156,7 +156,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w13e-3",
       "points": 1,
       "text": "Est-ce que Paul peut prendre le bus au Caire ?",
@@ -172,7 +172,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w13e-3",
       "points": 1,
       "text": "Est-ce que les temples sont à Alexandrie ?",
@@ -188,7 +188,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w13e-3",
       "points": 1,
       "text": "Quelles villes peut-on visiter en Égypte ?",
@@ -204,7 +204,7 @@
     },
     {
       "type": "mcq",
-      "section": "I. Compréhension écrite",
+      "section": "I-1. Compréhension écrite",
       "passage": "w13e-3",
       "points": 1,
       "text": "Qu'est-ce que Paul peut voir à Alexandrie ?",
@@ -220,7 +220,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02e-1.jpg",
       "points": 1,
       "text": "Image 1 : écris le mot sous l'image.",
@@ -236,7 +236,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02e-2.jpg",
       "points": 1,
       "text": "Image 2 : écris le mot sous l'image.",
@@ -252,7 +252,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02e-3.jpg",
       "points": 1,
       "text": "Image 3 : écris le mot sous l'image.",
@@ -268,7 +268,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w02e-4.jpg",
       "points": 1,
       "text": "Image 4 : écris le mot sous l'image.",
@@ -284,7 +284,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Pull – Chemisier – ......",
       "choices": [
@@ -299,7 +299,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Jaune – Noir – ......",
       "choices": [
@@ -314,7 +314,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Lit – Armoire – ......",
       "choices": [
@@ -329,7 +329,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Chambre – Cuisine – ......",
       "choices": [
@@ -344,7 +344,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Tapis – Lampe – ......",
       "choices": [
@@ -359,7 +359,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Paris – Caire – ......",
       "choices": [
@@ -374,7 +374,7 @@
     },
     {
       "type": "mcq",
-      "section": "II. Vocabulaire",
+      "section": "I-2. Vocabulaire : le même bagage linguistique",
       "points": 1,
       "text": "Même bagage linguistique : Bus – Avion – ......",
       "choices": [
@@ -389,7 +389,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Je prends des photos. Je suis .......",
       "choices": [
@@ -403,7 +403,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Omar est né à Paris. Il est .......",
       "choices": [
@@ -417,7 +417,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Mon père est professeur. Il travaille à .......",
       "choices": [
@@ -431,7 +431,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "...... chemisier coûte 120 L.E.",
       "choices": [
@@ -445,7 +445,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "...... livres veux-tu ?",
       "choices": [
@@ -459,7 +459,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Elle porte ...... baskets pour faire du sport.",
       "choices": [
@@ -473,7 +473,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Aujourd'hui, il fait beau : je mets ...... tee-shirt.",
       "choices": [
@@ -487,7 +487,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Pour aller au travail, Ali porte ...... cravate.",
       "choices": [
@@ -501,7 +501,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Elle a un uniforme bleu. ...... uniforme est long.",
       "choices": [
@@ -515,7 +515,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "J'ai une robe jaune. ...... robe est très courte.",
       "choices": [
@@ -529,7 +529,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Omar a des chaussures noires. ...... chaussures sont neuves.",
       "choices": [
@@ -543,7 +543,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Je suis assise ...... une chaise.",
       "choices": [
@@ -557,7 +557,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "...... est ta maison ?",
       "choices": [
@@ -571,7 +571,7 @@
     },
     {
       "type": "mcq",
-      "section": "III. Grammaire : choisis la bonne réponse",
+      "section": "II-A. Grammaire : choisis la bonne réponse",
       "points": 1,
       "text": "Le jardin est .......",
       "choices": [
@@ -585,7 +585,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Ali ...... le survêtement noir. (adorer)",
       "choices": [
@@ -600,7 +600,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Vous ...... ce chemisier. (détester)",
       "choices": [
@@ -615,7 +615,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Nous ...... une casquette. (acheter)",
       "choices": [
@@ -630,7 +630,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Ma sœur ...... le blanc. (aimer)",
       "choices": [
@@ -645,7 +645,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Elle ...... à Alexandrie. (habiter)",
       "choices": [
@@ -660,7 +660,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "J'...... un abat-jour sur le bureau. (avoir)",
       "choices": [
@@ -675,7 +675,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Ma maison ...... très grande. (être)",
       "choices": [
@@ -690,7 +690,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Elle ...... l'autocar. (prendre)",
       "choices": [
@@ -705,7 +705,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Je ...... à l'école à vélo. (aller)",
       "choices": [
@@ -720,7 +720,7 @@
     },
     {
       "type": "mcq",
-      "section": "IV. Conjugaison",
+      "section": "II-B. Conjugaison",
       "points": 1,
       "text": "Vous ...... à New York ? (habiter)",
       "choices": [
@@ -735,7 +735,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Dans la classe, il y a .......",
       "choices": [
@@ -750,7 +750,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Pour aller au collège, il porte .......",
       "choices": [
@@ -765,7 +765,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "image": "https://edulink-app-ac5cd.ondigitalocean.app/quiz-assets/french/fr2-w04e-isabelle.jpg",
       "points": 1,
       "text": "Regarde l'image : Je m'appelle Isabelle. J'ai 12 ans. Au collège, je porte un .......",
@@ -781,7 +781,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Au magasin de vêtements, il y a .......",
       "choices": [
@@ -796,7 +796,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "J'aime .......",
       "choices": [
@@ -811,7 +811,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Je regarde la télévision dans .......",
       "choices": [
@@ -826,7 +826,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "J'aime dormir dans ma .......",
       "choices": [
@@ -841,7 +841,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Dans une maison, il y a des .......",
       "choices": [
@@ -856,7 +856,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Gizeh se trouve .......",
       "choices": [
@@ -871,7 +871,7 @@
     },
     {
       "type": "mcq",
-      "section": "V. Complète les phrases",
+      "section": "III. Expression : complète les phrases",
       "points": 1,
       "text": "Suez est .......",
       "choices": [
@@ -886,7 +886,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (les – J'aime – sciences.)",
       "choices": [
@@ -901,7 +901,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (un – frère. – Rami – a)",
       "choices": [
@@ -916,7 +916,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (une robe – Ma fille – met – jaune.)",
       "choices": [
@@ -931,7 +931,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (et l'accessoire – dans la valise. – Les vêtements – sont)",
       "choices": [
@@ -946,7 +946,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (porte – elle – une jupe – .)",
       "choices": [
@@ -961,7 +961,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (porte – elle – un pantalon – .)",
       "choices": [
@@ -976,7 +976,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (Il – porte – un sweat – .)",
       "choices": [
@@ -991,7 +991,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (un pantalon – Il – porte – .)",
       "choices": [
@@ -1006,7 +1006,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (est – la cuisine. – Ma chambre – devant)",
       "choices": [
@@ -1021,7 +1021,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (une – maison. – petite – C'est)",
       "choices": [
@@ -1036,7 +1036,7 @@
     },
     {
       "type": "mcq",
-      "section": "VI. Mets les mots en ordre",
+      "section": "Évaluations : mets les mots en ordre",
       "points": 1,
       "text": "Mets les mots en ordre : (J' – un poster – sur – le lit. – ai)",
       "choices": [
