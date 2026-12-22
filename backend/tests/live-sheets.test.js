@@ -104,6 +104,68 @@ test("a month and أعمال السنة are kept to one decimal by the control's
   expect(row.slice(2, 5)).toEqual(["14.9", "25", "39.9"]);
 });
 
+test("the subjects outside the total follow the five: each test, أعمال السنة as typed, and the 70", async () => {
+  // Mohamed, 2026-12-22: «خلي ملفات الاكسيل تشمل المواد دي».
+  const s = await f.school({ gradebook: { preparatory: "weekly40" }, features: { adminMarks: true } });
+  const g = await f.grade(s, { stage: "preparatory" });
+  const c = await f.classroom(g);
+  const arabic = await f.subject(s, [g], { name: "لغة عربية" });
+  const art = await f.subject(s, [g], { name: "تربية فنية", lumpMarks: true });
+  const religion = await f.subject(s, [g], { name: "دين", lumpMarks: true });
+  const french = await f.subject(s, [g], { name: "لغة فرنسية", lumpMarks: true });
+  const german = await f.subject(s, [g], { name: "لغة ألمانية", lumpMarks: true });
+  const teacher = await f.user("teacher", s, { subjects: [arabic, art, religion, french, german].map((x) => x._id), teachingGrades: [g._id] });
+  const lesson = (subject, period, extra = {}) =>
+    Schedule.create({ school: s._id, classroom: c._id, subject: subject._id, teacher: teacher._id, day: "sun", period, startTime: "08:00", endTime: "08:45", ...extra });
+  await lesson(arabic, 1);
+  await lesson(art, 2);
+  await lesson(religion, 3);
+  await lesson(french, 4, { secondLanguage: true });
+  await lesson(german, 5, { secondLanguage: true });
+  const { student: amal } = await f.student(c, { firstName: "أمل", gender: "female", secondLanguage: french._id });
+  const { student: basem } = await f.student(c, { firstName: "باسم", secondLanguage: german._id });
+  const admin = await f.signIn(await f.user("admin", s));
+  const save = async (subject, list) => {
+    const res = await admin.put("/api/admin-marks/term", { classroom: String(c._id), subject: String(subject._id), term: 1, list });
+    expect(res.status).toBe(200);
+  };
+  await save(religion, [
+    { student: String(amal._id), marks: { test1: 12, test2: 13.5, work: 38 } },
+    { student: String(basem._id), marks: { test1: "غ", test2: "غ", work: "غ" } },
+  ]);
+  await save(french, [{ student: String(amal._id), marks: { test1: 14, test2: 15, work: 39.9 } }]);
+  await save(german, [{ student: String(basem._id), marks: { test1: 10, test2: "غ", work: 40 } }]);
+  const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });
+
+  // The files built before keep their columns: «summary» is still the five.
+  const [oldHeader] = csvRows((await get(c._id, "summary", key)).text);
+  expect(oldHeader).toHaveLength(5);
+
+  // The control's order (الدين، the languages, then التربية الفنية), each
+  // أعمال / اختبارات / المجموع; French and German only for their own pupils.
+  const [header, rowA, rowB] = csvRows((await get(c._id, "summary-all", key)).text);
+  expect(header.slice(5).filter((_, i) => i % 3 === 0)).toEqual([
+    "التربية الدينية أعمال", "اللغة الفرنسية أعمال", "اللغة الألمانية أعمال", "التربية الفنية أعمال",
+  ]);
+  expect(rowA.slice(5)).toEqual(["38", "25.5", "63.5", "39.9", "29", "68.9", "", "", "", "", "", ""]);
+  expect(rowB.slice(5)).toEqual(["غ", "غ", "غ", "", "", "", "40", "10", "50", "", "", ""]);
+
+  // Their own sheet: each test, the two together, أعمال السنة, the total.
+  const outside = csvRows((await get(c._id, "outside", key)).text);
+  expect(outside[0].slice(2, 7)).toEqual([
+    "التربية الدينية اختبار 1", "التربية الدينية اختبار 2", "التربية الدينية مجموع الاختبارين",
+    "التربية الدينية أعمال السنة", "التربية الدينية المجموع",
+  ]);
+  expect(outside[1].slice(2)).toEqual(["12", "13.5", "25.5", "38", "63.5", "14", "15", "29", "39.9", "68.9", "", "", "", "", "", "", "", "", "", ""]);
+  expect(outside[2].slice(2, 17)).toEqual(["غ", "غ", "غ", "غ", "غ", "", "", "", "", "", "10", "غ", "10", "40", "50"]);
+
+  const status = Object.fromEntries(csvRows((await get(c._id, "status", key)).text).slice(1).map((r) => [r[0], r[1]]));
+  expect(status["التربية الدينية"]).toBe("كاملة");
+  expect(status["اللغة الفرنسية"]).toBe("كاملة");
+  expect(status["اللغة الألمانية"]).toBe("كاملة");
+  expect(status["التربية الفنية"]).toBe("ناقص الاختبارين وأعمال السنة");
+});
+
 test("a key opens its own class only, until it is revoked", async () => {
   const { c, other } = await setUp();
   const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });

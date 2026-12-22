@@ -4,6 +4,7 @@ const {
   computeTermCompilation,
   summaryTable,
   subjectTable,
+  outsideTable,
   statusTable,
   toCsv,
 } = require("../utils/termCompilation");
@@ -29,7 +30,8 @@ const compilationOf = (classroomId) => {
 };
 
 // GET /api/live-sheets/term-compilation/:classroomId/:part?key=…
-//   part: summary | status | subject-0 … subject-4
+//   part: summary | summary-all (with the subjects outside the total) |
+//   status | subject-0 … subject-4 | outside (the subjects outside the total)
 // CSV for the class's live term-1 marks sheet (utils/termCompilation.js).
 // The key is the file's own (models/LiveSheetKey.js) and opens its class only.
 router.get("/term-compilation/:classroomId/:part", async (req, res) => {
@@ -42,7 +44,9 @@ router.get("/term-compilation/:classroomId/:part", async (req, res) => {
     if (!data) return res.status(404).type("text/plain").send("الفصل ده مش موجود.");
     let table = null;
     if (part === "summary") table = summaryTable(data);
+    else if (part === "summary-all") table = summaryTable(data, { outside: true });
     else if (part === "status") table = statusTable(data);
+    else if (part === "outside") table = outsideTable(data);
     else if (/^subject-[0-4]$/.test(part)) table = subjectTable(data, Number(part.slice(8)));
     if (!table) return res.status(404).type("text/plain").send("الجدول ده مش موجود.");
     res.setHeader("Cache-Control", "no-store");

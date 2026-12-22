@@ -3,6 +3,7 @@ const Subject = require("../models/Subject");
 const Schedule = require("../models/Schedule");
 const Student = require("../models/Student");
 const TermTest = require("../models/TermTest");
+const TermWork = require("../models/TermWork");
 const { computeMonthScores, monthTotals } = require("./weekScores");
 const { averageToTenth } = require("./halfMarks");
 const { weekNumberStart } = require("./schoolMonths");
@@ -55,6 +56,20 @@ const SUBJECTS = [
   { names: ["Science", "علوم"], title: "العلوم" },
 ];
 
+// The subjects outside the total (Subject.lumpMarks, «رصد مجمّع»), after the
+// ones in it, on Mohamed's 2026-12-22 «خلي ملفات الاكسيل تشمل المواد دي».
+// They have no weeks: أعمال السنة /40 is typed once for the term (TermWork)
+// and with the two tests makes the 70, as on the admin «رصد الدرجات» sheet.
+// Any other «رصد مجمّع» subject follows these under its own name.
+const OUTSIDE_SUBJECTS = [
+  { names: ["دين"], title: "التربية الدينية" },
+  { names: ["لغة فرنسية"], title: "اللغة الفرنسية" },
+  { names: ["لغة ألمانية"], title: "اللغة الألمانية" },
+  { names: ["ICT"], title: "ICT" },
+  { names: ["حاسب الي"], title: "الحاسب الآلي" },
+  { names: ["تربية فنية"], title: "التربية الفنية" },
+];
+
 const COLUMNS = ["weeklyEvalScore", "homeworkScore", "attendanceScore"];
 const ABSENT = "غ";
 const WITHDRAWN = "م";
@@ -105,6 +120,17 @@ const termSum = (work, tests) => {
   return "";
 };
 
+// A subject outside the total: أعمال السنة + the two tests. Blank while
+// either is; غ counts 0 (and غ in both reads غ); م counts nowhere.
+const outsideSum = (work, tests) => {
+  if (work === "" || tests === "") return "";
+  if (work === WITHDRAWN && tests === WITHDRAWN) return WITHDRAWN;
+  if (work === ABSENT && tests === ABSENT) return ABSENT;
+  const parts = [work, tests].filter(isNumber);
+  if (!parts.length) return ABSENT;
+  return Math.round(parts.reduce((a, b) => a + b, 0) * 1000) / 1000;
+};
+
 // One month of one pupil, from their entries of its counted weeks the class
 // has recorded (`entryOf`, by week number): the month's average to one
 // decimal; "" while a week the class has is still empty for the pupil; م when
@@ -134,7 +160,7 @@ const computeTermCompilation = async (classroomId, term = 1) => {
   if (!classroom) return null;
 
   const scheduled = await Schedule.find({ classroom: classroom._id }).distinct("subject");
-  const subjectDocs = await Subject.find({ _id: { $in: scheduled } }).select("name").lean();
+  const subjectDocs = await Subject.find({ _id: { $in: scheduled } }).select("name lumpMarks").lean();
   const pupils = await Student.find({ classroom: classroom._id, active: true })
     .select("firstName lastName")
     .lean();
@@ -210,12 +236,69 @@ const computeTermCompilation = async (classroomId, term = 1) => {
     });
   }
 
+  // The subjects outside the total: each pupil's two tests and the term's
+  // أعمال السنة, as typed. French and German list only their own pupils
+  // (utils/secondLanguage.js), like every other sheet.
+  const outsideDocs = subjectDocs
+    .filter((s) => s.lumpMarks)
+    .map((doc) => {
+      const at = OUTSIDE_SUBJECTS.findIndex((o) => o.names.includes(doc.name));
+      return {
+        doc,
+        order: at === -1 ? OUTSIDE_SUBJECTS.length : at,
+        title: at === -1 ? doc.name : OUTSIDE_SUBJECTS[at].title,
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "ar"));
+  const year = classroom.academicYear ? { academicYear: classroom.academicYear } : {};
+  const outside = [];
+  for (const [row, { doc, title }] of outsideDocs.entries()) {
+    // eslint-disable-next-line no-await-in-loop -- a handful of subjects.
+    const roster = await Student.find({
+      classroom: classroom._id,
+      active: true,
+      // eslint-disable-next-line no-await-in-loop
+      ...(await rosterWhere(classroom._id, doc._id)),
+    })
+      .select("_id")
+      .lean();
+    const ids = roster.map((p) => p._id);
+    const where = { student: { $in: ids }, subject: doc._id, term, ...year };
+    // eslint-disable-next-line no-await-in-loop
+    const [testDocs, workDocs] = await Promise.all([TermTest.find(where).lean(), TermWork.find(where).lean()]);
+
+    const half = ids.length / 2;
+    const missingTests = [1, 2].filter((n) => testDocs.filter((t) => t.testNo === n).length < half);
+    const missingWork = workDocs.length < half;
+    const cells = {};
+    for (const id of ids.map(String)) {
+      const tests = [1, 2].map((n) => testCell(testDocs.find((t) => String(t.student) === id && t.testNo === n)));
+      const testTotal = testsSum(tests);
+      const w = testCell(workDocs.find((d) => String(d.student) === id));
+      const work = w === null ? "" : w;
+      cells[id] = { tests, testTotal, work, sum: outsideSum(work, testTotal) };
+    }
+    outside.push({
+      row,
+      id: String(doc._id),
+      name: doc.name,
+      title,
+      complete: missingTests.length === 0 && !missingWork,
+      missingWeeks: [],
+      missingTests,
+      missingWork,
+      lastWeek: null,
+      cells,
+    });
+  }
+
   return {
     classroom: { id: String(classroom._id), name: classroom.name, grade: classroom.grade?.name || "" },
     term,
     weeks,
     pupils: named,
     subjects,
+    outside,
   };
 };
 
@@ -225,21 +308,49 @@ const stateLabel = (subject) => {
   const parts = [];
   const w = subject.missingWeeks;
   if (w.length) parts.push(`${w.length === 1 ? "ناقص أسبوع" : "ناقص أسابيع"} ${w.join("، ")}`);
-  if (subject.missingTests.length) parts.push(`ناقص ${subject.missingTests.map((n) => `اختبار ${n}`).join(" و")}`);
+  const t = subject.missingTests;
+  // A subject outside the total with nothing in it yet reads as one line.
+  if (subject.missingWork && t.length === 2) return "ناقص الاختبارين وأعمال السنة";
+  if (t.length) parts.push(`ناقص ${t.map((n) => `اختبار ${n}`).join(" و")}`);
+  if (subject.missingWork) parts.push("ناقص أعمال السنة");
   return parts.join(" — ");
 };
 
+const outsideOf = (data) => data.outside || [];
+
 // ---- the sheets' tables: one header row, then a row a pupil ----
 
-// التجميع: per subject أعمال / الاختبارات / المجموع.
-const summaryTable = (data) => {
+// التجميع: per subject أعمال / الاختبارات / المجموع — the subjects in the
+// total, then (with `outside`) the ones outside it. The files built before
+// 2026-12-22 ask without it, so their columns stay where their headers are.
+const summaryTable = (data, { outside = false } = {}) => {
+  const all = [...data.subjects, ...(outside ? outsideOf(data) : [])];
   const header = ["م", "الطالب"];
-  for (const s of data.subjects) header.push(`${s.title} أعمال`, `${s.title} اختبارات`, `${s.title} المجموع`);
+  for (const s of all) header.push(`${s.title} أعمال`, `${s.title} اختبارات`, `${s.title} المجموع`);
   const rows = data.pupils.map((p, i) => {
     const row = [i + 1, p.name];
-    for (const s of data.subjects) {
+    for (const s of all) {
       const c = s.cells[p.id];
       row.push(...(c ? [c.work, c.testTotal, c.sum] : ["", "", ""]));
+    }
+    return row;
+  });
+  return [header, ...rows];
+};
+
+// مواد خارج المجموع: per subject each test, their sum, أعمال السنة and the
+// total; a pupil the subject doesn't list (the other second language) blank.
+const outsideTable = (data) => {
+  const header = ["م", "الطالب"];
+  for (const s of outsideOf(data)) {
+    header.push(`${s.title} اختبار 1`, `${s.title} اختبار 2`, `${s.title} مجموع الاختبارين`, `${s.title} أعمال السنة`, `${s.title} المجموع`);
+  }
+  const blank = (v) => (v === null || v === undefined ? "" : v);
+  const rows = data.pupils.map((p, i) => {
+    const row = [i + 1, p.name];
+    for (const s of outsideOf(data)) {
+      const c = s.cells[p.id];
+      row.push(...(c ? [...c.tests.map(blank), c.testTotal, c.work, c.sum] : ["", "", "", "", ""]));
     }
     return row;
   });
@@ -276,7 +387,7 @@ const subjectTable = (data, row) => {
 // حالة الرصد: a row a subject.
 const statusTable = (data) => [
   ["المادة", "الحالة", "آخر أسبوع مرصود"],
-  ...data.subjects.map((s) => [s.title, stateLabel(s), s.lastWeek ?? ""]),
+  ...[...data.subjects, ...outsideOf(data)].map((s) => [s.title, stateLabel(s), s.lastWeek ?? ""]),
 ];
 
 const csvCell = (v) => {
@@ -291,9 +402,11 @@ const toCsv = (table) => `\ufeff${table.map((r) => r.map(csvCell).join(",")).joi
 module.exports = {
   TERM_WEEKS,
   SUBJECTS,
+  OUTSIDE_SUBJECTS,
   computeTermCompilation,
   summaryTable,
   subjectTable,
+  outsideTable,
   statusTable,
   stateLabel,
   toCsv,
