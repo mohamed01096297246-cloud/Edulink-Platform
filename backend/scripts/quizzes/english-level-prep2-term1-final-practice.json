@@ -1,0 +1,700 @@
+{
+  "title": "امتحان تدريبي على آخر الترم - لغة إنجليزية (مستوى رفيع) - الصف الثاني الإعدادي",
+  "subjectName": "English",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "الوحدتان الأولى والثانية والقصة - تحت إشراف مس أمنية كامل، معلّمة المادة. هذا تدريب على أفكار امتحان آخر الترم: كل الأسئلة هنا اختيار لأن التطبيق يصحّحها وحده، أما في الامتحان الحقيقي فتكتب إجابات أسئلة كثيرة بنفسك، وفوق كل سؤال ملحوظة بشكله الحقيقي",
+  "source": "End-of-term practice exam (Mohamed, 2026-12-25: one «بوصلة» booklet and one electronic exam; all prep 2; teacher مس أمنية كامل). Content: the school's booklet, Unit 1 Lives people live and Unit 2 Science and Technology with their grammar, and the novel David Copperfield, chapters 1-2, from the teacher's own PDF. Shape: the ministry specification 2026/2027 for language schools, English, prep 2, in its order and marks: listening 4×1, choose 9×1 (5 vocabulary + 4 structure), correct form 4×1, reading 2 MCQ×1 + 4×2, dialogue 4×1.5, writing 7×1 (a model profile with 7 blanks), the novel 2 MCQ×2 + 4 questions×1.5 = 50. The 120-word essay itself stays on paper. 2026-12-26: every part shows how it comes in the real exam (the prep 1 supervisor's note: the pupils must not think the real exam is all choices).",
+  "passages": [
+    {
+      "key": "listen",
+      "kind": "listening",
+      "title": "Listening: Youssef's role model",
+      "text": "ملحوظة: في الامتحان الحقيقي تقرأ المعلّمة هذا النص عليك ولا تراه مكتوبًا، ثم تكتب أنت إجابات الأسئلة الأربعة بنفسك\nHello, I'm Youssef, and I'm in the second year of prep school. My role model is my cousin, Adam. He is a computer scientist, and he works for a big company in Cairo. Adam is clever, patient and very hardworking. When he was young, he wasn't good at maths, but he studied hard every day. Now he designs websites and apps for hospitals. At the weekend, he volunteers at a charity and teaches children how to use computers. I want to be like him one day."
+    },
+    {
+      "key": "n_choose",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "هذا السؤال في الامتحان الحقيقي اختيار من متعدد مثل هنا تمامًا"
+    },
+    {
+      "key": "n_form",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "في الامتحان الحقيقي لا توجد اختيارات، بل تكتب أنت الكلمة التي بين القوسين بالشكل الصحيح"
+    },
+    {
+      "key": "read",
+      "kind": "reading",
+      "title": "Reading: A young inventor",
+      "text": "ملحوظة: في الامتحان الحقيقي أول سؤالين فقط اختيار من متعدد، ثم أربعة أسئلة تكتب إجابتها بنفسك من القطعة، وتضع خطًّا تحت الإجابة في القطعة\nSalma Hany is a student at a language school in Cairo. Her grandfather is blind, and when she was eleven, she saw him fall in the street. After that day, she decided to help him. With her science teacher, Salma started working on a smart walking stick. It uses GPS to tell blind people where they are, and it makes a sound when there is something in front of them. Salma did many experiments, and the first stick didn't work. \"I was disappointed,\" she says, \"but my teacher told me that every inventor fails before succeeding.\" Salma never gave up. Last year, her invention won a prize at a national science fair, and a company has already offered to make it. Now her grandfather walks to the mosque alone every day. Salma's ambition is to study computer science and invent more things that help people."
+    },
+    {
+      "key": "dialogue",
+      "kind": "reading",
+      "title": "Dialogue: A science project",
+      "text": "ملحوظة: في الامتحان الحقيقي لا توجد اختيارات، بل تكتب أنت الجملة الناقصة بنفسك\nReem meets her friend Hoda at school.\nReem: Hi, Hoda. You look tired. (1) ......................................?\nHoda: I was working on my science project until midnight.\nReem: What's your project about?\nHoda: (2) ......................................\nReem: That sounds interesting! (3) ......................................?\nHoda: Yes, I've already finished it. I'm giving it to the teacher tomorrow.\nReem: Why don't we go to the science museum on Friday?\nHoda: (4) ......................................"
+    },
+    {
+      "key": "write",
+      "kind": "reading",
+      "title": "Writing: A person I admire",
+      "text": "ملحوظة: في الامتحان الحقيقي تختار موضوعًا من اثنين وتكتبه بنفسك في نحو ١٢٠ كلمة، وله ٧ درجات. وهنا تكمل موضوعًا نموذجيًّا لتتعلم منه الكلمات والروابط\nMy role model is my aunt, Dr Mona. She is a scientist, and she (1) ...... in a big laboratory in Cairo. My aunt is clever, patient and very (2) ......, and she never gives up. When she was a child, she (3) ...... science very much, and she did a lot of experiments at home. Now she studies the water of the Nile. She has (4) ...... finished a new project, and it helps poor villages to get clean water. She uses the internet a lot, and she finds information quickly with a search (5) ....... My aunt is always busy at work. (6) ......, she always finds time for her family and her friends. I admire her (7) ...... she uses science to help other people, and I want to be a scientist like her one day."
+    },
+    {
+      "key": "novel_a",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "هذا الجزء في الامتحان الحقيقي اختيار من متعدد مثل هنا: سؤالان، لكل سؤال درجتان"
+    },
+    {
+      "key": "novel_b",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "في الامتحان الحقيقي تكتب إجابة هذه الأسئلة الأربعة بنفسك، ولا توجد اختيارات"
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "Who is Youssef's role model?",
+      "choices": [
+        "His brother, Adam.",
+        "His maths teacher.",
+        "His cousin, Adam.",
+        "His father."
+      ],
+      "answer": 2,
+      "explanation": "Youssef says: \"My role model is my cousin, Adam.\"",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "What does Adam do?",
+      "choices": [
+        "He is a computer scientist.",
+        "He is a doctor in a hospital.",
+        "He is a maths teacher.",
+        "He runs a charity."
+      ],
+      "answer": 0,
+      "explanation": "\"He is a computer scientist, and he works for a big company.\" He makes apps for hospitals, and he only volunteers at a charity.",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "What was Adam like at maths when he was young?",
+      "choices": [
+        "He was a genius at maths.",
+        "He hated maths and never studied it.",
+        "He was the best student in his class.",
+        "He wasn't good at it, but he studied hard."
+      ],
+      "answer": 3,
+      "explanation": "\"When he was young, he wasn't good at maths, but he studied hard every day.\"",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "What does Adam do at the weekend?",
+      "choices": [
+        "He designs websites for hospitals.",
+        "He teaches children how to use computers at a charity.",
+        "He studies maths with Youssef.",
+        "He works for a big company in Cairo."
+      ],
+      "answer": 1,
+      "explanation": "\"At the weekend, he volunteers at a charity and teaches children how to use computers.\" Designing websites is his job on work days.",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Sara is very ......; she talks to everyone at parties and makes new friends easily.",
+      "choices": [
+        "shy",
+        "outgoing",
+        "selfish",
+        "lazy"
+      ],
+      "answer": 1,
+      "explanation": "outgoing (اجتماعي) = friendly and happy to meet people. A shy person doesn't like talking to new people.",
+      "lesson": "Unit 1 vocabulary: Lives people live"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "My uncle is ...... about football. He watches every match.",
+      "choices": [
+        "interested",
+        "keen",
+        "good",
+        "passionate"
+      ],
+      "answer": 3,
+      "explanation": "Look at the preposition: passionate about (شغوف بـ). We say interested in, keen on and good at.",
+      "lesson": "Unit 1 vocabulary: Lives people live"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "A ...... studies the way people think and behave.",
+      "choices": [
+        "psychologist",
+        "astronomer",
+        "linguist",
+        "mathematician"
+      ],
+      "answer": 0,
+      "explanation": "psychology (علم النفس) is the study of the mind and behaviour, and the scientist is a psychologist. An astronomer studies the stars, and a linguist studies languages.",
+      "lesson": "Unit 2 vocabulary: Science and Technology"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Don't tell anyone your ......; it keeps your account safe.",
+      "choices": [
+        "website",
+        "search engine",
+        "password",
+        "theory"
+      ],
+      "answer": 2,
+      "explanation": "A password (كلمة السر) is secret, and it keeps your account safe. You use a search engine to find information.",
+      "lesson": "Unit 2 vocabulary: Science and Technology"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Global warming has a bad ...... on our planet.",
+      "choices": [
+        "affect",
+        "evidence",
+        "analysis",
+        "effect"
+      ],
+      "answer": 3,
+      "explanation": "After a bad we need a noun: effect (تأثير). affect is a verb: Global warming affects our planet.",
+      "lesson": "Unit 2 vocabulary: Science and Technology"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Look! The children ...... in the garden now.",
+      "choices": [
+        "play",
+        "plays",
+        "are playing",
+        "played"
+      ],
+      "answer": 2,
+      "explanation": "Look! and now show the present continuous: am / is / are + verb-ing. The children are playing.",
+      "lesson": "Present continuous"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "While I ...... TV, the lights went out.",
+      "choices": [
+        "was watching",
+        "watched",
+        "am watching",
+        "watch"
+      ],
+      "answer": 0,
+      "explanation": "While + past continuous for the long action, and past simple for the short one: While I was watching TV, the lights went out.",
+      "lesson": "Past continuous: when, while, during"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "I have ...... finished my homework. I finished it a minute ago.",
+      "choices": [
+        "yet",
+        "just",
+        "ever",
+        "since"
+      ],
+      "answer": 1,
+      "explanation": "just = a very short time ago, and it comes between have and the past participle. yet is for negatives and questions.",
+      "lesson": "Present perfect: just, already, ever, yet"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "The film was ...... boring that I fell asleep.",
+      "choices": [
+        "such",
+        "such a",
+        "so",
+        "very"
+      ],
+      "answer": 2,
+      "explanation": "An adjective alone (boring) comes after so: so boring that. such comes before a / an or a noun: such a boring film.",
+      "lesson": "so and such"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: My father usually (go) to work by car.",
+      "choices": [
+        "go",
+        "goes",
+        "going",
+        "is going"
+      ],
+      "answer": 1,
+      "explanation": "usually shows the present simple, and with he / she / it we add s or es: go → goes.",
+      "lesson": "Present simple and adverbs of frequency"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: We (visit) the Egyptian Museum last Friday.",
+      "choices": [
+        "visit",
+        "have visited",
+        "are visiting",
+        "visited"
+      ],
+      "answer": 3,
+      "explanation": "last Friday is a finished time in the past, so we use the past simple: visited. (Not the present perfect with last.)",
+      "lesson": "Past simple"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: I hope (become) a doctor one day.",
+      "choices": [
+        "to become",
+        "becoming",
+        "become",
+        "became"
+      ],
+      "answer": 0,
+      "explanation": "hope is one of the verbs that take to + verb: I hope to become a doctor.",
+      "lesson": "to + verb or verb-ing"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: Have you ever (ride) a camel?",
+      "choices": [
+        "rode",
+        "ride",
+        "ridden",
+        "riding"
+      ],
+      "answer": 2,
+      "explanation": "Have you ever needs the past participle: ride → rode → ridden.",
+      "lesson": "Present perfect: just, already, ever, yet"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 1,
+      "text": "The best title for the text is ......",
+      "choices": [
+        "A Young Inventor Helps Her Grandfather",
+        "A Trip to the Science Museum",
+        "How to Use GPS",
+        "My Favourite School Subject"
+      ],
+      "answer": 0,
+      "explanation": "The text is about Salma, her invention and her grandfather, so the title must be about all of them.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 1,
+      "text": "The word \"it\" in \"a company has already offered to make it\" refers to ......",
+      "choices": [
+        "the prize",
+        "Salma's walking stick",
+        "the science fair",
+        "the mosque"
+      ],
+      "answer": 1,
+      "explanation": "A company offered to make Salma's invention: the smart walking stick. You can't make a prize or a fair.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "Why did Salma decide to help her grandfather?",
+      "choices": [
+        "Because her teacher asked her to.",
+        "Because she wanted to win a prize.",
+        "Because he couldn't use a computer.",
+        "Because she saw him fall in the street."
+      ],
+      "answer": 3,
+      "explanation": "\"When she was eleven, she saw him fall in the street. After that day, she decided to help him.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "What does the smart walking stick do?",
+      "choices": [
+        "It reads books aloud to blind people and helps them to study.",
+        "It calls the doctor when blind people fall in the street.",
+        "It tells blind people where they are and makes a sound when something is in front of them.",
+        "It takes blind people to the mosque and back home every day."
+      ],
+      "answer": 2,
+      "explanation": "\"It uses GPS to tell blind people where they are, and it makes a sound when there is something in front of them.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "How did Salma feel when the first stick didn't work?",
+      "choices": [
+        "She was happy and stopped working on it.",
+        "She was angry with her teacher.",
+        "She was disappointed, but she never gave up.",
+        "She was surprised, so she started a new project."
+      ],
+      "answer": 2,
+      "explanation": "\"I was disappointed,\" she says, and then: \"Salma never gave up.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "What is Salma's ambition?",
+      "choices": [
+        "To study computer science and invent more things that help people.",
+        "To become a science teacher in her school.",
+        "To work for the company that makes her stick.",
+        "To win a prize at every science fair."
+      ],
+      "answer": 0,
+      "explanation": "\"Salma's ambition is to study computer science and invent more things that help people.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (1): Reem asks Hoda a question.",
+      "choices": [
+        "What are you doing now?",
+        "Where do you work?",
+        "What do you usually do after school?",
+        "What were you doing last night?"
+      ],
+      "answer": 3,
+      "explanation": "Hoda answers in the past continuous (I was working ... until midnight), so Reem asks in the past continuous: What were you doing last night?",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (2): Hoda answers Reem's question.",
+      "choices": [
+        "It's on Friday at the museum.",
+        "It's about global warming and its effects on the sea.",
+        "Yes, I'm good at science.",
+        "I made it with my brother."
+      ],
+      "answer": 1,
+      "explanation": "Reem asks What's your project about? so Hoda tells her the topic of the project.",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (3): Reem asks Hoda a question.",
+      "choices": [
+        "When did you start it?",
+        "Have you finished it yet?",
+        "Do you like science?",
+        "Who is your science teacher?"
+      ],
+      "answer": 1,
+      "explanation": "Hoda answers Yes, I've already finished it, so the question is in the present perfect, with yet at the end.",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (4): Hoda answers Reem's suggestion.",
+      "choices": [
+        "Congratulations!",
+        "Yes, please. Some tea.",
+        "I was at home.",
+        "That's a good idea!"
+      ],
+      "answer": 3,
+      "explanation": "Why don't we ...? is a suggestion, so we answer: That's a good idea! (or say sorry: I'm sorry, I can't.)",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (1) of the text: She is a scientist, and she ...... in a big laboratory in Cairo.",
+      "choices": [
+        "works",
+        "work",
+        "working",
+        "is work"
+      ],
+      "answer": 0,
+      "explanation": "She = he, she or it, and this is a fact about her life, so the present simple takes s: she works.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (2) of the text: My aunt is clever, patient and very ......, and she never gives up.",
+      "choices": [
+        "lazy",
+        "selfish",
+        "hardworking",
+        "mean"
+      ],
+      "answer": 2,
+      "explanation": "hardworking (مجتهد) goes with clever and patient, and with never gives up. lazy, selfish and mean are bad qualities.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (3) of the text: When she was a child, she ...... science very much.",
+      "choices": [
+        "loves",
+        "has loved",
+        "is loving",
+        "loved"
+      ],
+      "answer": 3,
+      "explanation": "When she was a child is a finished time in the past, so we use the past simple: she loved.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (4) of the text: She has ...... finished a new project.",
+      "choices": [
+        "yet",
+        "ever",
+        "just",
+        "since"
+      ],
+      "answer": 2,
+      "explanation": "just (منذ قليل) comes between has and the past participle: She has just finished. yet is for negatives and questions.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (5) of the text: She uses the internet a lot, and she finds information quickly with a search ...... .",
+      "choices": [
+        "engine",
+        "torch",
+        "theory",
+        "password"
+      ],
+      "answer": 0,
+      "explanation": "We find information with a search engine (محرك بحث). A password keeps your account safe.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (6) of the text: My aunt is always busy at work. ......, she always finds time for her family.",
+      "choices": [
+        "Because",
+        "However",
+        "So",
+        "And"
+      ],
+      "answer": 1,
+      "explanation": "However joins two opposite ideas (busy, but she finds time), and it comes at the start of the sentence with a comma after it.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (7) of the text: I admire her ...... she uses science to help other people.",
+      "choices": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "answer": 2,
+      "explanation": "because gives the reason: I admire her because she uses science to help other people.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_a",
+      "points": 2,
+      "text": "A. Choose: Miss Murdstone looks and sounds very much like ......",
+      "choices": [
+        "Clara",
+        "her brother",
+        "Miss Betsey",
+        "Peggotty"
+      ],
+      "answer": 1,
+      "explanation": "\"She's a tall dark lady with a stern frowning face. She looks and sounds very much like her brother.\" (Mr. Murdstone)",
+      "lesson": "The novel: David Copperfield"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_a",
+      "points": 2,
+      "text": "A. Choose: Daniel Peggotty adopted two ......",
+      "choices": [
+        "servants",
+        "students",
+        "doctors",
+        "orphans"
+      ],
+      "answer": 3,
+      "explanation": "\"Daniel Peggotty had adopted two orphans since he's not married. They lived with him and called him uncle.\" (Ham and Emily)",
+      "lesson": "The novel: David Copperfield"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 1.5,
+      "text": "B. Was the relation between David's father and his aunt good? Why?",
+      "choices": [
+        "No. She hadn't spoken to him since he got married, because she thought he made a mistake by marrying a very young girl like Clara.",
+        "Yes. She visited him every week and helped his young family with money.",
+        "No. He didn't pay back the money that she lent him when he got married.",
+        "Yes. She liked Clara very much and gave her many presents after the wedding."
+      ],
+      "answer": 0,
+      "explanation": "No, it wasn't good. His father's aunt hadn't spoken to him since he got married. She thought he made a mistake by marrying a very young girl like Clara.",
+      "lesson": "The novel: David Copperfield"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 1.5,
+      "text": "B. Why was Miss Betsey disappointed when David was born?",
+      "choices": [
+        "She expected a boy, but the baby was a girl.",
+        "Because the baby was weak and small.",
+        "She expected a girl, because she felt that all men were wicked or silly.",
+        "Because Clara didn't invite her to the house."
+      ],
+      "answer": 2,
+      "explanation": "She expected the baby to be a girl, as her attitude towards males was a bit harsh because her husband had treated her badly. She felt that all men were wicked or silly, so she left David's house immediately after his birth.",
+      "lesson": "The novel: David Copperfield"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 1.5,
+      "text": "B. Who said: \"Come! Let us be the best friends in the world!\" And to whom?",
+      "choices": [
+        "Mr. Murdstone said it to David when they met for the first time.",
+        "Clara said it to Mr. Murdstone after their marriage.",
+        "Peggotty said it to David at Yarmouth.",
+        "Ham said it to David in the ship house."
+      ],
+      "answer": 0,
+      "explanation": "Mr. Murdstone said these words to David when they met each other for the first time. David didn't like him the moment he saw him.",
+      "lesson": "The novel: David Copperfield"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 1.5,
+      "text": "B. Why did all the boys hate Salem House?",
+      "choices": [
+        "Because they all had to wear signs round their necks.",
+        "Because Mr. Creakle beat them regularly with his heavy stick.",
+        "Because the playground was too small.",
+        "Because the food there was bad."
+      ],
+      "answer": 1,
+      "explanation": "All the boys hated it, especially because of Mr. Creakle, who beat them regularly with his heavy stick. The sign \"BE CAREFUL! HE BITES\" was for David only.",
+      "lesson": "The novel: David Copperfield"
+    }
+  ]
+}

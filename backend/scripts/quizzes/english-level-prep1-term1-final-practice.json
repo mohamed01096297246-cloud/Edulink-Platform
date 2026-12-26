@@ -1,0 +1,684 @@
+{
+  "title": "امتحان تدريبي على آخر الترم - لغة إنجليزية (مستوى رفيع) - الصف الأول الإعدادي",
+  "subjectName": "English",
+  "direction": "ltr",
+  "paper": true,
+  "scope": "الوحدتان الأولى والثانية والقصة - تحت إشراف مس أمنية كامل، معلّمة المادة. هذا تدريب على أفكار امتحان آخر الترم: كل الأسئلة هنا اختيار لأن التطبيق يصحّحها وحده، أما في الامتحان الحقيقي فتكتب إجابات أسئلة كثيرة بنفسك، وفوق كل سؤال ملحوظة بشكله الحقيقي",
+  "source": "End-of-term practice exam (Mohamed, 2026-12-25: one «بوصلة» booklet and one electronic exam; all prep 1; teacher مس أمنية كامل). Content: the school's booklet, Unit 1 Family and friends and Unit 2 Food, and the novel Robin Hood and his Merry Men, chapters 1-2, from the teacher's own sheets. Shape: the ministry specification 2026/2027 for language schools, English, prep 1, in its order and marks: listening 4×1, choose 9×1 (5 vocabulary + 4 structure), correct form 4×1, reading 2 MCQ×1 + 4×2, dialogue 4×1.5, writing 7×1 (a model paragraph with 7 blanks), the novel 2 matched speakers×2 + 3 questions×2 = 50. The paragraph itself stays on paper. 2026-12-26: every part shows how it comes in the real exam (the supervisor's note: the pupils must not think the real exam is all choices).",
+  "passages": [
+    {
+      "key": "listen",
+      "kind": "listening",
+      "title": "Listening: Karim",
+      "text": "ملحوظة: في الامتحان الحقيقي تقرأ المعلّمة هذا النص عليك ولا تراه مكتوبًا، ثم تكتب أنت إجابات الأسئلة الأربعة بنفسك\nHi, I'm Karim. I'm twelve and I live in Tanta with my parents and my little sister, Laila. My father is a doctor and my mother is a teacher at my school. I always get up early. I usually have eggs and cheese for breakfast. After school, I go to the gym with my cousin, Ali. On Fridays, we visit our grandparents in the country. They are farmers, and they grow fruit and vegetables."
+    },
+    {
+      "key": "n_choose",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "هذا السؤال في الامتحان الحقيقي اختيار من متعدد مثل هنا تمامًا"
+    },
+    {
+      "key": "n_form",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "في الامتحان الحقيقي لا توجد اختيارات، بل تكتب أنت الكلمة التي بين القوسين بالشكل الصحيح"
+    },
+    {
+      "key": "read",
+      "kind": "reading",
+      "title": "Reading: Salma's email",
+      "text": "ملحوظة: في الامتحان الحقيقي أول سؤالين فقط اختيار من متعدد، ثم أربعة أسئلة تكتب إجابتها بنفسك من القطعة، وتضع خطًّا تحت الإجابة في القطعة\nDear Nour,\nThank you for your email. Now let me tell you about my family. My father is a cook in a big hotel near the sea, and my mother works in a museum. At the weekend, we usually visit my aunt in the country. She has a big garden with fruit and vegetables, and we always have lunch together under a big tree. Sometimes we go to a cafe in the evening, but we are never late because my parents get up early. On Fridays, my mother prepares fish with rice. It's my favourite meal! My little brother, Adam, doesn't eat fish because he is a vegetarian. He always has pasta with tomatoes. What about you? Please write soon and tell me about your favourite food.\nBest wishes,\nSalma"
+    },
+    {
+      "key": "dialogue",
+      "kind": "reading",
+      "title": "Dialogue: A new student",
+      "text": "ملحوظة: في الامتحان الحقيقي لا توجد اختيارات، بل تكتب أنت الجملة الناقصة بنفسك\nHany is talking to Adel, a new student in his class.\nHany: Hi! I'm Hany. Welcome to our school.\nAdel: Thanks! I'm Adel.\nHany: (1) ......................................\nAdel: I live in El-Nasr Street, near the club.\nHany: How do you come to school?\nAdel: (2) ......................................\nHany: (3) ......................................\nAdel: English. I love it, and our teacher is very friendly.\nHany: We play football after school on Thursdays. Would you like to play with us?\nAdel: (4) ......................................"
+    },
+    {
+      "key": "write",
+      "kind": "reading",
+      "title": "Writing: My daily routine",
+      "text": "ملحوظة: في الامتحان الحقيقي تكتب أنت فقرة من نحو ١٠٠ كلمة عن موضوع مثل هذا، ولها ٧ درجات. وهنا تكمل فقرة نموذجية لتتعلم منها الكلمات والروابط، ونماذج موضوعات المعلّمة الخمسة في مذكرة بوصلة\nOn school days, I (1) ...... up at six o'clock. First, I wash my face and get dressed. Then I have breakfast with my family. We usually have eggs and cheese, and my father drinks a (2) ...... of tea. My mother is a great (3) ......, so our breakfast is always delicious. I go to school on foot with my friend Ali. At school, I like maths, (4) ...... I don't like science. After school, I go to the gym with my brother. He (5) ...... sports very much. In the evening, I do my homework and eat (6) ...... apple. I always go to bed early (7) ...... I get up early every day."
+    },
+    {
+      "key": "novel_a",
+      "kind": "reading",
+      "title": "The Novel – A. Match the sentences with their speakers",
+      "text": "ملحوظة: في الامتحان الحقيقي يأتي هذا الجزء توصيلًا مثل هنا: تصل كل جملة بقائلها من بين أربعة أسماء\n(1) \"I am here to do the Sheriff's work. You did not pay all your taxes.\"\n(2) \"That young man is as bad as his father. He hunts deer, and tells people not to pay my taxes!\"\nThe speakers: The Sheriff of Nottingham – Sir Guy of Gisborn – Prince John – Will Scarlet"
+    },
+    {
+      "key": "novel_b",
+      "kind": "reading",
+      "title": "شكل هذا السؤال في الامتحان الحقيقي",
+      "text": "في الامتحان الحقيقي تكتب إجابة هذه الأسئلة الثلاثة بنفسك، ولا توجد اختيارات"
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "Where does Karim live?",
+      "choices": [
+        "In Cairo.",
+        "In the country.",
+        "In Tanta.",
+        "In Aswan."
+      ],
+      "answer": 2,
+      "explanation": "Karim says: \"I live in Tanta with my parents and my little sister.\" His grandparents live in the country.",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "What does Karim's mother do?",
+      "choices": [
+        "She is a teacher.",
+        "She is a doctor.",
+        "She is a farmer.",
+        "She is a nurse."
+      ],
+      "answer": 0,
+      "explanation": "\"My mother is a teacher at my school.\" The doctor is his father, and the farmers are his grandparents.",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "What does Karim usually have for breakfast?",
+      "choices": [
+        "Bread and honey.",
+        "Fish and rice.",
+        "Milk and cake.",
+        "Eggs and cheese."
+      ],
+      "answer": 3,
+      "explanation": "\"I usually have eggs and cheese for breakfast.\"",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "A. Listening",
+      "passage": "listen",
+      "points": 1,
+      "text": "Who does Karim go to the gym with?",
+      "choices": [
+        "His sister, Laila.",
+        "His cousin, Ali.",
+        "His father.",
+        "His grandfather."
+      ],
+      "answer": 1,
+      "explanation": "\"After school, I go to the gym with my cousin, Ali.\" Laila is his little sister.",
+      "lesson": "Listening"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "My uncle's son is my ......",
+      "choices": [
+        "nephew",
+        "cousin",
+        "niece",
+        "aunt"
+      ],
+      "answer": 1,
+      "explanation": "Your uncle's or aunt's son or daughter is your cousin (ابن العم أو الخال). Your brother's son is your nephew.",
+      "lesson": "Unit 1 vocabulary: family and friends"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "This photo ...... me of my holiday in Alexandria.",
+      "choices": [
+        "remembers",
+        "forgets",
+        "believes",
+        "reminds"
+      ],
+      "answer": 3,
+      "explanation": "remind = make someone remember (يُذكِّر). We say: remind somebody of something.",
+      "lesson": "Unit 1 vocabulary: family and friends"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "They sent me an ...... to their party.",
+      "choices": [
+        "invitation",
+        "invite",
+        "interest",
+        "information"
+      ],
+      "answer": 0,
+      "explanation": "After an we need a noun: an invitation (دعوة). invite is a verb: They invite me.",
+      "lesson": "Unit 1 vocabulary: family and friends"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "...... the eggs quickly with a fork to make an omelette.",
+      "choices": [
+        "Pour",
+        "Boil",
+        "Beat",
+        "Grill"
+      ],
+      "answer": 2,
+      "explanation": "To beat (يخفق) eggs is to mix them quickly. We pour a liquid, boil water and grill meat or fish.",
+      "lesson": "Unit 2 vocabulary: food"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Milk, cheese and butter are ...... products.",
+      "choices": [
+        "daily",
+        "diary",
+        "spicy",
+        "dairy"
+      ],
+      "answer": 3,
+      "explanation": "Dairy products (منتجات الألبان) are made from milk. daily means every day, and a diary is a book of notes.",
+      "lesson": "Unit 2 vocabulary: food"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "...... your sister like pizza?",
+      "choices": [
+        "Do",
+        "Is",
+        "Does",
+        "Are"
+      ],
+      "answer": 2,
+      "explanation": "Questions in the present simple with he / she / it start with Does: Does your sister like pizza?",
+      "lesson": "Present simple: negative and questions"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Ahmed gets up early every day, so he ...... late for school.",
+      "choices": [
+        "is never",
+        "never is",
+        "is always",
+        "always is"
+      ],
+      "answer": 0,
+      "explanation": "The adverb comes after is: is never. He gets up early, so he is never late.",
+      "lesson": "Adverbs of frequency"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Is there ...... juice in the fridge?",
+      "choices": [
+        "some",
+        "any",
+        "a",
+        "many"
+      ],
+      "answer": 1,
+      "explanation": "In questions and negatives we use any: Is there any juice? (some is for affirmative, requests and offers)",
+      "lesson": "Countable and uncountable nouns: some and any"
+    },
+    {
+      "type": "mcq",
+      "section": "B. Choose the correct answer",
+      "passage": "n_choose",
+      "points": 1,
+      "text": "Mr Samir is ...... honest man. He never tells lies.",
+      "choices": [
+        "a",
+        "any",
+        "an",
+        "some"
+      ],
+      "answer": 2,
+      "explanation": "In honest we don't say the h, so the word starts with a vowel sound: an honest man (like an hour).",
+      "lesson": "Articles: a, an, the"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: My sister (study) English every day.",
+      "choices": [
+        "studys",
+        "studies",
+        "study",
+        "studying"
+      ],
+      "answer": 1,
+      "explanation": "study ends in a consonant + y, so with she: y → ies. She studies.",
+      "lesson": "Present simple: he / she / it + s, es, ies"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: My cousins (not / like) fish.",
+      "choices": [
+        "doesn't like",
+        "don't likes",
+        "not like",
+        "don't like"
+      ],
+      "answer": 3,
+      "explanation": "My cousins = they, so the negative is don't + verb: don't like (no s after don't).",
+      "lesson": "Present simple: negative and questions"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: I brush my (tooth) twice a day.",
+      "choices": [
+        "teeth",
+        "tooths",
+        "toothes",
+        "teeths"
+      ],
+      "answer": 0,
+      "explanation": "The plural of tooth is teeth (like foot → feet).",
+      "lesson": "Irregular plurals"
+    },
+    {
+      "type": "mcq",
+      "section": "B. The correct form",
+      "passage": "n_form",
+      "points": 1,
+      "text": "Choose the correct form of the word in brackets: How (many) sugar do you want in your tea?",
+      "choices": [
+        "many",
+        "few",
+        "much",
+        "a few"
+      ],
+      "answer": 2,
+      "explanation": "sugar is uncountable, so many changes to much: How much sugar?",
+      "lesson": "Quantifiers: much, many, few, little, enough"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 1,
+      "text": "The best title for the email is ......",
+      "choices": [
+        "My Family and Our Food",
+        "A Trip to the Sea",
+        "My New School",
+        "How to Cook Pasta"
+      ],
+      "answer": 0,
+      "explanation": "The email tells Nour about Salma's family and the food they eat, so the title is about both.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 1,
+      "text": "Salma's mother works in a ......",
+      "choices": [
+        "hotel",
+        "museum",
+        "cafe",
+        "school"
+      ],
+      "answer": 1,
+      "explanation": "\"My mother works in a museum.\" The hotel is where her father works.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "What does Salma's father do?",
+      "choices": [
+        "He is a farmer in the country.",
+        "He works in a museum.",
+        "He is a waiter in a cafe.",
+        "He is a cook in a big hotel."
+      ],
+      "answer": 3,
+      "explanation": "\"My father is a cook in a big hotel near the sea.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "Why doesn't Adam eat fish?",
+      "choices": [
+        "Because he doesn't like rice.",
+        "Because fish is expensive.",
+        "Because he is a vegetarian.",
+        "Because his mother never cooks fish."
+      ],
+      "answer": 2,
+      "explanation": "\"Adam doesn't eat fish because he is a vegetarian.\" A vegetarian doesn't eat meat or fish.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "How often does Salma's family go to a cafe in the evening?",
+      "choices": [
+        "Always.",
+        "Never.",
+        "Sometimes.",
+        "Every Friday."
+      ],
+      "answer": 2,
+      "explanation": "\"Sometimes we go to a cafe in the evening.\" On Fridays, they have fish with rice at home.",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "C. Reading",
+      "passage": "read",
+      "points": 2,
+      "text": "What does Salma want Nour to do?",
+      "choices": [
+        "To tell her about her favourite food.",
+        "To visit her aunt in the country.",
+        "To cook fish with rice.",
+        "To come to the hotel."
+      ],
+      "answer": 0,
+      "explanation": "At the end she writes: \"Please write soon and tell me about your favourite food.\"",
+      "lesson": "Reading"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (1): Hany asks Adel a question.",
+      "choices": [
+        "Where does you live?",
+        "How old are you?",
+        "What's your favourite subject?",
+        "Where do you live?"
+      ],
+      "answer": 3,
+      "explanation": "Adel answers with a place (El-Nasr Street), so Hany asks Where. With you we use do: Where do you live?",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (2): Adel answers Hany's question.",
+      "choices": [
+        "Yes, I come to school.",
+        "I come on foot because it's near.",
+        "I like football.",
+        "My father is a doctor."
+      ],
+      "answer": 1,
+      "explanation": "Hany asks How do you come to school? so Adel says how: on foot, by bus or by car.",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (3): Hany asks Adel a question.",
+      "choices": [
+        "How do you spell your name?",
+        "What's your favourite subject?",
+        "Where is your school?",
+        "Who helps you with your homework?"
+      ],
+      "answer": 1,
+      "explanation": "Adel's answer is a subject (English), so Hany asks about his favourite subject.",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Dialogue",
+      "passage": "dialogue",
+      "points": 1.5,
+      "text": "Blank (4): Adel answers the invitation.",
+      "choices": [
+        "Yes, please. Some juice.",
+        "It's on Thursday.",
+        "I'm fine, thanks.",
+        "Yes, I'd love to. Thanks!"
+      ],
+      "answer": 3,
+      "explanation": "Would you like to play with us? is an invitation, so we accept it: Yes, I'd love to. (or say sorry: I'm sorry, I can't.)",
+      "lesson": "Language functions (dialogue)"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (1) of the paragraph: On school days, I ...... up at six o'clock.",
+      "choices": [
+        "get",
+        "gets",
+        "getting",
+        "to get"
+      ],
+      "answer": 0,
+      "explanation": "With I we use the verb without s: I get up early. (gets is for he, she and it)",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (2) of the paragraph: We usually have eggs and cheese, and my father drinks a ...... of tea.",
+      "choices": [
+        "loaf",
+        "carton",
+        "cup",
+        "slice"
+      ],
+      "answer": 2,
+      "explanation": "a cup of tea (كوب شاي). We say a loaf of bread, a carton of milk and a slice of cheese.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (3) of the paragraph: My mother is a great ......, so our breakfast is always delicious.",
+      "choices": [
+        "cooker",
+        "kitchen",
+        "dish",
+        "cook"
+      ],
+      "answer": 3,
+      "explanation": "A cook (طباخ) is a person who cooks. A cooker is the machine we cook on, and a kitchen is a room.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (4) of the paragraph: At school, I like maths, ...... I don't like science.",
+      "choices": [
+        "so",
+        "because",
+        "but",
+        "or"
+      ],
+      "answer": 2,
+      "explanation": "but joins two different ideas: I like maths, but I don't like science.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (5) of the paragraph: He ...... sports very much.",
+      "choices": [
+        "loves",
+        "love",
+        "loving",
+        "is love"
+      ],
+      "answer": 0,
+      "explanation": "He = he, she or it, so the verb takes s: He loves sports.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (6) of the paragraph: In the evening, I do my homework and eat ...... apple.",
+      "choices": [
+        "a",
+        "an",
+        "any",
+        "some"
+      ],
+      "answer": 1,
+      "explanation": "apple starts with a vowel sound, so we say an apple. We use a before a consonant sound: a banana.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "D. Writing",
+      "passage": "write",
+      "points": 1,
+      "text": "Blank (7) of the paragraph: I always go to bed early ...... I get up early every day.",
+      "choices": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "answer": 2,
+      "explanation": "because gives the reason: I go to bed early because I get up early every day.",
+      "lesson": "Writing skills"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_a",
+      "points": 2,
+      "text": "A. Match: who said sentence (1)?",
+      "choices": [
+        "The Sheriff of Nottingham",
+        "Sir Guy of Gisborn",
+        "Prince John",
+        "Will Scarlet"
+      ],
+      "answer": 1,
+      "explanation": "Sir Guy of Gisborn said these words to Sir Robert when Sir Guy's men came to take Sir Robert away because he had not paid all his taxes.",
+      "lesson": "The novel: Robin Hood and his Merry Men"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_a",
+      "points": 2,
+      "text": "A. Match: who said sentence (2)?",
+      "choices": [
+        "The Sheriff of Nottingham",
+        "Sir Guy of Gisborn",
+        "Prince John",
+        "Will Scarlet"
+      ],
+      "answer": 2,
+      "explanation": "Prince John said these words to the Sheriff of Nottingham while they were talking about Robin getting married. (\"my taxes\" = Prince John's taxes)",
+      "lesson": "The novel: Robin Hood and his Merry Men"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 2,
+      "text": "B. Why did Sir Robert and his wife Joanna live in Sherwood Forest?",
+      "choices": [
+        "To hide from Prince John, because he wanted their money.",
+        "To hide from Joanna's father, because he didn't love Sir Robert and he threatened to kill him.",
+        "Because they wanted to hunt deer in the forest.",
+        "Because the Sheriff's men took their house."
+      ],
+      "answer": 1,
+      "explanation": "They lived in Sherwood Forest to hide from Joanna's father, as he didn't love Sir Robert and he threatened that he would kill him.",
+      "lesson": "The novel: Robin Hood and his Merry Men"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 2,
+      "text": "B. Why did the Sheriff's men come and take Sir Robert?",
+      "choices": [
+        "Because he hunted deer in Sherwood Forest.",
+        "Because he stopped Robin's wedding.",
+        "Because he married Joanna.",
+        "Because he didn't pay all his taxes, so he had to go to prison."
+      ],
+      "answer": 3,
+      "explanation": "They came and took him because Sir Robert didn't pay all his taxes, so he must go to prison.",
+      "lesson": "The novel: Robin Hood and his Merry Men"
+    },
+    {
+      "type": "mcq",
+      "section": "E. The Novel",
+      "passage": "novel_b",
+      "points": 2,
+      "text": "B. Why wasn't Robin and Marian's wedding completed?",
+      "choices": [
+        "Because Sir Guy came to take Robin to be punished for hunting deer.",
+        "Because Marian's father didn't love Robin.",
+        "Because Robin's father was in prison.",
+        "Because Robin didn't have any money."
+      ],
+      "answer": 0,
+      "explanation": "The wedding was not completed as Sir Guy came to take Robin to be punished for hunting deer.",
+      "lesson": "The novel: Robin Hood and his Merry Men"
+    }
+  ]
+}
