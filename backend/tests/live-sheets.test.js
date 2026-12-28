@@ -87,21 +87,23 @@ test("the summary averages the counted weeks only and adds the two tests", async
   expect(status[1][1]).toContain("ناقص");
 });
 
-test("a month and أعمال السنة are kept to one decimal by the control's rule", async () => {
+test("only أعمال السنة is rounded, once, by the control's rule; a month is shown to one decimal", async () => {
   // The control officer's examples: the second decimal decides, 1–4 dropped.
   expect([39.24, 39.25, 37.74, 37.75, 39.875, 39.625, 39.125, 38.375, 39.5].map(toTenth)).toEqual([
     39.2, 39.3, 37.7, 37.8, 39.9, 39.6, 39.1, 38.4, 39.5,
   ]);
   expect(toTenth(null)).toBeNull();
 
-  // The first month 20, 19.5, 19.5 → 19.67 → 19.7 (not the half 19.5); the
-  // fourth 10; أعمال السنة (19.7 + 10) / 2 = 14.85 → 14.9.
+  // The first month 20, 19.5, 19.5 → 19.667, shown 19.7 (not the half 19.5);
+  // the fourth 10. أعمال السنة is worked from the months as they stand, not
+  // as shown (Mohamed, 2026-12-28): (19.667 + 10) / 2 = 14.83 → 14.8, where
+  // rounding the month first would give (19.7 + 10) / 2 = 14.85 → 14.9.
   const { c } = await setUp([[2, 10, 10], [3, 9.5, 10], [4, 10, 9.5], [13, 5, 5]]);
   const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });
   const weeks = csvRows((await get(c._id, "subject-0", key)).text);
-  expect(weeks[1].slice(-9)).toEqual(["19.7", "", "", "10", "14.9", "12", "13", "25", "39.9"]);
+  expect(weeks[1].slice(-9)).toEqual(["19.7", "", "", "10", "14.8", "12", "13", "25", "39.8"]);
   const [, row] = csvRows((await get(c._id, "summary", key)).text);
-  expect(row.slice(2, 5)).toEqual(["14.9", "25", "39.9"]);
+  expect(row.slice(2, 5)).toEqual(["14.8", "25", "39.8"]);
 });
 
 test("the subjects outside the total follow the five: each test, أعمال السنة as typed, and the 70", async () => {

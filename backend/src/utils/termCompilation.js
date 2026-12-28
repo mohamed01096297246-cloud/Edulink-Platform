@@ -5,7 +5,7 @@ const Student = require("../models/Student");
 const TermTest = require("../models/TermTest");
 const TermWork = require("../models/TermWork");
 const { computeMonthScores, monthTotals } = require("./weekScores");
-const { averageToTenth } = require("./halfMarks");
+const { averageToTenth, toTenth } = require("./halfMarks");
 const { weekNumberStart } = require("./schoolMonths");
 const { rosterWhere } = require("./secondLanguage");
 
@@ -23,9 +23,12 @@ const { rosterWhere } = require("./secondLanguage");
 // app's school months (utils/schoolMonths.js, weeks 2–5, 6–9…). A month's
 // weeks are averaged the register's way (weekScores.monthTotals): a column
 // taken off a week is the average of the month's weeks that had it, and a
-// withdrawn (م) week counts nowhere. Each month, and أعمال السنة, is kept to
-// one decimal by the school control's rule (halfMarks.toTenth: 39.25 → 39.3),
-// not to the half the app uses elsewhere.
+// withdrawn (م) week counts nowhere. أعمال السنة is rounded once, at the end,
+// to one decimal by the school control's rule (halfMarks.toTenth: 39.25 →
+// 39.3), not to the half the app uses elsewhere: it is the average of the
+// months as they stand, unrounded (Mohamed, 2026-12-28: «المجموع النهائي بتاع
+// ال40 ده بس اللي يتقرب، مش المتوسطات نفسها»). The months are shown to one
+// decimal by the same rule, for reading only.
 //
 // Each school year: set the weeks here, as FIRST_WEEK_START in schoolMonths.
 const TERM_WEEKS = {
@@ -132,20 +135,25 @@ const outsideSum = (work, tests) => {
 };
 
 // One month of one pupil, from their entries of its counted weeks the class
-// has recorded (`entryOf`, by week number): the month's average to one
-// decimal; "" while a week the class has is still empty for the pupil; م when
-// every week is م; null when the class has none of its weeks yet, so the
-// month is left out of أعمال السنة rather than counted as nothing.
+// has recorded (`entryOf`, by week number): the month's average, unrounded
+// (shown to one decimal; أعمال السنة is worked from it as it stands); "" while
+// a week the class has is still empty for the pupil; م when every week is م;
+// null when the class has none of its weeks yet, so the month is left out of
+// أعمال السنة rather than counted as nothing.
 const monthCell = (monthWeeks, entryOf, emptyWeeks) => {
   if (monthWeeks.some((n) => emptyWeeks.has(n))) return "";
   const entries = monthWeeks.map((n) => entryOf[n]).filter(Boolean);
   if (!entries.length) return null;
   if (entries.every((e) => e.withdrawnWeek)) return WITHDRAWN;
-  return averageToTenth(monthTotals(entries, "weekly40"));
+  const totals = monthTotals(entries, "weekly40");
+  return totals.length ? totals.reduce((a, b) => a + b, 0) / totals.length : null;
 };
 
-// أعمال السنة: the average of the months as they read, to one decimal; blank
-// while any month is; م when every month is م.
+// A month as the sheet shows it: one decimal by the control's rule.
+const shownMonth = (m) => (isNumber(m) ? toTenth(m) : m);
+
+// أعمال السنة: the average of the unrounded months, rounded once to one
+// decimal; blank while any month is; م when every month is م.
 const termWork = (months) => {
   if (months.some((m) => m === "")) return "";
   const nums = months.filter(isNumber);
@@ -217,8 +225,9 @@ const computeTermCompilation = async (classroomId, term = 1) => {
         if (empty) emptyWeeks.add(n);
         else entryOf[n] = entry;
       });
-      const months = weeks.months.map((m) => monthCell(m.weeks, entryOf, emptyWeeks));
-      const work = termWork(months);
+      const exactMonths = weeks.months.map((m) => monthCell(m.weeks, entryOf, emptyWeeks));
+      const months = exactMonths.map(shownMonth);
+      const work = termWork(exactMonths);
       const tests = [1, 2].map((n) => testCell(testDocs.find((t) => String(t.student) === id && t.testNo === n)));
       const testTotal = testsSum(tests);
       cells[id] = { weeks: byWeek, months, tests, work, testTotal, sum: termSum(work, testTotal) };
