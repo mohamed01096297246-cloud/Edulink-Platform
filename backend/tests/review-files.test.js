@@ -63,6 +63,26 @@ test("a second-language file reaches only that language's pupils", async () => {
   expect(res.body.data.map((x) => x.title)).toEqual(["مراجعة الألماني"]);
 });
 
+test("a copy made for some classes reaches only those classes, and an older file the whole grade", async () => {
+  const r = await setUp();
+  const c3 = await f.classroom(r.g);
+  const { student: next } = await f.student(c3);
+  const nextAccount = await f.user("student", r.s, { studentProfile: next._id });
+  // one booklet, printed once per teacher, under the same title
+  await ReviewFile.create({ school: r.s._id, grades: [r.g._id], classrooms: [r.c._id], title: "بوصلة الإنجليزي", note: "مس أسماء", url: url(10) });
+  await ReviewFile.create({ school: r.s._id, grades: [r.g._id], classrooms: [c3._id], title: "بوصلة الإنجليزي", note: "مس أمنية", url: url(11) });
+  // a file saved before `classrooms` existed has no such field in the database
+  const old = await ReviewFile.create({ school: r.s._id, grades: [r.g._id], title: "جدول الاختبارات", url: url(12) });
+  await ReviewFile.collection.updateOne({ _id: old._id }, { $unset: { classrooms: "" } });
+
+  const mine = (await (await f.signIn(r.account)).get("/api/student/review-files")).body.data;
+  expect(mine.map((x) => x.note).sort()).toEqual(["", "مس أسماء"]);
+  const theirs = (await (await f.signIn(nextAccount)).get("/api/student/review-files")).body.data;
+  expect(theirs.map((x) => x.note).sort()).toEqual(["", "مس أمنية"]);
+  const olderGrade = (await (await f.signIn(r.olderAccount)).get("/api/student/review-files")).body.data;
+  expect(olderGrade).toEqual([]);
+});
+
 test("the homework switch closes the files too, and a parent can't call it", async () => {
   const r = await setUp();
   await ReviewFile.create({ school: r.s._id, grades: [r.g._id], title: "بوصلة العربي", url: url(8) });

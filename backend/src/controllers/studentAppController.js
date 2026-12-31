@@ -270,8 +270,8 @@ exports.getHomework = async (req, res) => {
 };
 
 // «ملفات المراجعة» at the top of واجباتي: the files the school gave this
-// student's grade (models/ReviewFile.js), newest first, without the other
-// second language's. The app opens each link in the phone's browser; the
+// student's grade (models/ReviewFile.js), or only some of its classes, newest
+// first, without the other second language's. The app opens each link in the phone's browser; the
 // files are public on the site, so nothing here signs a link.
 exports.getReviewFiles = async (req, res) => {
   try {
@@ -283,11 +283,15 @@ exports.getReviewFiles = async (req, res) => {
     }
 
     const otherLanguages = await otherLanguagesFor(student);
+    const classroomId = student.classroom?._id || student.classroom || null;
     const files = await ReviewFile.find({
       school: req.user.school,
       grades: gradeId,
       published: true,
       ...(otherLanguages.length ? { subject: { $nin: otherLanguages } } : {}),
+      // a copy made for some classes (one per teacher) reaches those classes only;
+      // files from before the field existed have no `classrooms` at all
+      $or: [{ classrooms: { $exists: false } }, { classrooms: { $size: 0 } }, ...(classroomId ? [{ classrooms: classroomId }] : [])],
     })
       .populate("subject", "name")
       .sort({ createdAt: -1, _id: -1 })
