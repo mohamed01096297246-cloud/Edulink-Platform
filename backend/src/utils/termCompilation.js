@@ -49,6 +49,25 @@ const TERM_WEEKS = {
   },
 };
 
+// A week one teacher counts in his own month where the term's rule leaves it
+// out. Mohamed, 2026-12-30, of 2F دراسات, whose teacher averages the fourth
+// month over weeks 13–16: «طالما هو حاسب متوسط على السادس عشر خلاص مشيها في
+// المادة بتاعته هو بس … مش في كل المواد ومش لكل المعلمين … لان مش كلهم راصدين
+// الاسبوع 16». By class + subject: his دراسات classes, 2A, 2F and 2G; the
+// same day «احسب 16 لهبة» added her Math classes, 1A, 1B and 1C. The
+// week counts in its month (`month`, 0-based) once the class has it recorded,
+// and isn't owed: a class without it stays on the term's weeks.
+const EXTRA_WEEKS = {
+  1: [
+    { classroom: "6ab3b1ebb4dcc4c8c30e0ade", subject: "6ab50ecd49c3b37081c03f4c", week: 16, month: 3 }, // 2F دراسات
+    { classroom: "6ab3b1ebb4dcc4c8c30e0adf", subject: "6ab50ecd49c3b37081c03f4c", week: 16, month: 3 }, // 2A دراسات
+    { classroom: "6ab3b68c0642f75adc3c07a1", subject: "6ab50ecd49c3b37081c03f4c", week: 16, month: 3 }, // 2G دراسات
+    { classroom: "6ab234bf4f5e0cb9cdf8a9d4", subject: "6ab50ecd49c3b37081c03f4f", week: 16, month: 3 }, // 1A Math
+    { classroom: "6ab2350ffa2cedfe6beef2b7", subject: "6ab50ecd49c3b37081c03f4f", week: 16, month: 3 }, // 1B Math
+    { classroom: "6ab2353bfa2cedfe6beef2be", subject: "6ab50ecd49c3b37081c03f4f", week: 16, month: 3 }, // 1C Math
+  ],
+};
+
 // The subjects in the total, in the certificate's order (Future: the language
 // classes name them in English, the Arabic ones in Arabic).
 const SUBJECTS = [
@@ -204,6 +223,15 @@ const computeTermCompilation = async (classroomId, term = 1) => {
         : 0;
     });
     const missingWeeks = weeks.counted.filter((n) => recordedFor[n] < ids.length / 2);
+    // This class + subject's own extra weeks (EXTRA_WEEKS), once recorded.
+    const extra = (EXTRA_WEEKS[term] || []).filter(
+      (x) => x.classroom === String(classroom._id) && x.subject === String(doc._id) && recordedFor[x.week] >= ids.length / 2,
+    );
+    const counted = [...weeks.counted, ...extra.map((x) => x.week)];
+    const monthWeeks = weeks.months.map((m, i) => [
+      ...m.weeks,
+      ...extra.filter((x) => x.month === i).map((x) => x.week),
+    ]);
     const testCounts = [1, 2].map((n) => testDocs.filter((t) => t.testNo === n).length);
     const missingTests = [1, 2].filter((n) => testCounts[n - 1] < ids.length / 2);
 
@@ -221,11 +249,11 @@ const computeTermCompilation = async (classroomId, term = 1) => {
           cols: COLUMNS.map((k) => columnCell(entry, k)),
           total: empty ? "" : entry.withdrawnWeek ? WITHDRAWN : entry.total,
         };
-        if (!weeks.counted.includes(n)) return;
+        if (!counted.includes(n)) return;
         if (empty) emptyWeeks.add(n);
         else entryOf[n] = entry;
       });
-      const exactMonths = weeks.months.map((m) => monthCell(m.weeks, entryOf, emptyWeeks));
+      const exactMonths = monthWeeks.map((w) => monthCell(w, entryOf, emptyWeeks));
       const months = exactMonths.map(shownMonth);
       const work = termWork(exactMonths);
       const tests = [1, 2].map((n) => testCell(testDocs.find((t) => String(t.student) === id && t.testNo === n)));
@@ -240,6 +268,7 @@ const computeTermCompilation = async (classroomId, term = 1) => {
       complete: missingWeeks.length === 0 && missingTests.length === 0,
       missingWeeks,
       missingTests,
+      extraWeeks: extra.map((x) => x.week),
       lastWeek: [...weeks.shown].reverse().find((n) => recordedFor[n] >= ids.length / 2) || null,
       cells,
     });
@@ -410,6 +439,7 @@ const toCsv = (table) => `\ufeff${table.map((r) => r.map(csvCell).join(",")).joi
 
 module.exports = {
   TERM_WEEKS,
+  EXTRA_WEEKS,
   SUBJECTS,
   OUTSIDE_SUBJECTS,
   computeTermCompilation,

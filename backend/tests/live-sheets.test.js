@@ -50,7 +50,7 @@ const setUp = async (weeks = SOME_WEEKS) => {
     });
     expect(saved.status).toBe(200);
   }
-  return { c, other };
+  return { c, other, sub };
 };
 
 const get = (classroomId, part, key) =>
@@ -104,6 +104,36 @@ test("only أعمال السنة is rounded, once, by the control's rule; a mont
   expect(weeks[1].slice(-9)).toEqual(["19.7", "", "", "10", "14.8", "12", "13", "25", "39.8"]);
   const [, row] = csvRows((await get(c._id, "summary", key)).text);
   expect(row.slice(2, 5)).toEqual(["14.8", "25", "39.8"]);
+});
+
+test("week 16 counts in the fourth month only for the class + subject listed in EXTRA_WEEKS, once recorded", async () => {
+  // Mohamed, 2026-12-30: one teacher averages his fourth month over weeks
+  // 13–16 — «مشيها في المادة بتاعته هو بس … مش في كل المواد ومش لكل المعلمين».
+  const { EXTRA_WEEKS } = require("../src/utils/termCompilation");
+  // Week 2: 20, week 13: 10, week 16: 20.
+  const listed = await setUp([[2, 10, 10], [13, 5, 5], [16, 10, 10]]);
+  const unlisted = await setUp([[2, 10, 10], [13, 5, 5], [16, 10, 10]]);
+  const noWeek16 = await setUp([[2, 10, 10], [13, 5, 5]]);
+  const extra = [listed, noWeek16].map(({ c, sub }) => ({ classroom: String(c._id), subject: String(sub._id), week: 16, month: 3 }));
+  EXTRA_WEEKS[1].push(...extra);
+  try {
+    const months = async ({ c }) => {
+      const key = await issueLiveSheetKey({ kind: "term-compilation", classroom: c._id });
+      const weeks = csvRows((await get(c._id, "subject-0", key)).text);
+      const status = csvRows((await get(c._id, "status", key)).text);
+      return { tail: weeks[1].slice(-9, -4), state: status[1][1] };
+    };
+    // Listed: the fourth month (10 + 20) / 2 = 15, أعمال (20 + 15) / 2 = 17.5.
+    expect((await months(listed)).tail).toEqual(["20", "", "", "15", "17.5"]);
+    // Not listed: week 16 left out, as for every other teacher.
+    expect((await months(unlisted)).tail).toEqual(["20", "", "", "10", "15"]);
+    // Listed but week 16 not recorded: the term's weeks, and 16 isn't owed.
+    const plain = await months(noWeek16);
+    expect(plain.tail).toEqual(["20", "", "", "10", "15"]);
+    expect(plain.state).not.toContain("16");
+  } finally {
+    EXTRA_WEEKS[1].splice(EXTRA_WEEKS[1].length - extra.length, extra.length);
+  }
 });
 
 test("the subjects outside the total follow the five: each test, أعمال السنة as typed, and the 70", async () => {
